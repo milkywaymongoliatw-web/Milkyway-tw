@@ -4,7 +4,7 @@ import { C } from './tripDocContent';
 
 /** 디자인 시안의 애니메이션 정의 — 페이지에 한 번만 넣는다 */
 export const TRIP_DOC_CSS = `
-.tdoc{margin:0;color:${C.ink};font-family:'Noto Sans TC','Pretendard Variable',Pretendard,sans-serif;-webkit-font-smoothing:antialiased;word-break:normal;line-break:strict}
+.tdoc{margin:0;color:${C.ink};font-family:Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;-webkit-font-smoothing:antialiased;word-break:normal;line-break:strict}
 .tdoc a{color:${C.ink};text-decoration:none}
 .tdoc [data-noscroll]::-webkit-scrollbar{display:none}
 .tdoc button{font-family:inherit}

@@ -104,7 +104,7 @@ function TypeTabs({ product, s }: { product: TourProduct; s: typeof PC }) {
                 className="ttypes"
                 lang="zh-Hant-TW"
                 aria-label="行程類型比較"
-                style={{ width: s.canvas, boxSizing: 'border-box', padding: s.pad, background: '#fff', color: '#111315', overflow: 'hidden', wordBreak: 'auto-phrase' as never, lineBreak: 'strict', fontFamily: "'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system,sans-serif" }}
+                style={{ width: s.canvas, boxSizing: 'border-box', padding: s.pad, background: '#fff', color: '#111315', overflow: 'hidden', wordBreak: 'auto-phrase' as never, lineBreak: 'strict', fontFamily: "Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif" }}
             >
                 <div data-mo="rise" style={{ textAlign: 'center' }}>
                     <h2 style={{ margin: 0, fontSize: s.h2, lineHeight: 1.36, letterSpacing: '-0.02em', fontWeight: 800, color: '#111315' }}>

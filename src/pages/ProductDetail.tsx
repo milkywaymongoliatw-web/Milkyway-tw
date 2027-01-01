@@ -234,7 +234,7 @@ export const ProductDetail: React.FC = () => {
     const shippingDetails = {
         "@type": "OfferShippingDetails",
         "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "JPY" },
-        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "JP" },
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "TW" },
         "deliveryTime": {
             "@type": "ShippingDeliveryTime",
             "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" },
@@ -245,7 +245,7 @@ export const ProductDetail: React.FC = () => {
     // Declaring a policy at all is what satisfies Google's "hasMerchantReturnPolicy missing" check.
     const merchantReturnPolicy = {
         "@type": "MerchantReturnPolicy",
-        "applicableCountry": "JP",
+        "applicableCountry": "TW",
         "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
     };
 

@@ -158,7 +158,7 @@ export function GuideArticle({ id, pc }: { id: string; pc: boolean }) {
             <span aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,15,0.35) 0%, rgba(10,12,15,0) 30%, rgba(10,12,15,0.15) 50%, rgba(10,12,15,0.82) 100%)' }} />
             <div style={{ position: 'relative', padding: pc ? '32px 44px 0' : '20px 20px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: SEED.color.gray00 }}>
                 <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <span style={{ fontSize: pc ? 15 : 12, fontWeight: 700, letterSpacing: 1 }}>MILKYWAY JAPAN</span>
+                    <span style={{ fontSize: pc ? 15 : 12, fontWeight: 700, letterSpacing: 1 }}>MILKYWAY MONGOLIA</span>
                     <span style={{ fontSize: pc ? 12 : 10, fontWeight: 700, letterSpacing: 1, color: 'rgba(255,255,255,0.75)' }}>{blog ? 'TRAVEL MAGAZINE' : 'TRAVEL GUIDE'}</span>
                 </span>
                 {item.date && <span style={{ fontSize: pc ? 13 : 12, fontWeight: 700, color: 'rgba(255,255,255,0.85)' }}>{item.date}</span>}

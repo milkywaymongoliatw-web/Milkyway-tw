@@ -8,7 +8,7 @@
 
 /* 숫자 글꼴 — Montserrat(AdminLayout 이 불러옴) → 없으면 Pretendard */
 .admin-app-wrapper {
-  --mw-num: 'Montserrat', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --mw-num: Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;
 }
 
 /* 전체 메뉴 시트는 휴대폰에서만 쓴다 — PC 폭으로 바뀌면 숨김 */

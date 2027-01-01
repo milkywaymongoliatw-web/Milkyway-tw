@@ -274,7 +274,7 @@ export function MobileShell({ children, home = false, title, onBack, barActions,
                             <img src={logoSquare} alt="" width={34} height={34} style={{ width: 34, height: 34, objectFit: 'contain', flexShrink: 0 }} />
                             <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15, minWidth: 0 }}>
                                 <span style={{ fontFamily: MW_FONT_EN, fontWeight: 700, fontSize: 15, letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
-                                    Milkyway<span style={{ color: SEED.color.mint500 }}> Japan</span>
+                                    Milkyway<span style={{ color: SEED.color.mint500 }}> Mongolia</span>
                                 </span>
                                 <span style={{ fontSize: 10, color: SEED.color.gray600, whiteSpace: 'nowrap' }}>蒙古旅行・蒙古行程專家</span>
                             </span>
@@ -509,7 +509,7 @@ export function MobileShell({ children, home = false, title, onBack, barActions,
                         <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
                             <img src={logoSquare} alt="" width={24} height={24} style={{ width: 24, height: 24, objectFit: 'contain' }} />
                             <span style={{ fontFamily: MW_FONT_EN, fontWeight: 700, fontSize: 16, color: SEED.color.gray900 }}>
-                                Milkyway<span style={{ color: SEED.color.mint500 }}> Japan</span>
+                                Milkyway<span style={{ color: SEED.color.mint500 }}> Mongolia</span>
                             </span>
                         </p>
                         <p style={{ margin: '4px 0 0', fontSize: 12, color: SEED.color.gray600 }}>專屬導遊帶您暢遊，蒙古旅行專門旅行社</p>

@@ -99,10 +99,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Site base typography (Pretendard + Noto Sans TC — body · Tailwind font-sans · design-system --seed-font-family). Dynamic subset: only the glyph ranges a page uses are fetched. -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+  <!-- Site base typography (Montserrat + Noto Sans TC — body · Tailwind font-sans · design-system --seed-font-family). Dynamic subset: only the glyph ranges a page uses are fetched. -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&family=Noto+Sans+TC:wght@400..900&display=swap"
     rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <!-- PC redesign typography (Zen Kaku Gothic New + Unbounded). Loaded without blocking render;
+  <!-- PC redesign typography (Unbounded). Loaded without blocking render;
        font files are only fetched on the desktop layout, which is the only place they are used. -->
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&display=swap"
     rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -156,7 +156,7 @@
     }
 
     :root {
-      font-family: 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;
     }
 
     body {

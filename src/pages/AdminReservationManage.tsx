@@ -933,7 +933,7 @@ const ReservationDetailModal = ({ reservation, onClose, onUpdate: saveReservatio
             <ul style="margin:0;padding-left:18px">${d.memos.map((m) => `<li style="margin:4px 0;font-size:12.5px;line-height:1.5;white-space:pre-wrap">${esc(m)}</li>`).join('')}</ul>` : '';
         const html = `<!doctype html><html lang="mn"><head><meta charset="utf-8"><title>Зочид буудлын захиалга ${esc(d.number)}</title>
         <style>
-          *{box-sizing:border-box} body{font-family:'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Pretendard','Noto Sans','Arial','Malgun Gothic',sans-serif;color:#212124;margin:0;padding:28px 32px}
+          *{box-sizing:border-box} body{font-family:Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;color:#212124;margin:0;padding:28px 32px}
           h1{font-size:20px;margin:0 0 4px} .sub{color:#868B94;font-size:12px;margin:0 0 18px}
           .meta{width:100%;border-collapse:collapse;margin-bottom:18px}
           .meta td{border:1px solid #EAEBEE;padding:8px 10px;font-size:13px}

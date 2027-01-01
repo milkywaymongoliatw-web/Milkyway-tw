@@ -29,7 +29,7 @@ export function GuideListView({ pc }: { pc: boolean }) {
     ];
     const list = pool
         .filter((g) => tab === 'all' || (tab === MAGAZINE_TAB ? !!g.blog : !g.blog && g.cat === tab))
-        .sort((a, b) => (sort === 'title' ? a.title.localeCompare(b.title, 'ja') : sort === 'old' ? a.time - b.time : b.time - a.time));
+        .sort((a, b) => (sort === 'title' ? a.title.localeCompare(b.title, 'zh-TW') : sort === 'old' ? a.time - b.time : b.time - a.time));
     const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
     const cur = Math.min(page, pages);
     const shown = list.slice((cur - 1) * PER_PAGE, cur * PER_PAGE);

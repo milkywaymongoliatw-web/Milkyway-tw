@@ -87,7 +87,7 @@ function GrHeader() {
             <span className="gr-header__brand">
                 <img src={logoSquare} alt="" width={30} height={30} className="gr-header__logo" />
                 <span style={{ fontFamily: MW_FONT_EN }}>
-                    Milkyway<span style={{ color: SEED.color.mint500 }}> Japan</span>
+                    Milkyway<span style={{ color: SEED.color.mint500 }}> Mongolia</span>
                 </span>
             </span>
             <h1>導遊登錄</h1>

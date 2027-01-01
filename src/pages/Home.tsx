@@ -36,9 +36,8 @@ export const Home: React.FC = () => {
                     },
                     "description": t('home.seo_description'),
                     "priceRange": "$$",
-                    "areaServed": "JP",
-                    "knowsLanguage": ["ja", "mn"],
-                    "sameAs": []
+                    "areaServed": "TW",
+                                        "sameAs": []
                 },
                 {
                     "@context": "https://schema.org",

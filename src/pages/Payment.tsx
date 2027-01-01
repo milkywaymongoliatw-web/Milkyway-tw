@@ -216,7 +216,7 @@ export const Payment: React.FC = () => {
                 // 기준으로 전날 15:00Z가 되어 출발일이 하루 앞당겨 저장된다 → "YYYY-MM-DD"로 저장.
                 newReservation.start_date = toLocalDateKey(selectedStartDate);
                 newReservation.end_date = endDate ? toLocalDateKey(endDate) : null;
-                newReservation.duration = `${parsedDuration.nights}박 ${parsedDuration.days}일`;
+                newReservation.duration = `${parsedDuration.days}天${parsedDuration.nights}夜`;
             } else if (isQuote) {
                 // For quotes, use duration string from product if available
                 newReservation.duration = product.duration || null;

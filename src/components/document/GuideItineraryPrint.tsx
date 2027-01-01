@@ -101,7 +101,7 @@ export const GuideItineraryPrint: React.FC<GuideItineraryPrintProps> = ({ reserv
                 .guide-print-page {
                     width: 100%; max-width: 920px; margin: 0 auto; padding: 24px 28px 32px;
                     color: #17202b; background: #fff;
-                    font-family: 'Noto Sans TC', 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Pretendard', 'Malgun Gothic', Arial, sans-serif;
+                    font-family: Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;
                     -webkit-print-color-adjust: exact; print-color-adjust: exact;
                 }
                 .guide-cover { break-after: page; page-break-after: always; }

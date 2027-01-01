@@ -441,7 +441,7 @@
       "selected_range": "已選擇的旅遊期間",
       "selected_range_format": "{{startDate}} ~ {{endDate}}",
       "duration_format": "({{days}}天{{nights}}夜)",
-      "locale_date": "ja-JP"
+      "locale_date": "zh-TW"
     },
     "guest_selection": {
       "title": "選擇人數",

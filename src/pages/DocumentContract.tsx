@@ -430,7 +430,7 @@ export const DocumentContract: React.FC = () => {
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                                     <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '-0.02em', color: C.ink }}>{COMPANY_INFO.nameJa}</span>
-                                    <Kicker>MILKYWAY JAPAN</Kicker>
+                                    <Kicker>MILKYWAY MONGOLIA</Kicker>
                                 </div>
                                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end', marginLeft: 'auto' }}>
                                     {([['開立日期', issuedDate], ['契約編號', contractNumber]] as const).map(([k, v]) => (

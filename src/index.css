@@ -44,7 +44,7 @@
 }
 
 body {
-    font-family: 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+    font-family: Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif !important;
     -webkit-tap-highlight-color: transparent;
     margin: 0;
     padding: 0;

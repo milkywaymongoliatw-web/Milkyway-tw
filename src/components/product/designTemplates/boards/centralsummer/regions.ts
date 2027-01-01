@@ -470,9 +470,9 @@ export function regionMap({ map }: RegionView, variant: 'pc' | 'mobile'): string
 /* 고비 시안의 코스 목록 — 숫자만 든 작은 동그라미. 앞 = 중앙몽골 시안의 줄, 뒤 = 고비 시안의 줄 */
 export const PLAIN_ROW: Record<'pc' | 'mobile', [string, string][]> = {
     pc: [['grid-template-columns:92px 1fr 160px; gap:24px', 'grid-template-columns:72px 1fr 160px; gap:26px'], ['top:92px; bottom:-40px', 'top:72px; bottom:-34px'], ['width:92px; height:92px', 'width:72px; height:72px'],
-        ['font-size:23px; font-weight:800; letter-spacing:-0.03em', "font-family:Montserrat,'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei',sans-serif; font-size:27px; font-weight:800"], ['第{{n}}天', '{{n}}']],
+        ['font-size:23px; font-weight:800; letter-spacing:-0.03em', "font-family:Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif; font-size:27px; font-weight:800"], ['第{{n}}天', '{{n}}']],
     mobile: [['grid-template-columns:50px 1fr 78px; gap:11px', 'grid-template-columns:42px 1fr 78px; gap:12px'], ['top:50px; bottom:-24px', 'top:42px; bottom:-22px'], ['width:50px; height:50px', 'width:42px; height:42px'],
-        ['font-size:14px; font-weight:800; letter-spacing:-0.03em', "font-family:Montserrat,'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei',sans-serif; font-size:16px; font-weight:800"], ['第{{n}}天', '{{n}}']],
+        ['font-size:14px; font-weight:800; letter-spacing:-0.03em', "font-family:Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif; font-size:16px; font-weight:800"], ['第{{n}}天', '{{n}}']],
 };
 /** 고비 시안의 코스 카드 자리 */
 export const PLAIN_CARD: Record<'pc' | 'mobile', [string, string]> = { pc: ['margin-top:170px', 'margin-top:130px'], mobile: ['margin-top:84px', 'margin-top:64px'] };

@@ -248,7 +248,7 @@ function CentralSummer({ variant, v, instances, days, region }: DesignTemplatePr
                 className="csn"
                 lang="zh-Hant-TW"
                 data-df-scope=""
-                style={{ width: variant === 'pc' ? 860 : 430, margin: '0 auto', background: '#EFEFED', color: '#111315', overflow: 'hidden', wordBreak: 'auto-phrase' as never, lineBreak: 'strict', fontFamily: "'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system,sans-serif" }}
+                style={{ width: variant === 'pc' ? 860 : 430, margin: '0 auto', background: '#EFEFED', color: '#111315', overflow: 'hidden', wordBreak: 'auto-phrase' as never, lineBreak: 'strict', fontFamily: "Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif" }}
                 dangerouslySetInnerHTML={inner}
             />
         </>
