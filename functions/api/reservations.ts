@@ -366,7 +366,7 @@ app.post('/', async (c) => {
     if (quoteId) {
         const q: any = await c.env.DB.prepare('SELECT id, status, user_id FROM quotes WHERE id = ?').bind(quoteId).first();
         if (!q) return c.json({ error: 'Quote not found' }, 404);
-        if (q.status === 'converted') return c.json({ error: 'この見積はすでに予約に変換されています。(이미 예약으로 전환된 견적입니다 — 통합 예약관리에서 해당 예약을 확인하세요)', code: 'already_converted' }, 409);
+        if (q.status === 'converted') return c.json({ error: '此報價已轉為預約。(이미 예약으로 전환된 견적입니다 — 통합 예약관리에서 해당 예약을 확인하세요)', code: 'already_converted' }, 409);
         if (!isAdmin && q.user_id && q.user_id !== user.id) return c.json({ error: 'Forbidden' }, 403);
     }
 

@@ -17,7 +17,8 @@ async function copyFromSource(bucket: any, path: string, later: (p: Promise<unkn
     const type = res.headers.get('content-type') || '';
     if (!res.ok || !/^(image|video)\//.test(type)) return null;
     const body = await res.arrayBuffer();
-    later(bucket.put(path, body, { httpMetadata: { contentType: type } }));
+    // 사진 창고(R2)를 아직 켜지 않았어도 사진은 보인다 — 저장만 하지 않는다.
+    if (bucket) later(bucket.put(path, body, { httpMetadata: { contentType: type } }));
     return new Response(body, { headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=31536000', 'X-Content-Type-Options': 'nosniff' } });
 }
 
@@ -38,12 +39,8 @@ app.get('/*', async (c) => {
         return c.json({ error: 'Image not found' }, 404);
     }
 
-    if (!c.env.BUCKET) {
-        return c.json({ error: 'Storage not configured properly' }, 500);
-    }
-
     try {
-        const object = await c.env.BUCKET.get(path);
+        const object = c.env.BUCKET ? await c.env.BUCKET.get(path) : null;
 
         if (!object) {
             const copied = await copyFromSource(c.env.BUCKET, path, (p) => c.executionCtx.waitUntil(p));

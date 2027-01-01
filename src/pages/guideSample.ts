@@ -7,7 +7,7 @@ export const GUIDE_SAMPLE_TOKEN = 'sample';
 const stay = (name: string, roomType: string, address: string) => ({
     name, altName: '', roomType, type: 'ger', address, phone: '+976 9900 0000',
     checkIn: '14:00', checkOut: '11:00', mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
-    roomCount: 2, occupancy: '2名1室',
+    roomCount: 2, occupancy: '2人1室',
 });
 
 /** 오늘(몽골 시각) 기준으로 날짜를 옮긴 견본 — 언제 열어도 「투어 2일째」 화면이 보인다. */
@@ -44,8 +44,8 @@ export const guideSample = () => ({
     },
     tour: {
         reservationNumber: 'MW-SAMPLE',
-        productName: 'ゴビ砂漠と星空 4泊5日（見本）',
-        leadName: '見本 太郎',
+        productName: '戈壁沙漠與星空 5天4夜（範例）',
+        leadName: '範例 小明',
         travelers: 4,
         startDate: iso(-1),
         endDate: iso(3),
@@ -53,18 +53,18 @@ export const guideSample = () => ({
         departure: { date: iso(3), time: '08:00', flight: 'OM501' },
         pickupAt: `${iso(-1)}T13:30`,
         pickupFlight: 'OM502',
-        customerNote: '星空の写真をたくさん撮りたいです。1名は乗り物酔いしやすいので前の席希望。連絡先 ［電話番号非表示］',
-        fieldNote: '2日目の昼食は遊牧民のお宅でホルホグ。',
-        guideName: '見本ガイド',
-        vehicle: { type: 'ランドクルーザー', plate: '00-00 УБА' },
-        driver: { name: 'ドライバー（見本）', phone: '+976 9900 0001' },
+        customerNote: '想多拍一些星空照片。其中1位容易暈車，希望坐前座。聯絡方式 ［電話號碼不顯示］',
+        fieldNote: '第2天午餐在牧民家享用石頭燜羊肉（Khorkhog）。',
+        guideName: '範例導遊',
+        vehicle: { type: 'Land Cruiser', plate: '00-00 УБА' },
+        driver: { name: '司機（範例）', phone: '+976 9900 0001' },
     },
     days: [
-        { day: 1, date: '', title: 'ウランバートル到着', region: 'ウランバートル', summary: '空港でお迎え後、市内観光。', activities: [{ time: '14:30', title: 'ガンダン寺', description: '' }, { time: '17:00', title: 'ザイサン・トルゴイ', description: '夕方の市内眺望' }], meals: { dinner: 'モンゴル料理' }, stay: stay('Blue Sky Hotel', '4つ星ホテル（2名1室）', 'Peace Ave 17, Ulaanbaatar') },
-        { day: 2, date: '', title: 'ゴビへ移動', region: '南ゴビ', summary: '国内線または陸路で南ゴビへ。', move: '車で約8時間', activities: [{ time: '', title: '遊牧民宅訪問', description: '馬乳酒の試飲' }], meals: { breakfast: true, lunch: 'ホルホグ', dinner: true }, stay: stay('Gobi Mirage Camp', '高級ゲル（2名1室）', 'Dalanzadgad, Umnugovi') },
-        { day: 3, date: '', title: 'ホンゴル砂丘', region: '南ゴビ', summary: 'ラクダ乗りと砂丘の夕日、夜は星空観察。', activities: [{ time: '16:00', title: 'ラクダ乗り', description: '' }, { time: '21:30', title: '星空観察', description: '' }], meals: { breakfast: true, lunch: true, dinner: true }, stay: stay('Gobi Mirage Camp', '高級ゲル（2名1室）', 'Dalanzadgad, Umnugovi') },
-        { day: 4, date: '', title: 'ウランバートルへ戻る', region: 'ウランバートル', summary: '市内でお土産と民族ショー。', activities: [{ time: '18:00', title: '民族ショー', description: '' }], meals: { breakfast: true, dinner: true }, stay: stay('Blue Sky Hotel', '4つ星ホテル（2名1室）', 'Peace Ave 17, Ulaanbaatar') },
-        { day: 5, date: '', title: '帰国', region: 'ウランバートル', summary: '空港へお送り。', activities: [], meals: { breakfast: '朝食ボックス' }, stay: null },
+        { day: 1, date: '', title: '抵達烏蘭巴托', region: '烏蘭巴托', summary: '機場接機後，市區觀光。', activities: [{ time: '14:30', title: '甘丹寺', description: '' }, { time: '17:00', title: '宰桑紀念碑', description: '傍晚眺望市區' }], meals: { dinner: '蒙古料理' }, stay: stay('Blue Sky Hotel', '四星級飯店（2人1室）', 'Peace Ave 17, Ulaanbaatar') },
+        { day: 2, date: '', title: '前往戈壁', region: '南戈壁', summary: '搭乘國內線或走陸路前往南戈壁。', move: '車程約8小時', activities: [{ time: '', title: '拜訪牧民家庭', description: '試喝馬奶酒' }], meals: { breakfast: true, lunch: '石頭燜羊肉（Khorkhog）', dinner: true }, stay: stay('Gobi Mirage Camp', '豪華蒙古包（2人1室）', 'Dalanzadgad, Umnugovi') },
+        { day: 3, date: '', title: '洪戈爾沙丘', region: '南戈壁', summary: '騎駱駝、欣賞沙丘夕陽，夜晚觀星。', activities: [{ time: '16:00', title: '騎駱駝', description: '' }, { time: '21:30', title: '觀星', description: '' }], meals: { breakfast: true, lunch: true, dinner: true }, stay: stay('Gobi Mirage Camp', '豪華蒙古包（2人1室）', 'Dalanzadgad, Umnugovi') },
+        { day: 4, date: '', title: '返回烏蘭巴托', region: '烏蘭巴托', summary: '在市區選購伴手禮並欣賞民族表演。', activities: [{ time: '18:00', title: '民族表演', description: '' }], meals: { breakfast: true, dinner: true }, stay: stay('Blue Sky Hotel', '四星級飯店（2人1室）', 'Peace Ave 17, Ulaanbaatar') },
+        { day: 5, date: '', title: '回國', region: '烏蘭巴托', summary: '送往機場。', activities: [], meals: { breakfast: '早餐餐盒' }, stay: null },
     ],
     balance: { amount: 180000, got: false, gotYen: 0, gotAt: '', collected: false, canSave: true, officeDone: false, receipt: null, canSign: true, cash: { yen: 180000, rate: 22.4, amount: 0, ready: false } },
 });
