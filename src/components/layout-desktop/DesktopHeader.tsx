@@ -216,7 +216,7 @@ export function DesktopHeader() {
         <div style={{ display: 'contents', fontFamily: SEED.font, color: SEED.color.gray900 }}>
             <style>{SHELL_CSS}</style>
             <div style={{ background: SEED.color.gray00 }}>
-                <div style={{ ...ROW, minHeight: 84, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px' }}>
+                <div style={{ ...ROW, minHeight: 84, display: 'flex', flexWrap: 'nowrap', alignItems: 'center', gap: '12px 24px' }}>
                     <a
                         href="/"
                         onClick={(e) => { e.preventDefault(); navigate('/'); }}
@@ -231,7 +231,7 @@ export function DesktopHeader() {
                         </span>
                     </a>
 
-                    <form ref={boxRef} role="search" onSubmit={onSubmit} style={{ position: 'relative', flex: '1 1 220px', maxWidth: 400 }}>
+                    <form ref={boxRef} role="search" onSubmit={onSubmit} style={{ position: 'relative', flex: '1 1 220px', minWidth: 0, maxWidth: 400 }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 10, height: 46, padding: '0 6px 0 20px', borderRadius: 9999, background: SEED.color.gray100 }}>
                             <span className="sr-only">搜尋行程</span>
                             <input
@@ -380,7 +380,7 @@ export function DesktopHeader() {
                         )}
                     </form>
 
-                    <div className="mw-hide-narrow" style={{ flex: '0 1 200px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 14 }}>
+                    <div className="mw-hide-narrow" style={{ flex: '0 0 auto', display: 'flex', alignItems: 'center', gap: 14 }}>
                         <span style={{ fontSize: 13, color: SEED.color.gray600, whiteSpace: 'nowrap' }}>推薦關鍵字</span>
                         <button
                             type="button"
@@ -402,7 +402,7 @@ export function DesktopHeader() {
                         </button>
                     </div>
 
-                    <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div style={{ marginLeft: 'auto', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
                         <IconLink label="通知" icon={SI.bell} badge={me ? unreadCount : 0} onClick={() => navigate(me ? '/mypage/notifications' : '/login')} />
                         <IconLink label="收藏" icon={SI.heart} badge={wishlist.count} onClick={() => navigate('/mypage/wishlist')} />
                         <IconLink label={me ? '會員中心' : '登入'} icon={SI.user} onClick={() => navigate(me ? '/mypage' : '/login')} />
