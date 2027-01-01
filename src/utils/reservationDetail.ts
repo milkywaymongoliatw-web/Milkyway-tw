@@ -78,7 +78,7 @@ export const formatDateShort = (iso?: string) => {
     if (!iso) return '';
     try {
         const d = new Date(iso);
-        const weekdays = ['天', '一', '二', '三', '四', '五', '六'];
+        const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
         const y = d.getFullYear();
         const m = d.getMonth() + 1;
         const day = d.getDate();

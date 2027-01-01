@@ -46,7 +46,7 @@ export const formatRange = (start?: string, end?: string) => {
         if (!iso) return '';
         const d = new Date(iso);
         if (Number.isNaN(d.getTime())) return iso || '';
-        const wd = ['天', '一', '二', '三', '四', '五', '六'][d.getDay()];
+        const wd = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
         return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}(${wd})`;
     };
     const s = f(start), e = f(end);
@@ -57,7 +57,7 @@ export const dayDate = (start: string | undefined, dayNum: number) => {
     const d = new Date(start);
     if (Number.isNaN(d.getTime())) return '';
     d.setDate(d.getDate() + dayNum - 1);
-    const wd = ['天', '一', '二', '三', '四', '五', '六'][d.getDay()];
+    const wd = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
     return `${d.getMonth() + 1}.${d.getDate()} ${wd}`;
 };
 export const displayDayDate = (explicitDate: string | undefined, start: string | undefined, dayNum: number) => {
@@ -66,7 +66,7 @@ export const displayDayDate = (explicitDate: string | undefined, start: string |
     const iso = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (!iso) return value;
     const d = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
-    const wd = ['天', '一', '二', '三', '四', '五', '六'][d.getDay()];
+    const wd = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
     return `${d.getMonth() + 1}.${d.getDate()} ${wd}`;
 };
 export const computeDuration = (start?: string, end?: string) => {

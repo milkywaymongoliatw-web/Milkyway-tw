@@ -9,5 +9,5 @@ export const TX = {
     dayN: (n: number) => n + '天', whole: '整趟行程', wholeS: '日薪等與日期無關的經費', today: '今天', nextUp: '下一個行程', planned: '預定', asPlan: '與預定相符', otherAmt: '金額不同', phone: '電話', map: '地圖', addCost: '新增其他支出', unplanned: '預定外', paid: '已支付',
     left: '剩餘金額', over: '超支（代墊）', spent: '使用的金額', planTotal: '預定經費', got: '收取的金額', takeYen: '應向旅客收取的尾款', getSign: '收款並請旅客簽名', costs: '經費', okd: '已確認', send: '提交給辦公室', sendLeft: (n: number) => '還有' + n + '項，請確認', sent: '已送出',
     wish: '旅客的需求', memo: '辦公室備註', flight: '旅客的航班', plan: '行程表', stay1: '住宿', pick: '接機', car: '車輛', guests: '人數', arr: '抵達', dep: '出發', stays: '住宿', rules: '行程中應遵守事項', office: '致電辦公室', zero: '未使用', more: (x: string) => '比預定 ' + x + ' 多', less: (x: string) => '比預定 ' + x + ' 少', photo: '拍收據', photoN: (n: number) => '收據 ' + n + '張・重拍', save: '儲存', add: '新增', when: '時間', review: '提交前確認', diff: '差額', back: (x: string) => '剩餘 ' + x + ' 請退回辦公室。', owe: '由辦公室結算。', note: '給辦公室的備註（選填）', doSend: '以此內容提交',
-    tabs: ['日程', '尾款', '經費', '資訊'], cats: ['餐食', '門票', '體驗', '燃料', '住宿', '其他'], wk: ['四', '五', '六', '天', '一', '二'] }
+    tabs: ['日程', '尾款', '經費', '資訊'], cats: ['餐食', '門票', '體驗', '燃料', '住宿', '其他'], wk: ['四', '五', '六', '日', '一', '二'] }
 };

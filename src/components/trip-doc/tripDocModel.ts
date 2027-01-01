@@ -229,7 +229,7 @@ export const countPeople = (v: any): number => {
     return Math.max(1, nums.reduce((s, x) => s + parseInt(x, 10), 0));
 };
 
-const WD = ['天', '一', '二', '三', '四', '五', '六'];
+const WD = ['日', '一', '二', '三', '四', '五', '六'];
 const WD_FULL = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
 export const parseDate = (iso?: string | null): Date | null => {

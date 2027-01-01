@@ -74,7 +74,7 @@ export const KH_TOURS = {
 export const KH_GALLERY: WhiteTheme['gallery'] = [
     {
         eyebrow: '清澈湖水與針葉林草原',
-        title: 'Milkyway Mongolia帶您看見\n與眾不同的藍，庫蘇古爾湖',
+        title: 'Milkyway Mongolia 帶您看見\n與眾不同的藍，庫蘇古爾湖',
         text: '清澈見底的湖水，與馬兒吃草的湖畔草原。\n淺灘染成翡翠色，深處則是濃郁的藍。',
         wideFirst: true,
         cols: [

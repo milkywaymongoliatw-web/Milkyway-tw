@@ -64,7 +64,7 @@ const findTodayRow = (rows: Array<{ label: string; value: string }>): number => 
     if (rows.length === 0) return -1;
     const day = new Date().getDay();
     const labels: Record<number, string[]> = {
-        0: ['天', 'Sun', '일'],
+        0: ['日', 'Sun', '일'],
         1: ['一', 'Mon', '월'],
         2: ['二', 'Tue', '화'],
         3: ['三', 'Wed', '수'],

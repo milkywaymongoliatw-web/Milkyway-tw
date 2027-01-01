@@ -203,7 +203,7 @@ export function MilkyWayCalendar({ pc }: { pc: boolean }) {
     const calendar = (
         <div style={pc ? { flex: '1 1 600px', minWidth: 0, padding: 28, borderRadius: SEED.radius.medium, border: `1px solid ${SEED.color.gray200}`, background: SEED.color.gray00 } : { padding: 16, borderRadius: SEED.radius.medium, border: `1px solid ${SEED.color.gray200}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: pc ? 10 : 8, marginBottom: pc ? 20 : 12 }}>
-                <strong aria-live="polite" style={{ flex: '1 1 auto', fontSize: pc ? 22 : 18, fontWeight: 700, color: SEED.color.gray900, fontVariantNumeric: 'tabular-nums' }}>{y}年{m + 1}一</strong>
+                <strong aria-live="polite" style={{ flex: '1 1 auto', fontSize: pc ? 22 : 18, fontWeight: 700, color: SEED.color.gray900, fontVariantNumeric: 'tabular-nums' }}>{y}年{m + 1}月</strong>
                 <button type="button" onClick={() => setOffset(0)} style={{ height: 40, padding: pc ? '0 16px' : '0 12px', borderRadius: 9999, border: `1px solid ${SEED.color.gray300}`, background: SEED.color.gray00, fontFamily: 'inherit', fontSize: pc ? 14 : 13, fontWeight: 700, color: SEED.color.gray900, cursor: 'pointer' }}>今天</button>
                 <button type="button" aria-label="上個月" onClick={() => setOffset(offset - 1)} style={round}><MIcon d={GI.back} size={18} width={2} /></button>
                 <button type="button" aria-label="下個月" onClick={() => setOffset(offset + 1)} style={round}><MIcon d={GI.chevron} size={18} width={2} /></button>
@@ -257,7 +257,7 @@ export function MilkyWayCalendar({ pc }: { pc: boolean }) {
                     </p>
                 </div>
                 <div style={pc ? {} : { padding: 14, borderRadius: SEED.radius.medium, background: 'rgba(255,255,255,0.08)' }}>
-                    <p style={{ margin: pc ? '0 0 10px' : '0 0 4px', fontSize: pc ? 13 : 12, fontWeight: pc ? 700 : 400, color: 'rgba(255,255,255,0.7)' }}>{m + 1}當月最佳期間</p>
+                    <p style={{ margin: pc ? '0 0 10px' : '0 0 4px', fontSize: pc ? 13 : 12, fontWeight: pc ? 700 : 400, color: 'rgba(255,255,255,0.7)' }}>{m + 1}月的最佳期間</p>
                     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: pc ? 8 : 2 }}>
                         {(ranges.length ? ranges : ['本月沒有最佳觀賞日']).map((r) => <li key={r} style={{ fontSize: pc ? 16 : 15, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{r}</li>)}
                     </ul>

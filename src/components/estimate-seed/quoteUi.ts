@@ -51,7 +51,7 @@ export function useStickyTop(ref: RefObject<HTMLElement | null>, top: number) {
     return value;
 }
 
-const JP_WEEK = ['天', '一', '二', '三', '四', '五', '六'];
+const JP_WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 
 /**
  * 「2027年8月1日（日）」 / 「2027年8月1日 14:30」 for a date or datetime-local value.

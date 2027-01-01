@@ -219,7 +219,7 @@ export const moonIllum = (p: number) => (1 - Math.cos(2 * Math.PI * p)) / 2;
 export const moonShadow = (p: number, size: number) => Math.round((p < 0.5 ? -2 * p : 2 - 2 * p) * size * 10) / 10;
 export const isMilkyWayNight = (y: number, m: number, d: number) => moonIllum(moonPhase(y, m, d)) < 0.2;
 
-export const WEEKDAYS = ['天', '一', '二', '三', '四', '五', '六'];
+export const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 
 export interface CalCell { day: number; best: boolean; today: boolean; phase: number }
 

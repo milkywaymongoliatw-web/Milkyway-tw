@@ -41,7 +41,7 @@ const X = {
         noDueH: '沒有需要收取的尾款', noDueD: '尾款已由辦公室收取。', prepH: '辦公室正在準備經費', prepD: '準備完成後會顯示在這裡。', askH: '辦公室請您修改',
         beforeT: '行程尚未開始', beforeK: '開始日期', offline: (n: number) => `目前離線。已將${n}筆資料儲存在手機中。`, sending: '提交中…', saving: '儲存中…', wait: '請等待儲存完成。',
         none: '無', noFlight: '尚未登錄航班。請向辦公室確認。', driver: '司機', photoFail: '無法讀取照片，請重新拍攝。', diffK: '應收金額', signFail: '儲存失敗，請再按一次。', close: '關閉',
-        wk: ['天', '一', '二', '三', '四', '五', '六'],
+        wk: ['日', '一', '二', '三', '四', '五', '六'],
     },
 };
 const EXTRA = ['meal', 'entry', 'activity', 'fuel', 'stay', 'other'];
