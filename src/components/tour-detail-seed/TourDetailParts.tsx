@@ -10,7 +10,7 @@ import { SeedHeart, SeedStars } from '../home-seed/SeedParts';
 import { HI, seedPrice } from '../home-seed/seedHome';
 import { MPhoto } from '../mobile/mobileUi';
 import { DetailBlocks } from '../product/detail/DetailParts';
-import { TourTypes } from '../product/detail/TourTypes';
+import { TourTypes } from '../product/detail/TourTypes.tsx';
 import type { DetailSectionId, DetailTab, ReviewSummary } from '../product/detail/productDetailData';
 import { NOTICE_LINES_SHOWN, STAY_TYPES } from './tourDetailContent';
 import { PhotoEdge, TourBadge } from '../tour-card/TourBadge';
