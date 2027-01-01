@@ -226,7 +226,7 @@ app.post('/apply', async (c) => {
                            <p><strong>語言:</strong> ${escapeHtml(languages.join(', '))}</p>
                            <p><strong>日語・職務:</strong> ${escapeHtml(guideProfileLineJa(profile))}</p>
                            <p><strong>專長領域:</strong> ${escapeHtml(specialties.join(', '))}</p>
-                           <p><a href="https://milkyway-tw.pages.dev/admin/guides">在管理頁面確認</a></p>`);
+                           <p><a href="https://milkywaymongolia-tw.com/admin/guides">在管理頁面確認</a></p>`);
 
         return c.json({ success: true, id, status, invite: invite ? (invited ? 'used' : 'invalid') : 'none' });
     } catch (e: any) {

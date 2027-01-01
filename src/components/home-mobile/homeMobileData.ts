@@ -50,7 +50,7 @@ export const toPath = (link?: string, fallback = '/products') => {
     if (!l) return fallback;
     try {
         const u = new URL(l, window.location.origin);
-        if (u.hostname === window.location.hostname || u.hostname.endsWith('milkyway-tw.pages.dev')) {
+        if (u.hostname === window.location.hostname || u.hostname.endsWith('milkywaymongolia-tw.com') || u.hostname.endsWith('milkyway-tw.pages.dev')) {
             return u.pathname + u.search;
         }
         return l;

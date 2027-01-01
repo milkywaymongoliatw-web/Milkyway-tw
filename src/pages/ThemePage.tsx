@@ -35,7 +35,7 @@ const SCREENS: Record<string, ReturnType<typeof screen>> = {
     'horse-riding': screen(HORSE_THEME, () => import('../components/theme-white/horseArt')),
 };
 
-const SITE = 'https://milkyway-tw.pages.dev';
+const SITE = 'https://milkywaymongolia-tw.com';
 /** 数字・英字は Montserrat、文章は Pretendard JP */
 const NUM = `'Montserrat', ${SEED.font}`;
 // 가이드 화면(GuideTour)과 같은 방법 · 같은 id 로 한 번만 불러온다

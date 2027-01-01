@@ -24,7 +24,7 @@ const isAppPath = (path: string) => {
     return ROUTES.some((pat) => pat.length === segs.length && pat.every((s, i) => s.startsWith(':') || s === segs[i]));
 };
 const HANGUL = /[가-힣]/;
-const SITE = 'https://milkyway-tw.pages.dev';
+const SITE = 'https://milkywaymongolia-tw.com';
 
 /** 본문 안 우리 사이트 링크 중 화면이 없는 주소(예: 예전 /quote). */
 function brokenLinks(html: string): string[] {

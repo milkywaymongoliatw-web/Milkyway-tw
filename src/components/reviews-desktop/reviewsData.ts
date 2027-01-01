@@ -191,7 +191,7 @@ export function reviewsSeoProps(total: number, average: string) {
                       '@context': 'https://schema.org',
                       '@type': 'TravelAgency',
                       name: 'Milkyway Mongolia',
-                      url: 'https://milkyway-tw.pages.dev',
+                      url: 'https://milkywaymongolia-tw.com',
                       aggregateRating: {
                           '@type': 'AggregateRating',
                           ratingValue: average,

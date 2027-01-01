@@ -19,7 +19,7 @@ import { faqPageLd, seoDescriptionOf, seoTitleOf } from '../../lib/magazineSeo';
 import { productPath } from '../../lib/tourPath';
 import { dbTimeIso } from '../../lib/magazineSchedule';
 
-const SITE = 'https://milkyway-tw.pages.dev';
+const SITE = 'https://milkywaymongolia-tw.com';
 const abs = (u: string) => (u.startsWith('http') ? u : `${SITE}${u.startsWith('/') ? '' : '/'}${u}`);
 
 /** Newer/older neighbours: series order for numbered posts, otherwise date order within the same kind. */

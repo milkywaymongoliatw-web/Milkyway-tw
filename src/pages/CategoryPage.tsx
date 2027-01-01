@@ -111,15 +111,15 @@ const CategoryLanding: React.FC = () => {
     // ─── Structured Data (JSON-LD) for SEO ──────────────────────────
     const catSeo = findCategorySeo(slug);
     const seoDescription = catSeo?.description || category.landing_hero_subtitle || category.description || `為您介紹${category.name}的蒙古行程。`;
-    const seoUrl = `https://milkyway-tw.pages.dev/category/${slug}`;
+    const seoUrl = `https://milkywaymongolia-tw.com/category/${slug}`;
     const heroOgImage = heroImages[0]?.startsWith('http') ? heroImages[0] : undefined;
 
     const breadcrumbLd = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkyway-tw.pages.dev/' },
-            { '@type': 'ListItem', position: 2, name: '行程商品', item: 'https://milkyway-tw.pages.dev/products' },
+            { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkywaymongolia-tw.com/' },
+            { '@type': 'ListItem', position: 2, name: '行程商品', item: 'https://milkywaymongolia-tw.com/products' },
             { '@type': 'ListItem', position: 3, name: category.name, item: seoUrl },
         ],
     };
@@ -131,7 +131,7 @@ const CategoryLanding: React.FC = () => {
         itemListElement: products.slice(0, 20).map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            url: `https://milkyway-tw.pages.dev${productPath(p.id)}`,
+            url: `https://milkywaymongolia-tw.com${productPath(p.id)}`,
             name: p.name,
         })),
     };
@@ -143,7 +143,7 @@ const CategoryLanding: React.FC = () => {
         description: seoDescription,
         url: seoUrl,
         inLanguage: 'zh-Hant-TW',
-        isPartOf: { '@type': 'WebSite', name: 'Milkyway Mongolia', url: 'https://milkyway-tw.pages.dev' },
+        isPartOf: { '@type': 'WebSite', name: 'Milkyway Mongolia', url: 'https://milkywaymongolia-tw.com' },
     };
 
     return (

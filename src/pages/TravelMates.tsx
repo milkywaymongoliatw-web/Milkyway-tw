@@ -11,8 +11,8 @@ export const TravelMates: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkyway-tw.pages.dev/' },
-            { '@type': 'ListItem', position: 2, name: '徵旅伴', item: 'https://milkyway-tw.pages.dev/travel-mates' },
+            { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkywaymongolia-tw.com/' },
+            { '@type': 'ListItem', position: 2, name: '徵旅伴', item: 'https://milkywaymongolia-tw.com/travel-mates' },
         ],
     };
 

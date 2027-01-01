@@ -1,4 +1,4 @@
-const ORIGIN = 'https://milkyway-tw.pages.dev';
+const ORIGIN = 'https://milkywaymongolia-tw.com';
 /** 도메인을 연결하고 Cloudflare 이미지 변환을 켠 뒤 true 로 바꾼다. pages.dev 주소에서는 변환이 되지 않는다. */
 const TRANSFORM = false;
 const COVERS = '/img/covers/'; // 상품 대표 사진(2026-12-24, public/img) — 올린 사진처럼 보이는 크기로 줄여 받는다
@@ -8,7 +8,7 @@ const WIDTHS = [320, 480, 640, 960, 1280, 1720];
 export function uploadedImagePath(src: string): string | null {
     try {
         const url = new URL(src, ORIGIN);
-        if (url.origin !== ORIGIN && !url.hostname.endsWith('.milkyway-tw.pages.dev')) return null;
+        if (url.origin !== ORIGIN && !/(^|\.)milkyway-tw\.pages\.dev$/.test(url.hostname)) return null;
         return url.pathname.startsWith('/api/images/') || url.pathname.startsWith(COVERS) ? url.pathname : null;
     } catch { return null; }
 }

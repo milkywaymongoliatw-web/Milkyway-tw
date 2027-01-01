@@ -13,8 +13,8 @@ interface Env {
 
 const app = new Hono<{ Bindings: Env }>();
 
-const FROM = 'Milkyway Mongolia <noreply@mongolryokou.com>';
-const SITE_URL = 'https://milkyway-tw.pages.dev';
+const FROM = 'Milkyway Mongolia <noreply@milkywaymongolia-tw.com>';
+const SITE_URL = 'https://milkywaymongolia-tw.com';
 const CONTACT_EMAIL = 'info@mongolryokou.com';
 
 async function sendEmail(apiKey: string, to: string | string[], subject: string, html: string) {
@@ -123,7 +123,7 @@ function footer() {
     return `
         <div class="footer">
             Milkyway Mongolia / Mongolia Milky Way Travel<br>
-            <a href="${SITE_URL}">milkyway-tw.pages.dev</a> · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
+            <a href="${SITE_URL}">milkywaymongolia-tw.com</a> · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
         </div>
     `;
 }

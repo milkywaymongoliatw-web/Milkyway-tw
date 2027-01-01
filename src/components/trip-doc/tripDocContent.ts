@@ -30,7 +30,7 @@ export const COMPANY = {
     krRegNo: '730-54-00614',
     krRegName: 'HELLO BOLOR',
     instagram: 'milkyway.mongolia_jp',
-    site: 'milkyway-tw.pages.dev',
+    site: 'milkywaymongolia-tw.com',
 };
 
 export const TEAM = [

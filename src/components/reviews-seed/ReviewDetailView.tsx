@@ -254,7 +254,7 @@ function Detail({ id, pc, d, r }: { id: string; pc: boolean; d: DetailModel; r: 
                 datePublished: r.date.replace(/\./g, '-'),
                 reviewBody: r.content,
                 reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-                itemReviewed: { '@type': 'TouristTrip', name: r.productName, provider: { '@type': 'TravelAgency', name: 'Milkyway Mongolia', url: 'https://milkyway-tw.pages.dev' } },
+                itemReviewed: { '@type': 'TouristTrip', name: r.productName, provider: { '@type': 'TravelAgency', name: 'Milkyway Mongolia', url: 'https://milkywaymongolia-tw.com' } },
             }}
         />
     );

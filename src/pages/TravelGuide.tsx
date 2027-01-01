@@ -10,7 +10,7 @@ import { GuideHome } from '../components/guide-seed/GuideHome';
 import { GuideListView } from '../components/guide-seed/GuideListView';
 import { BlogListView } from '../components/guide-seed/BlogListView';
 
-const SITE = 'https://milkyway-tw.pages.dev';
+const SITE = 'https://milkywaymongolia-tw.com';
 
 /** CollectionPage + BreadcrumbList (+ ItemList when articles are given) for a guide index page. */
 function collectionLd(path: string, name: string, description: string, crumbs: Array<{ name: string; path: string }>, items?: GuideItem[]) {

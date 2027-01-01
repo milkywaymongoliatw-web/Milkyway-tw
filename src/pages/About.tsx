@@ -16,14 +16,14 @@ export const About: React.FC = () => {
             '@context': 'https://schema.org',
             '@type': 'AboutPage',
             name: '公司介紹 | Milkyway Mongolia',
-            url: 'https://milkyway-tw.pages.dev/about',
+            url: 'https://milkywaymongolia-tw.com/about',
             inLanguage: 'zh-Hant-TW',
             mainEntity: {
                 '@type': 'TravelAgency',
                 name: 'Milkyway Mongolia',
                 alternateName: ['Milkyway Mongolia', 'Milkyway Mongolia'],
-                url: 'https://milkyway-tw.pages.dev',
-                logo: 'https://milkyway-tw.pages.dev/favicon.png',
+                url: 'https://milkywaymongolia-tw.com',
+                logo: 'https://milkywaymongolia-tw.com/favicon.png',
                 founder: [
                     { '@type': 'Person', name: 'Bilguun', jobTitle: '代表' },
                     { '@type': 'Person', name: 'Gantuu', jobTitle: '副代表' },
@@ -44,8 +44,8 @@ export const About: React.FC = () => {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkyway-tw.pages.dev/' },
-                { '@type': 'ListItem', position: 2, name: '公司介紹', item: 'https://milkyway-tw.pages.dev/about' },
+                { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkywaymongolia-tw.com/' },
+                { '@type': 'ListItem', position: 2, name: '公司介紹', item: 'https://milkywaymongolia-tw.com/about' },
             ],
         },
     ];

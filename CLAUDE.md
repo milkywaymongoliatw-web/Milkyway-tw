@@ -8,5 +8,5 @@
 - 글꼴: Pretendard(한글 · 영문 · 숫자) + Noto Sans TC(한자) + Montserrat(금액 등 숫자).
 - 기간 표기는 「4天3夜」. 코드가 이 모양을 읽으므로 바꾸지 말 것(productTitle.ts, autoRoute.ts, matesData.ts).
 - 사진: 우리 창고에 없으면 `functions/api/images/[...path].ts` 가 일본 사이트의 공개 사진을 한 번 읽어 와 저장한다.
-- 공개 전이라 `public/robots.txt` 가 검색을 막고 있다. 주소(`milkyway-tw.pages.dev`)는 도메인이 정해지면 한꺼번에 바꾼다.
+- 공개 전이라 `public/robots.txt` 가 검색을 막고 있다. 사이트 주소는 `milkywaymongolia-tw.com`(아직 연결 전, 시험 주소는 `milkyway-tw.pages.dev`).
 - 화면을 추가하면 `functions/lib/appRoutes.json` 에도 넣는다(`npm run build` 가 검사).

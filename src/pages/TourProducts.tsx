@@ -21,8 +21,8 @@ export const TourProducts: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkyway-tw.pages.dev/' },
-            { '@type': 'ListItem', position: 2, name: '蒙古行程一覽', item: 'https://milkyway-tw.pages.dev/products' },
+            { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://milkywaymongolia-tw.com/' },
+            { '@type': 'ListItem', position: 2, name: '蒙古行程一覽', item: 'https://milkywaymongolia-tw.com/products' },
         ],
     };
 
@@ -33,7 +33,7 @@ export const TourProducts: React.FC = () => {
         itemListElement: products.slice(0, 30).map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            url: `https://milkyway-tw.pages.dev${productPath(p.id)}`,
+            url: `https://milkywaymongolia-tw.com${productPath(p.id)}`,
             name: p.name,
         })),
     };
@@ -43,9 +43,9 @@ export const TourProducts: React.FC = () => {
         '@type': 'CollectionPage',
         name: '蒙古行程一覽 | Milkyway Mongolia',
         description: t('products.seo_description'),
-        url: 'https://milkyway-tw.pages.dev/products',
+        url: 'https://milkywaymongolia-tw.com/products',
         inLanguage: 'zh-Hant-TW',
-        isPartOf: { '@type': 'WebSite', name: 'Milkyway Mongolia', url: 'https://milkyway-tw.pages.dev' },
+        isPartOf: { '@type': 'WebSite', name: 'Milkyway Mongolia', url: 'https://milkywaymongolia-tw.com' },
     };
 
     const seo = (

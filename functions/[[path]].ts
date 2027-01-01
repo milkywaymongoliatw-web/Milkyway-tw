@@ -168,16 +168,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         return rewritten;
     }
 
+    // 미리보기(*.pages.dev)에서는 그 안에서 확인할 수 있게 같은 호스트로 보낸다
+    const redirectHost = url.hostname.endsWith('.pages.dev') ? url.origin : SEO_CONSTANTS.SITE_URL;
     // Legacy Redirects
     if (path.startsWith('/shop_view') || url.searchParams.has('idx')) {
-        return Response.redirect(`${SEO_CONSTANTS.SITE_URL}/products`, 301);
+        return Response.redirect(`${redirectHost}/products`, 301);
     }
     // 매거진 글 끝 「お見積もり」 링크가 없는 주소 /quote 로 나간 적이 있다(2026-12-11) — 견적 화면으로.
     if (/^\/quote\/?$/i.test(path)) {
-        return Response.redirect(`${SEO_CONSTANTS.SITE_URL}/custom-estimate${url.search}`, 301);
+        return Response.redirect(`${redirectHost}/custom-estimate${url.search}`, 301);
     }
-    // 미리보기(*.pages.dev)에서는 그 안에서 확인할 수 있게 같은 호스트로 보낸다
-    const redirectHost = url.hostname.endsWith('.pages.dev') ? url.origin : SEO_CONSTANTS.SITE_URL;
     // 흰색 테마 페이지가 대신하는 카테고리 4개(2026-12-22)
     const movedCategory = movedCategoryPath(path);
     if (movedCategory) {

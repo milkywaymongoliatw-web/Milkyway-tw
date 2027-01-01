@@ -23,11 +23,11 @@ export const Home: React.FC = () => {
                 {
                     "@context": "https://schema.org",
                     "@type": "TravelAgency",
-                    "@id": "https://milkyway-tw.pages.dev/#organization",
+                    "@id": "https://milkywaymongolia-tw.com/#organization",
                     "name": "Milkyway Mongolia",
                     "alternateName": "Milkyway Mongolia",
-                    "image": "https://milkyway-tw.pages.dev/og-image.jpg",
-                    "url": "https://milkyway-tw.pages.dev",
+                    "image": "https://milkywaymongolia-tw.com/og-image.jpg",
+                    "url": "https://milkywaymongolia-tw.com",
                     "email": "info@mongolryokou.com",
                     "address": {
                         "@type": "PostalAddress",
@@ -42,16 +42,16 @@ export const Home: React.FC = () => {
                 {
                     "@context": "https://schema.org",
                     "@type": "WebSite",
-                    "@id": "https://milkyway-tw.pages.dev/#website",
-                    "url": "https://milkyway-tw.pages.dev",
+                    "@id": "https://milkywaymongolia-tw.com/#website",
+                    "url": "https://milkywaymongolia-tw.com",
                     "name": "Milkyway Mongolia | 蒙古旅遊專家",
-                    "publisher": { "@id": "https://milkyway-tw.pages.dev/#organization" },
+                    "publisher": { "@id": "https://milkywaymongolia-tw.com/#organization" },
                     "inLanguage": "zh-Hant-TW",
                     "potentialAction": {
                         "@type": "SearchAction",
                         "target": {
                             "@type": "EntryPoint",
-                            "urlTemplate": "https://milkyway-tw.pages.dev/products?q={search_term_string}"
+                            "urlTemplate": "https://milkywaymongolia-tw.com/products?q={search_term_string}"
                         },
                         "query-input": "required name=search_term_string"
                     }

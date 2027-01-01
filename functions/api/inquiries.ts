@@ -113,7 +113,7 @@ const notificationHtml = (q: { id: string; name: string; email: string; kind: st
   <table>${rows.map(([k, v]) => `<tr><td style="width:96px;color:#6b8f88;font-weight:600;">${k}</td><td>${v}</td></tr>`).join('')}</table>
   <div class="card" style="white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7;">${escapeHtml(q.message)}</div>
   <p style="font-size:13px;color:#6b8f88;">直接回覆此郵件，即會寄送給旅客（${escapeHtml(q.email)}）。</p>
-  <a class="btn" href="https://milkyway-tw.pages.dev/admin/inquiries">在管理頁面確認</a>
+  <a class="btn" href="https://milkywaymongolia-tw.com/admin/inquiries">在管理頁面確認</a>
 </div>
 <div class="footer">受理編號: ${escapeHtml(q.id)}</div>`);
 };

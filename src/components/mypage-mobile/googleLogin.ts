@@ -18,7 +18,7 @@ export const googleLoginUrl = (redirect: string | null) => {
     // on the www domain, while the production OAuth callback is registered
     // against the apex domain. Start OAuth from the canonical production
     // origin so PC and mobile use the same callback URL and cookies.
-    const authOrigin = window.location.hostname === 'milkyway-tw.pages.dev' ? 'https://milkyway-tw.pages.dev' : '';
+    const authOrigin = window.location.hostname === 'www.milkywaymongolia-tw.com' ? 'https://milkywaymongolia-tw.com' : '';
     return redirect
         ? `${authOrigin}/api/auth/login/google?redirect=${encodeURIComponent(redirect)}`
         : `${authOrigin}/api/auth/login/google`;

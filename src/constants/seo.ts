@@ -16,6 +16,6 @@ export const SEO_CONSTANTS = {
         "蒙古包住宿",
         "Milkyway Mongolia"
     ].join(", "),
-    SITE_URL: "https://milkyway-tw.pages.dev",
+    SITE_URL: "https://milkywaymongolia-tw.com",
     OG_IMAGE: "/og-image.jpg"
 };

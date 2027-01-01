@@ -138,7 +138,7 @@ export const quoteFollowUp = (q: QuoteLike, now = new Date()): FollowUp => {
 
 /* ── 리마인드 메일 초안 (일본어) ─────────────────────── */
 
-export const ESTIMATE_BASE_URL = 'https://milkyway-tw.pages.dev/estimate/';
+export const ESTIMATE_BASE_URL = 'https://milkywaymongolia-tw.com/estimate/';
 
 export const reminderDraft = (q: QuoteLike, follow: FollowUp): { subject: string; body: string } => {
     const name = String(q.name || '').trim() || '貴賓';
@@ -161,7 +161,7 @@ export const reminderDraft = (q: QuoteLike, follow: FollowUp): { subject: string
         '如有任何疑問，也歡迎隨時與我們聯絡。',
         '',
         'Milkyway Mongolia',
-        'https://milkyway-tw.pages.dev',
+        'https://milkywaymongolia-tw.com',
     ].filter((line, i, all) => !(line === '' && all[i - 1] === ''));
     return {
         subject: expired ? '【Milkyway Mongolia】報價再次通知' : '【Milkyway Mongolia】請確認您的報價',

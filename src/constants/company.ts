@@ -15,7 +15,7 @@ export const COMPANY_INFO = {
     registrationNote: 'Сүүнзам трэйд',
     addressJa: '烏蘭巴托市 巴彥珠爾赫區 DACO中心 3樓 306室',
     email: 'info@mongolryokou.com',
-    website: 'milkyway-tw.pages.dev',
+    website: 'milkywaymongolia-tw.com',
     stampImage: '/stamp.png',             // place the stamp image at public/stamp.png
 };
 

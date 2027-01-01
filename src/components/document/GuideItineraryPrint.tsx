@@ -186,7 +186,7 @@ export const GuideItineraryPrint: React.FC<GuideItineraryPrintProps> = ({ reserv
                 <header className="guide-brand">
                     <div className="guide-brand-left">
                         <div className="guide-brand-name"><span className="guide-brand-mark">★</span><span>MILKYWAY <b>TRAVEL</b></span></div>
-                        <div className="guide-brand-sub">蒙古星空（銀河）旅遊專家 · milkyway-tw.pages.dev</div>
+                        <div className="guide-brand-sub">蒙古星空（銀河）旅遊專家 · milkywaymongolia-tw.com</div>
                     </div>
                     <div className="guide-doc-label">
                         <strong>GUIDE SHEET</strong>

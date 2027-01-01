@@ -36,10 +36,10 @@ function tplPaymentReminder(data: { customerName: string; reservationNumber: str
   <p style="font-size:14px;color:#4a6b64;">
     如有任何疑問，請來信 <a href="mailto:info@mongolryokou.com" style="color:#1eb496;">info@mongolryokou.com</a> 與我們聯絡。
   </p>
-  <a class="btn" href="https://milkyway-tw.pages.dev/mypage/reservations">查看預訂</a>
+  <a class="btn" href="https://milkywaymongolia-tw.com/mypage/reservations">查看預訂</a>
 </div>
 <div class="footer">
-  <a href="https://milkyway-tw.pages.dev">milkyway-tw.pages.dev</a> |
+  <a href="https://milkywaymongolia-tw.com">milkywaymongolia-tw.com</a> |
   <a href="mailto:info@mongolryokou.com">info@mongolryokou.com</a>
 </div>`);
 }

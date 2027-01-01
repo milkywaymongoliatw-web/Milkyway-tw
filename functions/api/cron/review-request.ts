@@ -24,7 +24,7 @@ interface HistoryEntry {
 }
 
 const app = new Hono<{ Bindings: Env }>();
-const SITE_URL = 'https://milkyway-tw.pages.dev';
+const SITE_URL = 'https://milkywaymongolia-tw.com';
 const PROCESSING_TIMEOUT_MS = 60 * 60 * 1000;
 
 function escapeHtml(value: string) {
@@ -94,7 +94,7 @@ function reviewRequestTemplate(data: {
   <p style="font-size:13px;color:#6b8f88;">發表評價需使用Google帳號登入。開啟連結後，系統會自動選取您這次的預訂。</p>
 </div>
 <div class="footer">
-  <a href="${SITE_URL}">milkyway-tw.pages.dev</a> |
+  <a href="${SITE_URL}">milkywaymongolia-tw.com</a> |
   <a href="mailto:info@mongolryokou.com">info@mongolryokou.com</a>
 </div>`);
 }

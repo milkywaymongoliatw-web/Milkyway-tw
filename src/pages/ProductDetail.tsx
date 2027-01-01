@@ -291,9 +291,9 @@ export const ProductDetail: React.FC = () => {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://milkyway-tw.pages.dev/" },
-            { "@type": "ListItem", "position": 2, "name": "蒙古行程商品", "item": "https://milkyway-tw.pages.dev/products" },
-            { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://milkyway-tw.pages.dev${productPath(id ?? '')}` }
+            { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://milkywaymongolia-tw.com/" },
+            { "@type": "ListItem", "position": 2, "name": "蒙古行程商品", "item": "https://milkywaymongolia-tw.com/products" },
+            { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://milkywaymongolia-tw.com${productPath(id ?? '')}` }
         ]
     };
 

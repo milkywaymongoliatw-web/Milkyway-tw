@@ -78,7 +78,7 @@ function tplDailyDigest(data: {
     ${newRows}
   </table>
 
-  <a class="btn" href="https://milkyway-tw.pages.dev/admin/reservations" style="margin-top:28px;">開啟管理後台</a>
+  <a class="btn" href="https://milkywaymongolia-tw.com/admin/reservations" style="margin-top:28px;">開啟管理後台</a>
 </div>
 <div class="footer">Milkyway Mongolia 管理系統 | 自動發送郵件</div>`);
 }
