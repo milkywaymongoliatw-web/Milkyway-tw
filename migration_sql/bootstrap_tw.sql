@@ -220,6 +220,9 @@ CREATE TABLE IF NOT EXISTS magazines (
     author TEXT,
     is_published INTEGER DEFAULT 1,
     view_count INTEGER DEFAULT 0,
+    sort_order INTEGER DEFAULT 0,
+    tag TEXT,
+    is_featured INTEGER DEFAULT 0,
     location_name TEXT,
     location_address TEXT,
     location_phone TEXT,
@@ -430,6 +433,7 @@ CREATE TABLE IF NOT EXISTS reviews (
     comments TEXT DEFAULT '[]',
     is_approved INTEGER DEFAULT 0,
     created_at TEXT DEFAULT (datetime('now')),
+    visit_date TEXT,
     companion TEXT,
     highlights TEXT DEFAULT '[]'
 );

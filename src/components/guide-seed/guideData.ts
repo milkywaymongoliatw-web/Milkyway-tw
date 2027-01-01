@@ -53,6 +53,8 @@ export interface GuideItem {
     alt: string;
     date: string;
     time: number;
+    /** 관리자가 정한 목록 순서 — 큰 값이 위 */
+    order: number;
     author: string;
     tags: string[];
     blog?: BlogMeta;
@@ -70,6 +72,7 @@ interface RawMagazine {
     is_published?: number | boolean | null;
     is_active?: number | boolean | null;
     created_at?: string;
+    sort_order?: number | null;
     blog_meta?: string | null;
     slug?: string | null;
     seo_meta?: string | null;
@@ -139,6 +142,7 @@ export function mapGuide(m: RawMagazine): GuideItem {
         alt: (img && seo.imageAlts?.[img]) || title,
         date: dotDate(time),
         time,
+        order: Number(m.sort_order) || 0,
         author: (m.author || '').trim(),
         tags: blog?.tags || [],
         blog,
@@ -157,7 +161,7 @@ export function useGuideData() {
         staleTime: 1000 * 60 * 5,
         queryFn: async () => {
             const raw = await api.magazines.list(true);
-            return (Array.isArray(raw) ? (raw as RawMagazine[]) : []).filter(published).map(mapGuide).sort((a, b) => b.time - a.time);
+            return (Array.isArray(raw) ? (raw as RawMagazine[]) : []).filter(published).map(mapGuide).sort((a, b) => b.order - a.order || b.time - a.time);
         },
     });
     const cats = useQuery({

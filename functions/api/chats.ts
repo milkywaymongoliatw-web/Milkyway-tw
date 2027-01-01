@@ -30,7 +30,7 @@ const withPartner = (room: RoomRow, viewerId: string, links: Map<string, ChatLin
 
 // Create chats table if it doesn't exist
 const ensureTable = async (db: D1Database) => {
-    await db.exec(`
+    await db.prepare(`
         CREATE TABLE IF NOT EXISTS chat_rooms (
             id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
             user1_id TEXT NOT NULL,
@@ -40,8 +40,8 @@ const ensureTable = async (db: D1Database) => {
             created_at TEXT DEFAULT (datetime('now')),
             updated_at TEXT DEFAULT (datetime('now'))
         )
-    `);
-    await db.exec(`
+    `).run();
+    await db.prepare(`
         CREATE TABLE IF NOT EXISTS chat_messages (
             id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
             room_id TEXT NOT NULL,
@@ -50,7 +50,7 @@ const ensureTable = async (db: D1Database) => {
             created_at TEXT DEFAULT (datetime('now')),
             FOREIGN KEY (room_id) REFERENCES chat_rooms(id)
         )
-    `);
+    `).run();
 };
 
 // List chat rooms for the current user

@@ -81,25 +81,31 @@ app.post('/', requireAdmin, async (c) => {
     const id = data.id || crypto.randomUUID();
     try {
         await db.prepare(
-            "INSERT INTO accommodations (id, name, description, location, price_per_night, images, thumbnail, amenities, rating, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-        ).bind(id, data.name, data.description || '', data.location || '', data.price_per_night || 0,
-            JSON.stringify(data.images || []), data.thumbnail || '', JSON.stringify(data.amenities || []), data.rating || 0, data.is_active ?? 1).run();
+            "INSERT INTO accommodations (id, name, description, location, type, price_per_night, images, thumbnail, amenities, facilities, rating, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        ).bind(id, data.name, data.description || '', data.location || '', data.type || '', data.price_per_night || 0,
+            JSON.stringify(data.images || []), data.thumbnail || data.images?.[0] || '', JSON.stringify(data.amenities || []), JSON.stringify(data.facilities || []), data.rating || 0, data.is_active ?? 1).run();
         return c.json({ id, ...data });
     } catch (e: any) {
         return c.json({ error: e.message }, 500);
     }
 });
 
-// PUT /api/accommodations/:id
+// PUT /api/accommodations/:id — 보낸 칸만 바꾼다
 app.put('/:id', requireAdmin, async (c) => {
     const id = c.req.param('id');
     const data = await c.req.json();
     const db = c.env.DB;
+    const sets: string[] = [];
+    const values: (string | number)[] = [];
+    const set = (column: string, value: string | number) => { sets.push(`${column} = ?`); values.push(value); };
+    for (const key of ['name', 'description', 'location', 'type']) if (data[key] !== undefined) set(key, data[key] || '');
+    for (const key of ['price_per_night', 'rating']) if (data[key] !== undefined) set(key, Number(data[key]) || 0);
+    for (const key of ['images', 'amenities', 'facilities']) if (data[key] !== undefined) set(key, JSON.stringify(Array.isArray(data[key]) ? data[key] : []));
+    if (data.thumbnail !== undefined) set('thumbnail', data.thumbnail || '');
+    else if (Array.isArray(data.images)) set('thumbnail', data.images[0] || '');
+    if (data.is_active !== undefined) set('is_active', data.is_active ? 1 : 0);
     try {
-        await db.prepare(
-            "UPDATE accommodations SET name=?, description=?, location=?, price_per_night=?, images=?, thumbnail=?, amenities=?, rating=?, is_active=? WHERE id=?"
-        ).bind(data.name, data.description || '', data.location || '', data.price_per_night || 0,
-            JSON.stringify(data.images || []), data.thumbnail || '', JSON.stringify(data.amenities || []), data.rating || 0, data.is_active ?? 1, id).run();
+        if (sets.length > 0) await db.prepare(`UPDATE accommodations SET ${sets.join(', ')} WHERE id = ?`).bind(...values, id).run();
         return c.json({ success: true });
     } catch (e: any) {
         return c.json({ error: e.message }, 500);

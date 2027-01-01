@@ -22,6 +22,7 @@ app.get('/', async (c) => {
         // Parse JSON landing_highlights / landing_hero_images if present
         const rows = (result.results || []).map((r: any) => ({
             ...r,
+            order: r.sort_order || 0,
             landing_highlights: (() => {
                 if (!r.landing_highlights) return [];
                 if (typeof r.landing_highlights !== 'string') return r.landing_highlights;
@@ -84,7 +85,7 @@ app.post('/', requireAdmin, async (c) => {
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         ).bind(
             id, data.name, data.description || '', data.icon || '', data.image || '',
-            data.sort_order || 0, data.is_active ?? 1, type,
+            Number(data.sort_order ?? data.order) || 0, (data.is_active ?? 1) ? 1 : 0, type,
             data.landing_hero_image || null,
             heroImagesJson,
             data.landing_hero_tagline || null,
@@ -100,38 +101,27 @@ app.post('/', requireAdmin, async (c) => {
     }
 });
 
-// PUT /api/categories/:id
+// PUT /api/categories/:id — 보낸 칸만 바꾼다(노출 켜기 · 순서 바꾸기는 그 칸만 보냄)
 app.put('/:id', requireAdmin, async (c) => {
     const id = c.req.param('id');
     const data = await c.req.json();
     const db = c.env.DB;
-    const highlightsJson = Array.isArray(data.landing_highlights)
-        ? JSON.stringify(data.landing_highlights)
-        : (typeof data.landing_highlights === 'string' ? data.landing_highlights : null);
-    const heroImagesJson = Array.isArray(data.landing_hero_images)
-        ? JSON.stringify(data.landing_hero_images)
-        : (typeof data.landing_hero_images === 'string' ? data.landing_hero_images : null);
+    const sets: string[] = [];
+    const values: (string | number | null)[] = [];
+    const set = (column: string, value: string | number | null) => { sets.push(`${column} = ?`); values.push(value); };
+    const json = (v: unknown) => (Array.isArray(v) ? JSON.stringify(v) : (typeof v === 'string' ? v : null));
+
+    if (data.name !== undefined) set('name', String(data.name ?? ''));
+    for (const key of ['description', 'icon', 'image']) if (data[key] !== undefined) set(key, data[key] || '');
+    const order = data.sort_order ?? data.order;
+    if (order !== undefined) set('sort_order', Number(order) || 0);
+    if (data.is_active !== undefined) set('is_active', data.is_active ? 1 : 0);
+    for (const key of ['landing_hero_image', 'landing_hero_tagline', 'landing_hero_title', 'landing_hero_subtitle', 'landing_accent_color', 'landing_product_grid_title']) {
+        if (data[key] !== undefined) set(key, data[key] || null);
+    }
+    for (const key of ['landing_hero_images', 'landing_highlights']) if (data[key] !== undefined) set(key, json(data[key]));
     try {
-        await db.prepare(
-            `UPDATE categories SET
-                name=?, description=?, icon=?, image=?, sort_order=?, is_active=?,
-                landing_hero_image=?, landing_hero_images=?, landing_hero_tagline=?, landing_hero_title=?,
-                landing_hero_subtitle=?, landing_accent_color=?, landing_highlights=?,
-                landing_product_grid_title=?
-             WHERE id=?`
-        ).bind(
-            data.name, data.description || '', data.icon || '', data.image || '',
-            data.sort_order || 0, data.is_active ?? 1,
-            data.landing_hero_image || null,
-            heroImagesJson,
-            data.landing_hero_tagline || null,
-            data.landing_hero_title || null,
-            data.landing_hero_subtitle || null,
-            data.landing_accent_color || null,
-            highlightsJson,
-            data.landing_product_grid_title || null,
-            id,
-        ).run();
+        if (sets.length > 0) await db.prepare(`UPDATE categories SET ${sets.join(', ')} WHERE id = ?`).bind(...values, id).run();
         return c.json({ success: true });
     } catch (e: any) {
         return c.json({ error: e.message }, 500);

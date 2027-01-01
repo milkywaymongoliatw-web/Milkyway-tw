@@ -298,6 +298,7 @@ app.post('/', requireAuth, async (c) => {
             data.created_at || new Date().toISOString()
         ).run();
         await saveReviewTags(db, id, data);
+        if (isAdmin && data.visit_date) await db.prepare('UPDATE reviews SET visit_date = ? WHERE id = ?').bind(String(data.visit_date).slice(0, 20), id).run();
         return c.json({ id });
     } catch (e: any) {
         return c.json({ error: e.message }, 500);

@@ -79,6 +79,14 @@ async function writeSchedule(db: any, id: string, data: Record<string, any>): Pr
         return false;
     }
 }
+/** 목록 순서 · 태그 · 추천 표시. 보낸 칸만 저장한다. */
+async function writeListFields(db: any, id: string, data: Record<string, any>): Promise<void> {
+    const order = data.sort_order ?? data.order;
+    if (order !== undefined) await db.prepare('UPDATE magazines SET sort_order = ? WHERE id = ?').bind(Number(order) || 0, id).run();
+    if (data.tag !== undefined) await db.prepare('UPDATE magazines SET tag = ? WHERE id = ?').bind(data.tag || '', id).run();
+    const featured = data.is_featured ?? data.isFeatured;
+    if (featured !== undefined) await db.prepare('UPDATE magazines SET is_featured = ? WHERE id = ?').bind(featured ? 1 : 0, id).run();
+}
 const SCHEDULE_NOT_SAVED = '예약 발행 시각은 저장되지 않았어요(지금 발행 상태 그대로). 관리자 로그인 상태에서 /api/migrate-db 를 한 번 열어 주세요.';
 /** 저장 응답의 안내 — 검색 설정 · 예약 시각이 저장되지 않았을 때 */
 const saveWarnings = (seoSaved: boolean | undefined, scheduleSaved: boolean | undefined) => {
@@ -99,7 +107,7 @@ app.get('/', async (c) => {
     try { await seedSiteArticlesOnce(db); } catch (e) { console.error('[magazines article seed] failed', e); }
     try { await seedMagazineSeoOnce(db); } catch (e) { console.error('[magazines seo seed] failed', e); }
     try {
-        const result = await db.prepare('SELECT * FROM magazines ORDER BY created_at DESC').all();
+        const result = await db.prepare('SELECT *, sort_order AS "order" FROM magazines ORDER BY sort_order DESC, created_at DESC').all();
         // 임시저장 · 예약 발행 전 글은 관리자에게만. 고객에게는 글 날짜 = 공개 시각, 새 글 순.
         const admin = await isAdminRequest(c);
         const now = Date.now();
@@ -107,7 +115,7 @@ app.get('/', async (c) => {
         const rows = admin
             ? all
             : all.filter((row) => isLiveMagazine(row, now))
-                .sort((a, b) => magazineDateMs(b) - magazineDateMs(a))
+                .sort((a, b) => (Number(b.sort_order) || 0) - (Number(a.sort_order) || 0) || magazineDateMs(b) - magazineDateMs(a))
                 .map(publicMagazineRow);
         if (c.req.query('summary')) {
             return c.json(rows.map((row: Record<string, unknown>) => {
@@ -181,6 +189,7 @@ app.post('/', requireAdmin, async (c) => {
             mapEmbedUrl,
             data.map_query ?? data.mapQuery ?? null,
         ).run();
+        await writeListFields(db, id, data);
         const seoSaved = await writeSeo(db, id, seo);
         const scheduleSaved = await writeSchedule(db, id, data);
         return c.json({ id, ...data, ...saveWarnings(seoSaved, scheduleSaved) });
@@ -189,43 +198,36 @@ app.post('/', requireAdmin, async (c) => {
     }
 });
 
-// PUT /api/magazines/:id
+// PUT /api/magazines/:id — 보낸 칸만 바꾼다(순서 바꾸기는 order 만 보냄)
 app.put('/:id', requireAdmin, async (c) => {
     const id = c.req.param('id');
     const data = await c.req.json();
     const db = c.env.DB;
     const seo = await readSeoInput(db, data, id);
     if (seo && 'error' in seo) return c.json({ error: seo.error }, seo.status);
-    const mapEmbedUrl = sanitizeEmbedUrl(data.map_embed_url ?? data.mapEmbedUrl);
-    const locationHours = typeof data.location_hours === 'string'
-        ? data.location_hours
-        : (data.location_hours ? JSON.stringify(data.location_hours) : null);
+    const sets: string[] = [];
+    const values: (string | number | null)[] = [];
+    const set = (column: string, value: string | number | null) => { sets.push(`${column} = ?`); values.push(value); };
+    const pick = (...keys: string[]) => keys.map((k) => data[k]).find((v) => v !== undefined);
+
+    if (data.title !== undefined) set('title', String(data.title ?? ''));
+    for (const key of ['subtitle', 'thumbnail', 'category', 'author']) if (data[key] !== undefined) set(key, data[key] || '');
+    if (data.content !== undefined) set('content', fixQuoteLinks(data.content || ''));
+    if (['is_published', 'is_active', 'isActive'].some((k) => data[k] !== undefined)) set('is_published', publishedFlag(data));
+    const optional: [string, string][] = [
+        ['author_image', 'authorImage'], ['location_name', 'locationName'], ['location_address', 'locationAddress'],
+        ['location_phone', 'locationPhone'], ['location_website', 'locationWebsite'], ['map_query', 'mapQuery'],
+    ];
+    for (const [column, camel] of optional) {
+        const v = pick(column, camel);
+        if (v !== undefined) set(column, v);
+    }
+    if (data.location_hours !== undefined) set('location_hours', typeof data.location_hours === 'string' ? data.location_hours : (data.location_hours ? JSON.stringify(data.location_hours) : null));
+    const map = pick('map_embed_url', 'mapEmbedUrl');
+    if (map !== undefined) set('map_embed_url', sanitizeEmbedUrl(map));
     try {
-        await db.prepare(
-            `UPDATE magazines SET
-                title=?, subtitle=?, content=?, thumbnail=?, category=?, author=?, author_image=?, is_published=?,
-                location_name=?, location_address=?, location_phone=?, location_website=?,
-                location_hours=?, map_embed_url=?, map_query=?,
-                updated_at=datetime('now')
-             WHERE id=?`
-        ).bind(
-            data.title,
-            data.subtitle || '',
-            fixQuoteLinks(data.content || ''),
-            data.thumbnail || '',
-            data.category || '',
-            data.author || '',
-            data.author_image ?? data.authorImage ?? null,
-            publishedFlag(data),
-            data.location_name ?? data.locationName ?? null,
-            data.location_address ?? data.locationAddress ?? null,
-            data.location_phone ?? data.locationPhone ?? null,
-            data.location_website ?? data.locationWebsite ?? null,
-            locationHours,
-            mapEmbedUrl,
-            data.map_query ?? data.mapQuery ?? null,
-            id,
-        ).run();
+        if (sets.length > 0) await db.prepare(`UPDATE magazines SET ${sets.join(', ')}, updated_at = datetime('now') WHERE id = ?`).bind(...values, id).run();
+        await writeListFields(db, id, data);
         const seoSaved = await writeSeo(db, id, seo);
         const scheduleSaved = await writeSchedule(db, id, data);
         return c.json({ success: true, ...saveWarnings(seoSaved, scheduleSaved) });

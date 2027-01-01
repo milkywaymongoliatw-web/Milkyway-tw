@@ -100,6 +100,13 @@ app.get('/', requireAdmin, async (c) => {
     } catch (e: unknown) {
         migrationResults.push(`Skipped reviews.comments: ${e instanceof Error ? e.message : String(e)}`);
     }
+    // Reviews: 관리자가 대신 올리는 후기의 방문일
+    try {
+        await c.env.DB.prepare('ALTER TABLE reviews ADD COLUMN visit_date TEXT').run();
+        migrationResults.push('Added reviews.visit_date');
+    } catch (e: unknown) {
+        migrationResults.push(`Skipped reviews.visit_date: ${e instanceof Error ? e.message : String(e)}`);
+    }
     // Reviews: optional "with whom" and "what was good" answers from the review form.
     try {
         await c.env.DB.prepare('ALTER TABLE reviews ADD COLUMN companion TEXT').run();
@@ -503,6 +510,9 @@ app.get('/', requireAdmin, async (c) => {
 
     // Magazines: author profile and location/map columns
     const magazineLocationColumns = [
+        "sort_order INTEGER DEFAULT 0",  // 목록 순서 — 큰 값이 위
+        "tag TEXT",
+        "is_featured INTEGER DEFAULT 0",
         "author_image TEXT",
         "location_name TEXT",
         "location_address TEXT",

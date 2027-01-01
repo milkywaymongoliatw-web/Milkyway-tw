@@ -147,9 +147,14 @@ export const AdminAccommodationManage: React.FC = () => {
         setIsModalOpen(true);
     };
 
-    const handleDelete = (id: string) => {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            saveAccommodations(accommodations.filter(a => a.id !== id));
+    const handleDelete = async (id: string) => {
+        if (!confirm('정말 삭제하시겠습니까?')) return;
+        try {
+            await api.accommodations.delete(id);
+            setAccommodations(accommodations.filter(a => a.id !== id));
+        } catch (e) {
+            console.error('Failed to delete accommodation', e);
+            alert('삭제에 실패했습니다.');
         }
     };
 

@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { generateState, generateCodeVerifier, Google } from 'arctic';
 import { initializeLucia } from '../lib/auth';
-import { verifyPassword } from '../lib/password';
+import { hashPassword, verifyPassword } from '../lib/password';
 import { setCookie, getCookie } from 'hono/cookie';
 import { drizzle } from 'drizzle-orm/d1';
 import { users } from '../../src/db/schema/auth';
@@ -35,6 +35,26 @@ async function ensureLocalAuthData(env: Env) {
 
 }
 
+/**
+ * 첫 관리자 만들기. 관리자가 한 명도 없을 때만, Cloudflare 설정에 직접 넣은 ADMIN_EMAIL · ADMIN_PASSWORD 와
+ * 로그인 화면에 적은 값이 같으면 그 이메일을 관리자로 등록한다(비밀번호는 암호화해 DB 에만 저장).
+ * 관리자가 생긴 뒤에는 동작하지 않으므로 ADMIN_PASSWORD 는 지워도 된다.
+ */
+async function createFirstAdmin(env: Env & { ADMIN_EMAIL?: string; ADMIN_PASSWORD?: string }, email: string, password: string) {
+    const wantedEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+    const wantedPassword = String(env.ADMIN_PASSWORD || '');
+    if (!wantedEmail || wantedPassword.length < 10) return;
+    if (email.trim().toLowerCase() !== wantedEmail) return;
+    // 글자 위치가 드러나지 않게 해시끼리 비교
+    const digest = async (text: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))).join();
+    if ((await digest(password)) !== (await digest(wantedPassword))) return;
+    const admin = await env.DB.prepare("SELECT id FROM users WHERE role = 'admin' AND password_hash IS NOT NULL LIMIT 1").first();
+    if (admin) return;
+    await env.DB.prepare(`INSERT INTO users (id, email, name, role, password_hash) VALUES (?, ?, ?, 'admin', ?)
+        ON CONFLICT(email) DO UPDATE SET role = 'admin', password_hash = excluded.password_hash`)
+        .bind(crypto.randomUUID(), email.trim(), '관리자', await hashPassword(wantedPassword)).run();
+}
+
 // POST /api/auth/login - Admin email/password login
 app.post('/login', async (c) => {
     try {
@@ -49,6 +69,7 @@ app.post('/login', async (c) => {
         }
 
         await ensureLocalAuthData(c.env);
+        await createFirstAdmin(c.env, String(email), String(password));
 
         const db = drizzle(c.env.DB);
 
