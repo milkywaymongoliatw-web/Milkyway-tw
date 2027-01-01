@@ -231,7 +231,7 @@ export function DesktopHeader() {
                         </span>
                     </a>
 
-                    <form ref={boxRef} role="search" onSubmit={onSubmit} style={{ position: 'relative', flex: '1 1 280px', maxWidth: 400 }}>
+                    <form ref={boxRef} role="search" onSubmit={onSubmit} style={{ position: 'relative', flex: '1 1 220px', maxWidth: 400 }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 10, height: 46, padding: '0 6px 0 20px', borderRadius: 9999, background: SEED.color.gray100 }}>
                             <span className="sr-only">搜尋行程</span>
                             <input
@@ -244,7 +244,7 @@ export function DesktopHeader() {
                                 onKeyDown={(e) => { if (e.key === 'Escape') closeSearch(); }}
                                 aria-expanded={open}
                                 aria-controls="sh-search-panel"
-                                placeholder="冬季銀河行程，現正接受預約"
+                                placeholder="冬季銀河行程，接受預約中"
                                 autoComplete="off"
                                 style={{ flex: '1 1 auto', minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: 'inherit', fontSize: 15, color: SEED.color.gray900, padding: 0, boxShadow: 'none' }}
                             />
