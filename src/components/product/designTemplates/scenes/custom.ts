@@ -38,7 +38,7 @@ export interface CustomScene {
     region: string;
     /** 제목 아래 굵은 한 줄 */
     subtitle: string;
-    /** 그 아래 소개 2〜3줄 */
+    /** 그 아래 소개 2～3줄 */
     intro: string;
     /** 위 사진 — 1장이면 한 장, 3장이면 큰 사진 + 작은 사진 2장 */
     photos: string[];

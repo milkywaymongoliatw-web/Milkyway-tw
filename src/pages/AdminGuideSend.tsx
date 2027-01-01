@@ -186,7 +186,7 @@ const AdminGuideSend: React.FC = () => {
         nowFacts: [{ k: t.lunch, v: say(now?.lunch) }, { k: t.dinner, v: say(now?.dinner) }, { k: t.stay, v: say(now?.stay) }].filter((f) => f.v),
         nowNote: orig || !now ? '' : koBusy === rid ? t.koWait : view.koMissing && [now.title, ...now.acts, now.lunch, now.dinner, now.stay].some((s) => s && !view.ko[s] && /[ぁ-ヺ一-鿿]/.test(s)) ? t.koLeft : '',
         hasOrig: !!now, origOn: orig, origText: orig ? t.origHide : t.orig, toggleOrig: () => setOrig(!orig),
-        gFlag: guide ? 'true' : 'false', gOpen: guide, gBtn: guide ? t.gHide : t.gShow, gState: view.sent && !c.dirty ? t.gAfter : t.gBefore, gCalc: `¥${fmt(c.yen)} × ${c.rate || 0}`,
+        gFlag: guide ? 'true' : 'false', gOpen: guide, gBtn: guide ? t.gHide : t.gShow, gState: view.sent && !c.dirty ? t.gAfter : t.gBefore, gCalc: `NT$${fmt(c.yen)} × ${c.rate || 0}`,
         toggleGuide: () => { setGuide(!guide); if (!guide) window.setTimeout(() => mobRef.current?.querySelector('.ss-guide')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); },
         gDays: dayNos.map((d) => {
             const rs = c.rows.filter((r) => r.day === d && num(r.qty) > 0);

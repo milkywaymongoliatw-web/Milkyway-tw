@@ -187,8 +187,8 @@ export function TierGridPC({ tiers, people, onPick }: { tiers: TourPricingOption
     );
 }
 
-/** "105,000円" → "10.5万円" so five chips fit a 390px screen. */
-const shortYen = (n: number): string => (n >= 10000 ? `${Number((n / 10000).toFixed(n % 1000 === 0 ? 1 : 2))}萬日圓` : yenJa(n));
+/** "$34,600" — 다섯 칸이 390px 화면에 들어가게 NT 를 뺀다. */
+const shortYen = (n: number): string => `$${Math.round(n).toLocaleString('zh-TW')}`;
 
 /** Mobile: compact tier chips; the cheapest tier carries a 「最安」 badge. */
 export function TierGridM({ tiers, people, onPick }: { tiers: TourPricingOption[]; people: number; onPick: (n: number) => void }) {
@@ -278,7 +278,7 @@ export function RateNote({ deposit }: { deposit: number }) {
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                 <span><strong style={{ color: SEED.color.gray900 }}>尾款</strong> 剩餘金額</span>
-                <span style={{ color: SEED.color.gray600 }}>當地以日圓現金 · 付給導遊</span>
+                <span style={{ color: SEED.color.gray600 }}>當地以新台幣現金 · 付給導遊</span>
             </div>
         </div>
     );

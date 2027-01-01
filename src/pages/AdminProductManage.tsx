@@ -378,7 +378,7 @@ export const AdminProductManage: React.FC = () => {
     const getStatusBadge = (status: string) => (
         <span className={`badge ${STATUS_TONES[status] || 'b-new'}`}>{STATUS_NAMES[status] || status}</span>
     );
-    const priceText = (value: unknown) => `¥${typeof value === 'number' ? value.toLocaleString() : (value || 0)}`;
+    const priceText = (value: unknown) => `NT$${typeof value === 'number' ? value.toLocaleString() : (value || 0)}`;
     const openEditor = (product: TourProduct) => { setSelectedProduct(product); setIsModalOpen(true); };
     const pageNumbers = (() => {
         const last = Math.max(totalPages, 1);
@@ -1735,7 +1735,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                         placeholder="例: 欣賞滿天星空與夕陽映照的大草原，體驗遊牧文化的中央蒙古4天3夜行程。專屬導遊隨行，全程含餐食・住宿。"
                                     />
                                     <p className="muted" style={{ fontSize: 12, marginTop: 6 }}>
-                                        這是在Google搜尋・LINE/Kakao分享時顯示的簡短介紹。建議100〜160字。
+                                        這是在Google搜尋・LINE/Kakao分享時顯示的簡短介紹。建議100～160字。
                                     </p>
                                 </div>
 
@@ -1771,9 +1771,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
 
                                 <div className="field-row">
                                     <div className="field">
-                                        <label>판매가 * <span className="muted" style={{ fontWeight: 400 }}>(일본 엔, 1인 「〜から」 가격)</span></label>
+                                        <label>판매가 * <span className="muted" style={{ fontWeight: 400 }}>(대만 달러, 1인 「起」 가격)</span></label>
                                         <div className="inp-mini" style={{ height: 48 }}>
-                                            <span className="pre">¥</span>
+                                            <span className="pre">NT$</span>
                                             <input
                                                 type="number"
                                                 value={formData.price}
@@ -1787,7 +1787,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                     <div className="field">
                                         <label>정가 (선택)</label>
                                         <div className="inp-mini" style={{ height: 48 }}>
-                                            <span className="pre">¥</span>
+                                            <span className="pre">NT$</span>
                                             <input
                                                 type="number"
                                                 value={formData.originalPrice || ''}
@@ -2508,7 +2508,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                     <div className="edit-sec-head">
                                         <Icon name="groups" />
                                         <h4>인원별 가격 옵션</h4>
-                                        <span className="muted">1인 가격만 넣으면 돼요 · 예약금은 인원과 상관없이 팀당 ¥{DEPOSIT_PER_GROUP.toLocaleString()}</span>
+                                        <span className="muted">1인 가격만 넣으면 돼요 · 예약금은 인원과 상관없이 팀당 NT${DEPOSIT_PER_GROUP.toLocaleString()}</span>
                                         {(() => {
                                             const srcs = allProducts.filter((o) => o.id !== product?.id && (o.pricingOptions || []).length > 0);
                                             if (!srcs.length) return null;
@@ -2538,7 +2538,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                                 <div style={{ flex: 1, minWidth: 0 }}>
                                                     <div className="opt-grid">
                                                         <div className="inp-mini"><input type="number" value={option.people} onChange={(e) => updatePricingOption(index, 'people', Number(e.target.value))} /><span>명</span></div>
-                                                        <div className="inp-mini"><span className="pre">¥</span><input type="number" value={option.pricePerPerson} onChange={(e) => updatePricingOption(index, 'pricePerPerson', Number(e.target.value))} /></div>
+                                                        <div className="inp-mini"><span className="pre">NT$</span><input type="number" value={option.pricePerPerson} onChange={(e) => updatePricingOption(index, 'pricePerPerson', Number(e.target.value))} /></div>
                                                         {(() => {
                                                             // 예약금은 팀당 고정 — 1인 가격 × 인원에서 자동 계산 (예전 1인 예약금 · 현지 결제 칸은 쓰지 않음)
                                                             const groupTotal = (Number(option.pricePerPerson) || 0) * (Number(option.people) || 0);
@@ -2546,8 +2546,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                                             const box = { background: 'var(--mw-gray-50)', color: 'var(--text-secondary)' };
                                                             return (
                                                                 <>
-                                                                    <div className="inp-mini" style={box} title="예약금은 인원과 상관없이 팀당 고정"><span className="pre">¥</span><input type="text" readOnly tabIndex={-1} aria-label="예약금 (팀당, 자동)" value={dep.toLocaleString()} style={box} /></div>
-                                                                    <div className="inp-mini" style={box} title="1인 가격 × 인원 − 예약금"><span className="pre">¥</span><input type="text" readOnly tabIndex={-1} aria-label="현지 결제 (팀 합계, 자동)" value={Math.max(0, groupTotal - dep).toLocaleString()} style={box} /></div>
+                                                                    <div className="inp-mini" style={box} title="예약금은 인원과 상관없이 팀당 고정"><span className="pre">NT$</span><input type="text" readOnly tabIndex={-1} aria-label="예약금 (팀당, 자동)" value={dep.toLocaleString()} style={box} /></div>
+                                                                    <div className="inp-mini" style={box} title="1인 가격 × 인원 − 예약금"><span className="pre">NT$</span><input type="text" readOnly tabIndex={-1} aria-label="현지 결제 (팀 합계, 자동)" value={Math.max(0, groupTotal - dep).toLocaleString()} style={box} /></div>
                                                                 </>
                                                             );
                                                         })()}
@@ -2589,7 +2589,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                                             onChange={(e) => updateAccommodationOption(index, 'name', e.target.value)}
                                                             placeholder="옵션명 (예: 게르)"
                                                         />
-                                                        <div className="inp-mini" style={{ width: 130 }}><span className="pre">+¥</span><input type="number" value={option.priceModifier} onChange={(e) => updateAccommodationOption(index, 'priceModifier', Number(e.target.value))} placeholder="0" /></div>
+                                                        <div className="inp-mini" style={{ width: 130 }}><span className="pre">+NT$</span><input type="number" value={option.priceModifier} onChange={(e) => updateAccommodationOption(index, 'priceModifier', Number(e.target.value))} placeholder="0" /></div>
                                                     </div>
                                                     <input
                                                         type="text"
@@ -2633,7 +2633,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                                             onChange={(e) => updateVehicleOption(index, 'name', e.target.value)}
                                                             placeholder="옵션명 (예: 스타렉스)"
                                                         />
-                                                        <div className="inp-mini" style={{ width: 130 }}><span className="pre">+¥</span><input type="number" value={option.priceModifier} onChange={(e) => updateVehicleOption(index, 'priceModifier', Number(e.target.value))} placeholder="0" /></div>
+                                                        <div className="inp-mini" style={{ width: 130 }}><span className="pre">+NT$</span><input type="number" value={option.priceModifier} onChange={(e) => updateVehicleOption(index, 'priceModifier', Number(e.target.value))} placeholder="0" /></div>
                                                     </div>
                                                     <input
                                                         type="text"

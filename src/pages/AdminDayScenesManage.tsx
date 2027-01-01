@@ -300,7 +300,7 @@ export const AdminDayScenesManage: React.FC = () => {
                                     <Field label="굵은 한 줄" hint="제목 아래. 예: 恐竜化石が眠る赤い断崖">
                                         <input className="inp" value={draft.subtitle} onChange={(e) => edit({ subtitle: e.target.value })} maxLength={120} />
                                     </Field>
-                                    <Field label="소개 글" hint="2〜3줄. 줄을 바꾸면 화면에서도 바뀝니다.">
+                                    <Field label="소개 글" hint="2～3줄. 줄을 바꾸면 화면에서도 바뀝니다.">
                                         <textarea className="inp" rows={3} value={draft.intro} onChange={(e) => edit({ intro: e.target.value })} maxLength={2000} />
                                     </Field>
                                     <div>

@@ -5,7 +5,7 @@ import type { SettleLang } from './settleLang';
 /**
  * 정산 화면 공용 조각(2026-12-12) — 정산 단가표 · 가이드 정산 목록 · 투어별 정산 상세가 같이 씀.
  * 숫자는 Montserrat(가이드 링크와 같은 글꼴, 이 화면에서만 Google Fonts 링크를 붙임) + 글은 Pretendard.
- * 수익 = 판매가(예약 합계 ¥) − 원가(정산서 줄: 실제가 있으면 실제, 없으면 예정 ₮ ÷ 환율).
+ * 수익 = 판매가(예약 합계 NT$) − 원가(정산서 줄: 실제가 있으면 실제, 없으면 예정 ₮ ÷ 환율).
  */
 
 export const useMontserrat = () => useEffect(() => {
@@ -18,14 +18,14 @@ export const useMontserrat = () => useEffect(() => {
 
 const fmt = (n: number) => Math.round(Math.abs(n || 0)).toLocaleString('zh-TW');
 export const tugOf = (n: number) => `${n < 0 ? '−' : ''}₮${fmt(n)}`;
-export const yenOf = (n: number) => `${n < 0 ? '−' : ''}¥${fmt(n)}`;
+export const yenOf = (n: number) => `${n < 0 ? '−' : ''}NT$${fmt(n)}`;
 export const pctOf = (n: number | null) => (n === null ? '—' : `${(Math.round(n * 1000) / 10).toFixed(1)}%`);
 
 /** 정산서 줄의 원가(₮) — 실제가 있으면 실제, 없으면 예정 */
 export const costOfRow = (r: { qty: number; unit: number; actual: number | null }) => (r.actual ?? Math.round((r.qty || 0) * (r.unit || 0)));
 
 export interface Profit { sales: number; costTug: number; rate: number; costYen: number | null; profit: number | null; margin: number | null }
-/** 판매가 ¥ · 원가 ₮ · 환율(¥1 = ₮) → 원가 ¥ · 수익 ¥ · 마진율. 환율이 없으면 ¥ 계산 없음 */
+/** 판매가 NT$ · 원가 ₮ · 환율(NT$1 = ₮) → 원가 NT$ · 수익 NT$ · 마진율. 환율이 없으면 NT$ 계산 없음 */
 export const profitOf = (sales: number, costTug: number, rate: number): Profit => {
     if (!rate) return { sales, costTug, rate, costYen: null, profit: null, margin: null };
     const costYen = Math.round(costTug / rate);

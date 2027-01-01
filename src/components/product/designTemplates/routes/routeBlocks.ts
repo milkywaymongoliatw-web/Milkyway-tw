@@ -15,7 +15,7 @@ import type { AutoMapPoint } from './autoRoute';
  * 상품에는 상세 블록 `{ type: 'route', content: { ids: [...] } }` 하나로 저장.
  */
 export interface RouteStop {
-    /** 동그라미 안 글 (예: 1日目 · 2〜3日目) */
+    /** 동그라미 안 글 (예: 1日目 · 2～3日目) */
     day: string;
     /** 경유지 이름 (민트 굵은 글) */
     name: string;
@@ -37,7 +37,7 @@ export interface RouteBlock {
     label: string;
     /** 큰 제목 — 줄을 바꾸면 화면에서도 바뀜 */
     title: string;
-    /** 지역 소개 2〜3문장 */
+    /** 지역 소개 2～3문장 */
     intro: string;
     /** 휴대폰에서만 다른 소개 글(내장 시안 루트 — 시안의 휴대폰 보드 문구) */
     introMobile?: string;

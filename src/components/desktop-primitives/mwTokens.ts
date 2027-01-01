@@ -6,7 +6,7 @@
 /** Latin display face, only for the logo and decorative lettering. */
 export const MW_FONT_EN = "'Unbounded', 'Noto Sans TC', sans-serif";
 
-export const yen = (n: number) => '¥' + Math.round(n).toLocaleString('zh-TW');
+export const yen = (n: number) => 'NT$' + Math.round(n).toLocaleString('zh-TW');
 
 /** True for URLs we can actually render (admin placeholders excluded). */
 export const isUsableImage = (url?: string): url is string =>

@@ -200,7 +200,7 @@ export const ProductDetail: React.FC = () => {
         product.duration ? `（${product.duration}）` : '',
         product.category ? `【${product.category}】` : '',
         product.description || product.highlights?.[0]?.description || '',
-        product.price ? `¥${product.price.toLocaleString()}〜` : ''
+        product.price ? `NT$${product.price.toLocaleString()}起` : ''
     ].filter(Boolean).join(' ').substring(0, 160);
 
     // ── Aggregate rating + sample reviews from approved user reviews ──
@@ -233,7 +233,7 @@ export const ProductDetail: React.FC = () => {
     // Merchant Listing "shippingDetails missing" warning.
     const shippingDetails = {
         "@type": "OfferShippingDetails",
-        "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "JPY" },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "TWD" },
         "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "TW" },
         "deliveryTime": {
             "@type": "ShippingDeliveryTime",
@@ -255,7 +255,7 @@ export const ProductDetail: React.FC = () => {
     const offersLd = {
         "@type": "Offer",
         "url": window.location.href,
-        "priceCurrency": "JPY",
+        "priceCurrency": "TWD",
         "price": product.price,
         "priceValidUntil": priceValidUntil,
         "itemCondition": "https://schema.org/NewCondition",
@@ -280,7 +280,7 @@ export const ProductDetail: React.FC = () => {
         ...(product.duration ? { "additionalProperty": [
             { "@type": "PropertyValue", "name": "所需時間", "value": product.duration }
         ]} : {}),
-        // 금액을 아직 정하지 않은 상품(0)은 ¥0 상품으로 읽히지 않게 offers 를 넣지 않는다
+        // 금액을 아직 정하지 않은 상품(0)은 NT$0 상품으로 읽히지 않게 offers 를 넣지 않는다
         ...(product.price > 0 ? { "offers": offersLd } : {}),
         ...(aggregateRating ? { "aggregateRating": aggregateRating } : {}),
         ...(reviewLd.length > 0 ? { "review": reviewLd } : {}),

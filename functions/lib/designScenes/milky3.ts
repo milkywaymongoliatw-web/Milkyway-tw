@@ -26,7 +26,7 @@ export const MILKY3: DesignSceneSet = {
                 "stay_desc": "請在烏蘭巴托市區的四星級飯店好好休息。",
                 "room": "",
                 "stay_note": "可淋浴·充電",
-                "lines": "抵達成吉思汗國際機場・與導遊會合\n市區觀光（下午4〜5點抵達時）\n前往飯店\n晚餐（三明治·漢堡）\n入住四星級飯店\n在飯店休息"
+                "lines": "抵達成吉思汗國際機場・與導遊會合\n市區觀光（下午4～5點抵達時）\n前往飯店\n晚餐（三明治·漢堡）\n入住四星級飯店\n在飯店休息"
             }
         },
         {
@@ -53,7 +53,7 @@ export const MILKY3: DesignSceneSet = {
             "subtitle": "從烏龜岩到騎馬，特勒吉的一天",
             "desc": "前往特勒吉國家公園，走訪敖包、阿里亞巴爾寺與烏龜岩。\n體驗騎馬與牧民生活後，以石頭燜羊肉（Khorkhog）晚餐、星空與營火度過最後一晚。",
             "defaults": {
-                "move": "移動 約5〜6小時",
+                "move": "移動 約5～6小時",
                 "breakfast": "營地餐",
                 "lunch": "當地餐",
                 "dinner": "石頭燜羊肉（Khorkhog）",

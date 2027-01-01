@@ -25,7 +25,7 @@ const SCHEMA = obj({
             nameJa: str('標題名稱（繁體中文，不含表情符號。例：艾森塔薩爾海（迷你戈壁））'),
             nameLocal: str('英文或當地語言名稱（例: Elsen Tasarkhai）。不清楚時填空字串'),
             region: { enum: REGIONS },
-            descriptionJa: str('僅根據候選說明文中所寫的事實，以有禮的繁體中文（台灣用語）整理成2〜4句的說明'),
+            descriptionJa: str('僅根據候選說明文中所寫的事實，以有禮的繁體中文（台灣用語）整理成2～4句的說明'),
             sourceIdx: ints('要使用照片的候選編號（同一地點的候選，依照片數由多到少最多3個）'),
         }),
     },
@@ -33,7 +33,7 @@ const SCHEMA = obj({
         type: 'array',
         items: obj({
             spotId: str('說明過短的現有景點ID（僅限清單中的ID）'),
-            descriptionJa: str('僅根據候選說明文中所寫的事實整理的新說明（2〜4句）'),
+            descriptionJa: str('僅根據候選說明文中所寫的事實整理的新說明（2～4句）'),
             sourceIdx: ints('要補充照片的候選編號（沒有則為空陣列）'),
         }),
     },

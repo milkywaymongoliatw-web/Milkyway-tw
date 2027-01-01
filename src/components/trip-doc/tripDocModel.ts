@@ -352,7 +352,7 @@ export function buildTripDoc(input: BuildInput): TripDoc {
     const total = totalRaw > 0 ? totalRaw : (perFromSettings > 0 ? perFromSettings * people : 0);
     if (total > 0) {
         let deposit = money(input.deposit);
-        // 저장된 예약금이 없으면 팀당 ¥20,000 (인원과 상관없이 — 총액이 더 적으면 총액)
+        // 저장된 예약금이 없으면 팀당 NT$4,100 (인원과 상관없이 — 총액이 더 적으면 총액)
         if (deposit <= 0) deposit = groupDeposit(total);
         deposit = Math.min(deposit, total);
         const balanceRaw = money(input.balance);

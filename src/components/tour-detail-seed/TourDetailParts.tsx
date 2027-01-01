@@ -337,7 +337,7 @@ export function PayLegend({ pc = false }: { pc?: boolean }) {
             </div>
             <div style={{ display: 'flex', gap: pc ? 12 : 10, alignItems: 'flex-start' }}>
                 <dt style={{ ...pill, border: `1px solid ${SEED.color.gray300}`, color: SEED.color.gray900 }}>尾款</dt>
-                <dd style={dd}>於當地以日圓現金支付</dd>
+                <dd style={dd}>於當地以新台幣現金支付</dd>
             </div>
         </dl>
     );

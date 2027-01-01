@@ -237,7 +237,7 @@ export function monthCells(y: number, m: number, today: Date) {
         const b = d <= days && isMilkyWayNight(y, m, d);
         if (b && start === null) start = d;
         if (!b && start !== null) {
-            ranges.push(`${m + 1}月${start}日${d - 1 > start ? `〜${d - 1}日` : ''}`);
+            ranges.push(`${m + 1}月${start}日${d - 1 > start ? `～${d - 1}日` : ''}`);
             start = null;
         }
     }

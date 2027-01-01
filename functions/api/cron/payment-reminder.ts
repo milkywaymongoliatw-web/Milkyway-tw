@@ -25,7 +25,7 @@ function tplPaymentReminder(data: { customerName: string; reservationNumber: str
   <div class="card">
     <div class="card-row"><span class="label">預訂編號</span><span class="value" style="color:#1eb496;font-size:18px;font-weight:800;">${data.reservationNumber}</span></div>
     <div class="card-row"><span class="label">行程名稱</span><span class="value">${data.productName}</span></div>
-    <div class="card-row"><span class="label">訂金（PayPal）</span><span class="value" style="color:#1eb496;">${data.depositAmount.toLocaleString()}日圓</span></div>
+    <div class="card-row"><span class="label">訂金（PayPal）</span><span class="value" style="color:#1eb496;">NT$${data.depositAmount.toLocaleString()}</span></div>
   </div>
   <div class="alert">
     <strong>⚠️ 付款期限即將到期</strong><br><br>

@@ -66,5 +66,5 @@ export const guideSample = () => ({
         { day: 4, date: '', title: '返回烏蘭巴托', region: '烏蘭巴托', summary: '在市區選購伴手禮並欣賞民族表演。', activities: [{ time: '18:00', title: '民族表演', description: '' }], meals: { breakfast: true, dinner: true }, stay: stay('Blue Sky Hotel', '四星級飯店（2人1室）', 'Peace Ave 17, Ulaanbaatar') },
         { day: 5, date: '', title: '回國', region: '烏蘭巴托', summary: '送往機場。', activities: [], meals: { breakfast: '早餐餐盒' }, stay: null },
     ],
-    balance: { amount: 180000, got: false, gotYen: 0, gotAt: '', collected: false, canSave: true, officeDone: false, receipt: null, canSign: true, cash: { yen: 180000, rate: 22.4, amount: 0, ready: false } },
+    balance: { amount: 36700, got: false, gotYen: 0, gotAt: '', collected: false, canSave: true, officeDone: false, receipt: null, canSign: true, cash: { yen: 36700, rate: 0, amount: 0, ready: false } },
 });

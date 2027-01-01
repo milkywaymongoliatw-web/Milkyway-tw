@@ -142,7 +142,7 @@ interface ProductSummary {
 
 /** 금액을 저장한 뒤 잔금을 어떻게 했는지 알림창에 덧붙이는 말 */
 const balanceNoteOf = (outcome: string | undefined, balance: number | undefined): string => {
-    const yen = `¥${toAmount(balance).toLocaleString()}`;
+    const yen = `NT$${toAmount(balance).toLocaleString()}`;
     if (outcome === 'updated') return `\n잔금도 ${yen}으로 맞췄습니다.`;
     if (outcome === 'kept_paid') return `\n\n잔금은 이미 입금 처리되어 있어 ${yen} 그대로 두었습니다. 차액이 있으면 따로 확인해 주세요.`;
     if (outcome === 'kept_guide') return `\n\n잔금은 가이드가 이미 받은 것으로 적혀 있어 ${yen} 그대로 두었습니다. 차액이 있으면 따로 확인해 주세요.`;
@@ -323,7 +323,7 @@ const inView = (r: Reservation, view: BookingView): boolean => {
 type DetailTab = 'order' | 'pay' | 'assign' | 'memo';
 const reservationNoOf = (res: Reservation) => res.reservationNumber || res.quoteNumber || `#${res.id.slice(0, 8).toUpperCase()}`;
 const typeLabelOf = (res: Reservation) => (res.type === 'quote' ? '맞춤견적' : res.type === 'custom' ? '맞춤예약' : '일반상품');
-const amountOf = (res: Reservation) => (typeof res.totalAmount === 'number' && !isNaN(res.totalAmount) && res.totalAmount > 0 ? `¥${res.totalAmount.toLocaleString()}` : '–');
+const amountOf = (res: Reservation) => (typeof res.totalAmount === 'number' && !isNaN(res.totalAmount) && res.totalAmount > 0 ? `NT$${res.totalAmount.toLocaleString()}` : '–');
 /** 지금 쪽 둘레로 최대 다섯 쪽 번호 */
 const pageWindow = (current: number, total: number): number[] => {
     const last = Math.max(total, 1);
@@ -352,7 +352,7 @@ const BOOKING_STATUS_KO: Record<string, { label: string; tone: 'gray' | 'mint' |
     'Хариу ирсэн': { label: '회신 수신', tone: 'blue' },
     'Баталгаажсан': { label: '수배 확정', tone: 'mint' },
 };
-const yenText = (n?: number) => `¥${Math.round(n || 0).toLocaleString('zh-TW')}`;
+const yenText = (n?: number) => `NT$${Math.round(n || 0).toLocaleString('zh-TW')}`;
 const sourceLabel = (v?: string) => SOURCE_OPTIONS.find((o) => o.v === v)?.l || (v === 'quote' ? '견적 전환' : v || '');
 const isMacLike = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
 /** 처리 이력의 종류별 아이콘 */
@@ -533,7 +533,7 @@ const ReservationDetailModal = ({ reservation, onClose, onUpdate: saveReservatio
     const paymentEntry = (kind: 'deposit' | 'local', paid: boolean, amount: number) => ({
         timestamp: new Date().toISOString(), type: 'admin_payment', kind, paid, by: actor,
         description: `${kind === 'deposit' ? '예약금' : '잔금'} ${paid ? '입금을 확인했어요' : '입금 확인을 취소했어요'}`,
-        detail: `¥${(amount || 0).toLocaleString()} · ${actor}`,
+        detail: `NT$${(amount || 0).toLocaleString()} · ${actor}`,
     });
     const setPeople = (n: number) => setEditForm((prev) => (prev ? { ...prev, totalPeople: Math.max(0, n), headcount: `${Math.max(0, n)}명` } : prev));
     const fullyPaid = editForm.depositStatus === 'paid' && editForm.balanceStatus === 'paid';
@@ -859,7 +859,7 @@ const ReservationDetailModal = ({ reservation, onClose, onUpdate: saveReservatio
         const nights = tripDays > 1 ? `${tripDays - 1}박 ${tripDays}일` : '';
         const total = editForm.totalAmount || 0;
         const deposit = editForm.deposit || 0;
-        const won = (n: number) => `¥${(n || 0).toLocaleString()}`;
+        const won = (n: number) => `NT$${(n || 0).toLocaleString()}`;
         return {
             number: reservationNumber,
             product: reservation.productName || '',
@@ -1756,9 +1756,9 @@ const ReservationDetailModal = ({ reservation, onClose, onUpdate: saveReservatio
                         {isEditing && (
                             <Panel title="금액" sub="잔금은 총금액에서 예약금을 뺀 값으로 맞춰져요">
                                 <div className="sdx-fields">
-                                    <NumberField label="총금액" suffix="엔" value={editForm.totalAmount} onValue={(v) => setEditForm({ ...editForm, totalAmount: Number(v) || 0, balance: (Number(v) || 0) - editForm.deposit })} />
-                                    <NumberField label="예약금" suffix="엔" value={editForm.deposit} onValue={(v) => setEditForm({ ...editForm, deposit: Number(v) || 0, balance: editForm.totalAmount - (Number(v) || 0) })} />
-                                    <TextField label="잔금" suffix="엔" readOnly value={balanceDue.toLocaleString('zh-TW')} />
+                                    <NumberField label="총금액" suffix="NT$" value={editForm.totalAmount} onValue={(v) => setEditForm({ ...editForm, totalAmount: Number(v) || 0, balance: (Number(v) || 0) - editForm.deposit })} />
+                                    <NumberField label="예약금" suffix="NT$" value={editForm.deposit} onValue={(v) => setEditForm({ ...editForm, deposit: Number(v) || 0, balance: editForm.totalAmount - (Number(v) || 0) })} />
+                                    <TextField label="잔금" suffix="NT$" readOnly value={balanceDue.toLocaleString('zh-TW')} />
                                 </div>
                             </Panel>
                         )}
@@ -1820,8 +1820,8 @@ const ReservationDetailModal = ({ reservation, onClose, onUpdate: saveReservatio
                         <Panel title="결제 현황" right={<BoxButton onClick={toggleTotalStatus}>{fullyPaid ? '완납 취소하기' : '완납 처리하기'}</BoxButton>}>
                             {isEditing ? (
                                 <div className="sdx-fields">
-                                    <NumberField label="총금액" suffix="엔" value={editForm.totalAmount} onValue={(v) => setEditForm({ ...editForm, totalAmount: Number(v) || 0, balance: (Number(v) || 0) - editForm.deposit })} />
-                                    <NumberField label="예약금" suffix="엔" value={editForm.deposit} onValue={(v) => setEditForm({ ...editForm, deposit: Number(v) || 0, balance: editForm.totalAmount - (Number(v) || 0) })} />
+                                    <NumberField label="총금액" suffix="NT$" value={editForm.totalAmount} onValue={(v) => setEditForm({ ...editForm, totalAmount: Number(v) || 0, balance: (Number(v) || 0) - editForm.deposit })} />
+                                    <NumberField label="예약금" suffix="NT$" value={editForm.deposit} onValue={(v) => setEditForm({ ...editForm, deposit: Number(v) || 0, balance: editForm.totalAmount - (Number(v) || 0) })} />
                                 </div>
                             ) : (
                                 <div style={s('display:flex;align-items:baseline;flex-wrap:wrap;gap:10px')}>
@@ -2532,7 +2532,7 @@ export const AdminReservationManage: React.FC = () => {
             if (updated.type !== 'quote' && updated.balanceStatus !== 'paid' && stored > 0 && stored !== nextBalance
                 && (amountsChanged || oldReservation.balanceStatus === 'paid')
                 && stored !== expectedBalance(oldReservation.totalAmount, oldReservation.deposit)
-                && window.confirm(`저장된 잔금 ¥${stored.toLocaleString()}이 합계 − 예약금 ¥${nextBalance.toLocaleString()}과 다릅니다.\n¥${nextBalance.toLocaleString()}으로 바꿀까요?\n\n「취소」를 누르면 잔금은 그대로 두고 나머지만 저장합니다.`)) {
+                && window.confirm(`저장된 잔금 NT$${stored.toLocaleString()}이 합계 − 예약금 NT$${nextBalance.toLocaleString()}과 다릅니다.\nNT$${nextBalance.toLocaleString()}으로 바꿀까요?\n\n「취소」를 누르면 잔금은 그대로 두고 나머지만 저장합니다.`)) {
                 updatePayload.balance_amount = nextBalance;
             }
 
@@ -2704,7 +2704,7 @@ export const AdminReservationManage: React.FC = () => {
                 phone: f.contact.trim() || null,
                 destination: f.destination.trim() || null,
                 headcount: `大人${people}人`,
-                period: f.startDate && f.endDate ? `${f.startDate} 〜 ${f.endDate}` : (f.startDate || null),
+                period: f.startDate && f.endDate ? `${f.startDate} ～ ${f.endDate}` : (f.startDate || null),
                 // 문의 경로는 예약 전환 때 예약의 「주문 경로」로 이어진다 (quoteConvert 참고)
                 additional_request: [`[문의 경로: ${channel}]`, f.memo.trim()].filter(Boolean).join('\n'),
                 status: 'processing',
@@ -2738,7 +2738,7 @@ export const AdminReservationManage: React.FC = () => {
         setCreating(true);
         try {
             const total = Number(addForm.totalAmount) || 0;
-            // 예약금 칸을 비우면 팀당 ¥20,000 (인원과 상관없이 — 총액이 더 적으면 총액)
+            // 예약금 칸을 비우면 팀당 NT$4,100 (인원과 상관없이 — 총액이 더 적으면 총액)
             const deposit = String(addForm.deposit).trim() === '' ? groupDeposit(total) : Number(addForm.deposit) || 0;
             const created = await api.reservations.create({
                 type: 'tour',

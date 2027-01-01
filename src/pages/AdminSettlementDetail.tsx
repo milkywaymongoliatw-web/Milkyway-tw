@@ -14,7 +14,7 @@ import { api } from '../lib/api';
 /**
  * 투어별 정산 상세 (2026-12-12 오너 요청 「가이드가 정산을 제출하면 투어별로 자세한 정보가 탭별로, 수익도 쉽게 판단」) —
  * `/admin/settlements/:rid/profit`. 탭: 요약(수익 · 예정 대비 실제 · 현금 · 확인할 것 · 승인) · 일자별 · 영수증 · 정산서(고치기 — SettlementPanel) · 기록.
- * 수익 = 예약 합계(¥) − 원가(정산서 줄: 실제가 있으면 실제, 없으면 예정 ₮ ÷ 환율). 환율 = 이 투어 값(settlement.yenRate) → 없으면 단가표 기본값.
+ * 수익 = 예약 합계(NT$) − 원가(정산서 줄: 실제가 있으면 실제, 없으면 예정 ₮ ÷ 환율). 환율 = 이 투어 값(settlement.yenRate) → 없으면 단가표 기본값.
  * 수익 · 환율은 관리자만 보고 가이드에게 보내지 않음.
  */
 
@@ -108,7 +108,7 @@ const AdminSettlementDetail: React.FC = () => {
         if (extra.length) w.push({ text: `${L('가이드가 더한 예정 밖 비용')} ${extra.length} · ${tugOf(extra.reduce((a, r) => a + (r.actual ?? 0), 0))}` });
         const noPhoto = rows.filter((r) => r.actual !== null && r.actual > 0 && !photosOf(r.id).length);
         if (noPhoto.length && photos.length) w.push({ text: `${L('영수증 사진이 없는 항목')} ${noPhoto.length}` });
-        if (!rate) w.push({ text: L('환율이 없어 엔 수익을 계산할 수 없습니다. 아래에서 환율을 적어 주세요.') });
+        if (!rate) w.push({ text: L('환율이 없어 대만 달러 수익을 계산할 수 없습니다. 아래에서 환율을 적어 주세요.') });
         if (!sales) w.push({ text: L('예약 합계 금액이 없습니다.') });
         return w;
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -162,7 +162,7 @@ const AdminSettlementDetail: React.FC = () => {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, flexWrap: 'wrap', borderTop: '1px solid var(--mw-line)', paddingTop: 14 }}>
                     <div style={{ width: 180 }}>
-                        <Input label={L('이 투어 환율 ¥1 = ₮')} inputMode="decimal" value={rateDraft} placeholder={baseRate ? String(baseRate) : '0'} onChange={(e) => setRateDraft(e.target.value)} />
+                        <Input label={L('이 투어 환율 NT$1 = ₮')} inputMode="decimal" value={rateDraft} placeholder={baseRate ? String(baseRate) : '0'} onChange={(e) => setRateDraft(e.target.value)} />
                     </div>
                     <Button size="sm" disabled={busy || !s || num(rateDraft) === (s?.yenRate || 0)} onClick={() => act(() => api.settlements.setFx(rid, num(rateDraft)))}>{L('적용')}</Button>
                     <span style={{ fontSize: 12, color: 'var(--mw-muted)', paddingBottom: 10, flex: '1 1 160px' }}>

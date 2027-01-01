@@ -253,7 +253,7 @@ export const AdminQuoteManage: React.FC = () => {
                         customerName: selectedRequest.name,
                         productName: `${selectedRequest.destination} 맞춤견적 (${durationText})`,
                         reservationId: reservationNumber,
-                        depositAmount: `¥${data.deposit.toLocaleString()}`,
+                        depositAmount: `NT$${data.deposit.toLocaleString()}`,
                         customerPhone: selectedRequest.phone,
                         customerEmail: selectedRequest.email,
                     }
@@ -575,7 +575,7 @@ export const AdminQuoteManage: React.FC = () => {
                                             />
                                             {followUps.get(request.id) && <FollowUpBadges follow={followUps.get(request.id)!} />}
                                         </td>
-                                        <td className="r cell-price">{price ? `¥${Number(price).toLocaleString()}` : '–'}</td>
+                                        <td className="r cell-price">{price ? `NT$${Number(price).toLocaleString()}` : '–'}</td>
                                         <td className="r" onClick={(e) => e.stopPropagation()}>
                                             <span className="row-actions">
                                                 {followUps.get(request.id)?.sendFailed && (

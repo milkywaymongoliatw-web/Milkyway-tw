@@ -93,7 +93,7 @@ export function PaymentMobile(props: PaymentStepProps) {
                             <div style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
                                 <span style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                                     <span style={{ fontSize: 14, color: SEED.color.gray700 }}>當地支付的尾款</span>
-                                    <span style={{ fontSize: 12, color: SEED.color.gray600 }}>抵達蒙古後，以日圓現金付給導遊</span>
+                                    <span style={{ fontSize: 12, color: SEED.color.gray600 }}>抵達蒙古後，以新台幣現金付給導遊</span>
                                 </span>
                                 <span style={{ fontSize: 15, fontWeight: 700, color: SEED.color.gray900, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{yenJa(balance)}</span>
                             </div>

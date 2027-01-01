@@ -108,7 +108,7 @@ export function ReservationCompleteDesktop(props: CompleteStepProps) {
                             </div>
                             {line('團費總額', '', yenJa(total), false, !hasDeposit)}
                             {hasDeposit && line('訂金', 'PayPal · 現在付款', yenJa(deposit), true)}
-                            {hasDeposit && line('當地支付的尾款', '旅行期間以日圓現金付給導遊', yenJa(balance), false, true)}
+                            {hasDeposit && line('當地支付的尾款', '旅行期間以新台幣現金付給導遊', yenJa(balance), false, true)}
                         </section>
                         <BkButton variant="tertiary" onClick={() => navigate('/')}>回首頁</BkButton>
                         <LineButton label="透過 LINE 詢問" />

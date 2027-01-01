@@ -4,6 +4,6 @@
  */
 export const DAY_ONE_LABEL = '當地出發行程';
 /** 배지 아래에 붙는 한 줄 */
-export const DAY_ONE_NOTE = '第1天早上9點〜10點，導遊前往您的住宿地點迎接';
+export const DAY_ONE_NOTE = '第1天早上9點～10點，導遊前往您的住宿地點迎接';
 
 export const isDayOneTour = (tags: unknown): boolean => Array.isArray(tags) && tags.some((t) => String(t).replace(/^#+/, '').trim() === DAY_ONE_LABEL);

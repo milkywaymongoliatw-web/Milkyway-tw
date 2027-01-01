@@ -24,7 +24,7 @@ export interface BalanceReceipt {
 
 export interface ReceiptsResponse { ready?: boolean; receipts?: Record<string, BalanceReceipt> }
 
-const yen = (n: number) => `¥${Math.round(n || 0).toLocaleString('zh-TW')}`;
+const yen = (n: number) => `NT$${Math.round(n || 0).toLocaleString('zh-TW')}`;
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 /** 영수증 내용 + 서명 + 「잔금 처리」 버튼 */

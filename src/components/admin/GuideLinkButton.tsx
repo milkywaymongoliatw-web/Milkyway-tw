@@ -31,7 +31,7 @@ export interface GuideLinkEvent {
     cash?: { by: string; role: 'guide' | 'office'; kind: 'got' | 'signed' | 'fix' | 'cleared'; yen: number; due: number; signed: boolean };
 }
 
-const yenText = (n: number) => `¥${Math.round(n || 0).toLocaleString('zh-TW')}`;
+const yenText = (n: number) => `NT$${Math.round(n || 0).toLocaleString('zh-TW')}`;
 const cashEventText = (l: NonNullable<GuideLinkEvent['cash']>): { description: string; detail: string } => {
     const who = `${l.by || '이름 없음'}${l.role === 'guide' ? ' 가이드' : ' (사무실)'}`;
     const gap = l.yen - l.due;
@@ -88,7 +88,7 @@ const ymd = (v?: string) => String(v || '').slice(0, 10);
 export const guideNoticeText = (url: string, info?: GuideNoticeInfo) => {
     const lines = ['【導遊專用行程頁面】'];
     if (info?.productName) lines.push(info.productName);
-    const period = [ymd(info?.startDate), ymd(info?.endDate)].filter(Boolean).join(' 〜 ');
+    const period = [ymd(info?.startDate), ymd(info?.endDate)].filter(Boolean).join(' ～ ');
     if (period) lines.push(period);
     if (info?.customerName) lines.push(`代表人 ${info.customerName} 貴賓${info.travelers ? ` ・ ${String(info.travelers).replace(/[名人]$/, '')}人` : ''}`);
     if (info?.arrival) lines.push(info.arrival);

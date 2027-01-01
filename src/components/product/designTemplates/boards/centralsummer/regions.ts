@@ -351,7 +351,7 @@ function khuvsgul(scene: SceneDay[] | null | undefined): RegionView {
         return { ...base, title: d.title, text: d.desc, img, pos };
     });
     const note = local
-        ? `※ 第1天早上9點〜10點，導遊會前往接您。<br>請於前一天抵達烏蘭巴托。<br>${mixed ? `${luxury}在庫蘇古爾湖入住豪華蒙古包或木屋。<br>` : ''}${stays.length ? `部分日期入住${stays.join('或')}，` : ''}第${src.find((d) => /夜行列車|夜車/.test(d.stay))?.n ?? ''}天晚上${stays.length ? '<br>' : ''}從額爾登特搭夜車返回烏蘭巴托。`
+        ? `※ 第1天早上9點～10點，導遊會前往接您。<br>請於前一天抵達烏蘭巴托。<br>${mixed ? `${luxury}在庫蘇古爾湖入住豪華蒙古包或木屋。<br>` : ''}${stays.length ? `部分日期入住${stays.join('或')}，` : ''}第${src.find((d) => /夜行列車|夜車/.test(d.stay))?.n ?? ''}天晚上${stays.length ? '<br>' : ''}從額爾登特搭夜車返回烏蘭巴托。`
         : hotels.length ? `※ 額爾登特位於市區，第${hotels.map((d) => d.n).join('・')}天<br>入住市區的${hotels[0].stay}。${ubBack ? `<br>第${ubBack.n}天入住烏蘭巴托的${ubBack.stay}。` : ''}` : '';
     const swaps: [string, string][] = [
         COVER_TINT, REVIEW,

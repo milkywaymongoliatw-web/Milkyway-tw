@@ -88,9 +88,9 @@ export interface CashLog {
     role: 'guide' | 'office';
     /** got = 받음, signed = 나중에 서명, fix = 사무실이 금액을 고침, undo = 사무실이 기록을 지움 */
     kind: 'got' | 'signed' | 'fix' | 'cleared';
-    /** 받은 금액(¥) */
+    /** 받은 금액(NT$) */
     yen: number;
-    /** 그때 받아야 했던 잔금(¥) */
+    /** 그때 받아야 했던 잔금(NT$) */
     due: number;
     signed: boolean;
 }
@@ -119,10 +119,10 @@ export interface Settlement {
     approvedAt: string;
     /** 비용 담당자가 확정한 시각 — 이때부터 가이드 「精算」 탭에 보인다 */
     confirmedAt: string;
-    /** 이 투어의 환율 ¥1 = ₮(0 = 단가표 기본값) — 수익 계산용, 가이드에게 안 보냄 */
+    /** 이 투어의 환율 NT$1 = ₮(0 = 단가표 기본값) — 수익 계산용, 가이드에게 안 보냄 */
     yenRate: number;
     /**
-     * 가이드가 쓸 돈 = 고객 잔금(¥) × 환율(「가이드 링크 주기」).
+     * 가이드가 쓸 돈 = 고객 잔금(NT$) × 환율(「가이드 링크 주기」).
      * cashRate 가 0 이면 예전 방식 — 사무실이 미리 준 현금(advance ₮)을 그대로 씀.
      */
     cashYen: number;
@@ -149,7 +149,7 @@ export const isMissingSettlementTable = (e: unknown) => /no such table/i.test(e 
 
 const str = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim() : v == null ? '' : String(v)).slice(0, max);
 const money = (v: unknown): number => {
-    const n = Number(typeof v === 'string' ? v.replace(/[,\s₮¥]/g, '') : v);
+    const n = Number(typeof v === 'string' ? v.replace(/[,\s₮¥NT$]/g, '') : v);
     return Number.isFinite(n) ? Math.max(0, Math.min(Math.round(n), 9_999_999_999)) : 0;
 };
 const count = (v: unknown): number => {
@@ -324,11 +324,11 @@ export const mutateSettlement = async (db: D1Database, reservationId: string, fn
 /* ── 가이드가 쓸 돈 ── */
 
 export interface CashState {
-    /** 지금 받아야 할 고객 잔금(¥) — 이미 사무실이 받았으면 0 */
+    /** 지금 받아야 할 고객 잔금(NT$) — 이미 사무실이 받았으면 0 */
     due: number;
     /** 가이드가 잔금을 받았다고 기록했는지 */
     got: boolean;
-    /** 가이드가 실제로 받은 금액(¥) */
+    /** 가이드가 실제로 받은 금액(NT$) */
     gotYen: number;
 }
 
@@ -345,7 +345,7 @@ export const lastCash = (s: Pick<Settlement, 'cashLog'>): CashLog | null => {
 };
 
 /**
- * 가이드가 가진 돈. 사무실이 정한 잔금 ¥ 뒤에 예약의 잔금이 바뀌면 바뀐 만큼 따라가고, 받은 금액이 다르면 받은 금액으로 계산한다.
+ * 가이드가 가진 돈. 사무실이 정한 잔금 NT$ 뒤에 예약의 잔금이 바뀌면 바뀐 만큼 따라가고, 받은 금액이 다르면 받은 금액으로 계산한다.
  * ready = 가이드가 이 돈을 이미 손에 쥐었는지(받을 잔금이 남았으면 false).
  */
 export const cashOf = (s: Pick<Settlement, 'advance' | 'cashYen' | 'cashRate' | 'cashDue'>, c: CashState) => {

@@ -59,13 +59,13 @@ const tourRange = (r: Reservation) => {
     if (!r.endDate || r.endDate === r.startDate) return dots(r.startDate);
     return `${dots(r.startDate)} – ${r.endDate.slice(0, 4) === r.startDate.slice(0, 4) ? dots(r.endDate.slice(5)) : dots(r.endDate)}`;
 };
-const yen = (value: number) => `¥${Math.round(value).toLocaleString('zh-TW')}`;
+const yen = (value: number) => `NT$${Math.round(value).toLocaleString('zh-TW')}`;
 const SOLD_STATUSES = new Set(['confirmed', 'completed', 'paid']);
 /** 상품별 색 — 시안의 네 가지 */
 const SERIES = ['400', '', '200', ''].map((c, i) => (c ? `var(--seed-scale-color-carrot-${c})` : `var(--seed-scale-color-gray-${i === 1 ? 900 : 400})`));
-/** 눈금 세 칸 안에 가장 큰 달이 들어가는 간격 (¥100,000 · 200,000 · 500,000 …) */
+/** 눈금 세 칸 안에 가장 큰 달이 들어가는 간격 (NT$10,000 · 20,000 · 50,000 …) */
 const niceStep = (max: number): number => {
-    for (let base = 100000; ; base *= 10) {
+    for (let base = 10000; ; base *= 10) {
         for (const k of [1, 2, 5]) if (base * k * 3 >= max) return base * k;
     }
 };

@@ -36,12 +36,12 @@ export const HI = {
 } as const;
 
 /** 「89,000円」 — the design's price format (the small 「 ~」 is drawn next to it). */
-export const seedPrice = (n: number) => `${Math.round(n).toLocaleString('zh-TW')}日圓`;
+export const seedPrice = (n: number) => `NT$${Math.round(n).toLocaleString('zh-TW')}`;
 
-/** 「¥89,000」 — the price on tour cards and tour lists (¥ in front, as 강토 decided). */
-export const yenPrice = (n: number) => `¥${Math.round(n).toLocaleString('zh-TW')}`;
+/** 「NT$18,200」 — the price on tour cards and tour lists (NT$ in front, as 강토 decided). */
+export const yenPrice = (n: number) => `NT$${Math.round(n).toLocaleString('zh-TW')}`;
 
-/** Tours registered before their price is decided have price 0 — shown as this line instead of ¥0. */
+/** Tours registered before their price is decided have price 0 — shown as this line instead of NT$0. */
 export const PRICE_ON_REQUEST = '費用請洽詢';
 export const hasPrice = (n: number | null | undefined): n is number => Number(n) > 0;
 

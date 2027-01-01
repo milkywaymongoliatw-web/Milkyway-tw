@@ -100,7 +100,7 @@ export type PayLinkState = 'loading' | 'ready' | 'mail' | 'paid';
 export interface CompleteStepProps {
     productName: string;
     image: string;
-    /** "9/12（金） 〜 9/15（月）", or the quote's duration text. */
+    /** "9/12（金） ～ 9/15（月）", or the quote's duration text. */
     period: string;
     people: number;
     reservationNo: string;
@@ -142,7 +142,7 @@ export const BK_STEPS: { label: string; short: string }[] = [
 export const BK_PAY_NOTES = [
     '訂金請於通知的期限內支付。',
     '若未能在期限內確認付款，預約可能會被取消。',
-    '尾款請於抵達蒙古後，以日圓現金直接付給負責導遊。',
+    '尾款請於抵達蒙古後，以新台幣現金直接付給負責導遊。',
 ];
 
 export const BK_CANCEL_NOTES = [
@@ -156,7 +156,7 @@ const WEEK = '日一二三四五六';
 export const BK_WEEK = WEEK.split('');
 
 /** "92,000円" */
-export const yenJa = (n: number): string => `${Math.round(n).toLocaleString('zh-TW')}日圓`;
+export const yenJa = (n: number): string => `NT$${Math.round(n).toLocaleString('zh-TW')}`;
 
 export const startOfToday = (): Date => {
     const d = new Date();
@@ -227,7 +227,7 @@ export const fmtShort = (d: Date): string => `${d.getMonth() + 1}/${d.getDate()}
 /** "2026年9月12日（金）" */
 export const fmtLong = (d: Date): string => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${WEEK[d.getDay()]}）`;
 
-export const periodShort = (start: Date, end: Date): string => `${fmtShort(start)} 〜 ${fmtShort(end)}`;
+export const periodShort = (start: Date, end: Date): string => `${fmtShort(start)} ～ ${fmtShort(end)}`;
 
 /** "4泊5日" when the tour has nights, otherwise the product's own duration text. */
 export const durationLabel = (nights: number, days: number, fallback?: string): string =>

@@ -38,7 +38,7 @@ function tplDailyDigest(data: {
       <td style="color:#ef4444;font-weight:700;">${r.reservationNumber || '-'}</td>
       <td>${r.customerName || '-'}</td>
       <td>${r.productName || '-'}</td>
-      <td style="color:#ef4444;">${fmt(r.depositAmount || 0)}日圓</td>
+      <td style="color:#ef4444;">NT$${fmt(r.depositAmount || 0)}</td>
     </tr>`).join('')
         : '<tr><td colspan="4" style="color:#9ca3af;text-align:center;">沒有未付款項 ✅</td></tr>';
 
@@ -48,7 +48,7 @@ function tplDailyDigest(data: {
       <td style="color:#1eb496;font-weight:700;">${r.reservationNumber || '-'}</td>
       <td>${r.customerName || '-'}</td>
       <td>${r.productName || '-'}</td>
-      <td>${fmt(r.totalPrice || 0)}日圓</td>
+      <td>NT$${fmt(r.totalPrice || 0)}</td>
     </tr>`).join('')
         : '<tr><td colspan="4" style="color:#9ca3af;text-align:center;">今日無新預訂</td></tr>';
 

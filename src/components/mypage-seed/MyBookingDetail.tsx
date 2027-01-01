@@ -129,7 +129,7 @@ function DetailBody({ r, m, pc }: { r: Detail; m: MyModel; pc: boolean }) {
                     pc={pc}
                     label="當地付款"
                     chip={pay.balancePaid ? { label: '已付款', solid: true } : pay.depositPaid ? { label: '預計當地付款' } : { label: '未付款' }}
-                    sub="抵達蒙古後，以日圓現金付給導遊"
+                    sub="抵達蒙古後，以新台幣現金付給導遊"
                     amount={pay.pb.local}
                     last
                 />

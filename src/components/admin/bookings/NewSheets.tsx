@@ -18,7 +18,7 @@ export const BLANK_ADD = { customerName: '', phone: '', email: '', source: 'line
 export const BLANK_QUOTE = { name: '', source: 'instagram', contact: '', email: '', destination: '', people: '2', startDate: '', endDate: '', memo: '' };
 
 interface Props<T> { form: T; onChange: (patch: Partial<T>) => void; busy: boolean; onClose: () => void; onSubmit: () => void }
-const yen = (n: number) => `¥${n.toLocaleString('zh-TW')}`;
+const yen = (n: number) => `NT$${n.toLocaleString('zh-TW')}`;
 
 /** 예약 등록 — LINE · 메일 · 전화로 받은 주문 */
 export const BookingNewSheet: React.FC<Props<typeof BLANK_ADD>> = ({ form, onChange, busy, onClose, onSubmit }) => {
@@ -58,8 +58,8 @@ export const BookingNewSheet: React.FC<Props<typeof BLANK_ADD>> = ({ form, onCha
                         <SelectBox label="상태" value={form.status} onValue={(v) => onChange({ status: v })}>
                             <option value="pending_payment">입금 대기</option><option value="confirmed">예약 확정</option><option value="paid">결제 완료</option>
                         </SelectBox>
-                        <NumberField label="총금액" suffix="엔" placeholder="0" value={form.totalAmount} onValue={(v) => onChange({ totalAmount: v })} />
-                        <NumberField label="예약금" suffix="엔" placeholder={auto.toLocaleString('zh-TW')} value={form.deposit} onValue={(v) => onChange({ deposit: v })} />
+                        <NumberField label="총금액" suffix="NT$" placeholder="0" value={form.totalAmount} onValue={(v) => onChange({ totalAmount: v })} />
+                        <NumberField label="예약금" suffix="NT$" placeholder={auto.toLocaleString('zh-TW')} value={form.deposit} onValue={(v) => onChange({ deposit: v })} />
                     </div>
                     <p style={{ fontSize: 13, color: 'var(--seed-scale-color-gray-700)' }}>예약금을 비워두면 팀당 {yen(auto)}으로 등록해요</p>
                 </fieldset>

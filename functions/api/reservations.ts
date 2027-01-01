@@ -373,7 +373,7 @@ app.post('/', async (c) => {
     // Customers book for themselves as a new, unpaid request; only admins choose these fields.
     const id = (isAdmin && body.id) || crypto.randomUUID();
 
-    // 금액 — 고객이 상품에서 바로 예약할 때 예약금은 인원과 상관없이 팀당 ¥20,000 (합계가 더 적으면 합계)로 서버가 정한다.
+    // 금액 — 고객이 상품에서 바로 예약할 때 예약금은 인원과 상관없이 팀당 NT$4,100 (합계가 더 적으면 합계)로 서버가 정한다.
     // 관리자 입력과 견적에서 온 예약은 담당자가 정한 예약금을 그대로 쓴다.
     const totalPrice = Number(body.price_breakdown?.total ?? body.totalAmount ?? 0) || 0;
     let depositAmount = Number(body.price_breakdown?.deposit ?? body.deposit ?? 0) || 0;

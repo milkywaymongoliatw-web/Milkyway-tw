@@ -106,7 +106,7 @@ export function ProductDetailDesktop({ product, reviews, onBook, onShare }: Tour
                                 <SectionTitle
                                     id="td-price"
                                     title="行程費用"
-                                    sub={`${pricing.groupSaves ? '人數越多，每人費用越划算。' : ''}選擇人數後，右側費用會立即更新。訂金不論人數，每組¥20,000。`}
+                                    sub={`${pricing.groupSaves ? '人數越多，每人費用越划算。' : ''}選擇人數後，右側費用會立即更新。訂金不論人數，每組NT$4,100。`}
                                     pc
                                 />
                                 <PriceTable rows={v.rows} people={pricing.people} onPick={pricing.setPeople} pc />
@@ -277,7 +277,7 @@ function RatePopover({ rows, people, onPick, onClose, plan, groupSaves }: { rows
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                         <span><strong style={{ color: SEED.color.gray900 }}>尾款</strong> 剩餘金額</span>
-                        <span style={{ color: SEED.color.gray600 }}>於當地以日圓現金支付</span>
+                        <span style={{ color: SEED.color.gray600 }}>於當地以新台幣現金支付</span>
                     </div>
                 </div>
             )}
@@ -390,7 +390,7 @@ function BookingAside({ pricing, plan, rows, onBook }: { pricing: TourPricing; p
                                     <span style={{ fontSize: 14, fontWeight: 700, lineHeight: '22px', color: SEED.color.gray900, whiteSpace: 'nowrap' }}>尾款</span>
                                     <span style={{ fontSize: 16, lineHeight: '22px', fontWeight: 700, color: SEED.color.gray900, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', textAlign: 'right' }}>{seedPrice(plan.balTotal)}</span>
                                     <span />
-                                    <span style={{ gridColumn: '2 / 4', fontSize: 12, lineHeight: '18px', color: SEED.color.gray600 }}><strong style={{ color: SEED.color.gray700 }}>當地支付</strong> · 現金（日圓）</span>
+                                    <span style={{ gridColumn: '2 / 4', fontSize: 12, lineHeight: '18px', color: SEED.color.gray600 }}><strong style={{ color: SEED.color.gray700 }}>當地支付</strong> · 現金（新台幣）</span>
                                 </li>
                             </ol>
                         </>

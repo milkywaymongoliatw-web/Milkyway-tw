@@ -336,7 +336,7 @@ const MAP_PIN = 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM
 export function QPeople({ q, pc }: { q: QuoteRequest; pc: boolean }) {
     const rows: { key: 'adult' | 'child' | 'infant'; label: string; sub: string; min: number }[] = [
         { key: 'adult', label: '大人', sub: '12歲以上', min: 1 },
-        { key: 'child', label: '兒童', sub: '2〜11歲', min: 0 },
+        { key: 'child', label: '兒童', sub: '2～11歲', min: 0 },
         { key: 'infant', label: '幼兒', sub: '未滿2歲', min: 0 },
     ];
     const stepBtn = (disabled: boolean): CSSProperties => ({

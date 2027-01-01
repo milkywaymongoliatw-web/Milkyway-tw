@@ -31,7 +31,7 @@ export interface Settlement {
     approvedAt: string;
     /** 비용 담당자 확정 — 이때부터 가이드 「精算」 탭에 보임 */
     confirmedAt?: string;
-    /** 이 투어 환율(¥1 = ₮, 0 = 단가표 기본값) — 수익 계산용, 가이드에게 안 보냄 */
+    /** 이 투어 환율(NT$1 = ₮, 0 = 단가표 기본값) — 수익 계산용, 가이드에게 안 보냄 */
     yenRate?: number;
 }
 interface GetResponse { ready?: boolean; settlement?: Settlement | null; draft?: Settlement }

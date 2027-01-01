@@ -60,7 +60,7 @@ function json<T>(raw: unknown): T[] {
 
 const strings = (raw: unknown) => json<unknown>(raw).filter((s): s is string => typeof s === 'string' && !!s.trim());
 
-const yenFrom = (f: TourFare) => (f.price > 0 ? `¥${f.price.toLocaleString('zh-TW')}〜 / ${farePeople(f)}` : '');
+const yenFrom = (f: TourFare) => (f.price > 0 ? `NT$${f.price.toLocaleString('zh-TW')}起 / ${farePeople(f)}` : '');
 
 const NAV = `<nav><ul>
 <li><a href="/products">蒙古行程一覽</a></li>

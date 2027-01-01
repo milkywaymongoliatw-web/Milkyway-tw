@@ -65,8 +65,8 @@ export const GOBI_TOURS = {
     cta: '免費索取報價',
     /** price 는 시안의 금액. 화면에서는 상품에 저장된 금액이 있으면 그것을 쓴다. */
     items: [
-        { id: 'prod-1780986540559', tags: ['戈壁沙漠', '7天6夜'], h: '戈壁沙漠 含市區觀光', route: ['巴嘎嘎茲林石林', '約林峽谷', '洪戈爾沙丘', '巴彥扎格', '查干蘇瓦爾加', '烏蘭巴托'], stay: STAY, price: 109000, img: '/api/images/products/1796819148627_aywp6v38r.webp' },
-        { id: 'prod-1779090515350', tags: ['戈壁沙漠', '8天7夜'], h: '蒙古·戈壁沙漠', route: ['查干蘇瓦爾加', '巴彥扎格', '洪戈爾沙丘', '約林峽谷', '巴嘎嘎茲林石林', '特勒吉國家公園'], stay: STAY, price: 168000, img: '/api/images/products/1796819585215_pui97o2si.webp' },
+        { id: 'prod-1780986540559', tags: ['戈壁沙漠', '7天6夜'], h: '戈壁沙漠 含市區觀光', route: ['巴嘎嘎茲林石林', '約林峽谷', '洪戈爾沙丘', '巴彥扎格', '查干蘇瓦爾加', '烏蘭巴托'], stay: STAY, price: 22200, img: '/api/images/products/1796819148627_aywp6v38r.webp' },
+        { id: 'prod-1779090515350', tags: ['戈壁沙漠', '8天7夜'], h: '蒙古·戈壁沙漠', route: ['查干蘇瓦爾加', '巴彥扎格', '洪戈爾沙丘', '約林峽谷', '巴嘎嘎茲林石林', '特勒吉國家公園'], stay: STAY, price: 34200, img: '/api/images/products/1796819585215_pui97o2si.webp' },
     ] as ThemeTour[],
 };
 

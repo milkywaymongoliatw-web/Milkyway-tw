@@ -37,9 +37,9 @@ function buildInvoiceBody(opts: {
     return {
         detail: {
             invoice_number: invoiceNumber,
-            currency_code: 'JPY',
+            currency_code: 'TWD',
             locale: 'zh_TW',
-            note: `預約編號: ${opts.reservationNumber}\n尾款請於當地以日圓現金支付。`,
+            note: `預約編號: ${opts.reservationNumber}\n尾款請於當地以新台幣現金支付。`,
             payment_term: { term_type: 'NET_10' },
             memo: opts.productName,
         },
@@ -57,12 +57,12 @@ function buildInvoiceBody(opts: {
             name: `訂金 - ${opts.productName}`,
             description: `預約編號: ${opts.reservationNumber}`,
             quantity: '1',
-            unit_amount: { currency_code: 'JPY', value: String(Math.round(opts.depositAmount)) },
+            unit_amount: { currency_code: 'TWD', value: String(Math.round(opts.depositAmount)) },
             unit_of_measure: 'QUANTITY',
         }],
         amount: {
             breakdown: {
-                item_total: { currency_code: 'JPY', value: String(Math.round(opts.depositAmount)) },
+                item_total: { currency_code: 'TWD', value: String(Math.round(opts.depositAmount)) },
             },
         },
     };

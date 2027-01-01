@@ -167,7 +167,7 @@ export function useHeroSlides(products: HomeProduct[], pc = false) {
                 img: b.pc_image || b.pcImage || b.image || b.image_url || '',
                 eyebrow: tag || (product ? [product.category, product.duration].filter(Boolean).join('・') : ''),
                 title: pick(b.title, b.pc_title || b.pcTitle) || product?.name || '蒙古旅行',
-                sub: sub || (product && product.price > 0 ? `${yenPrice(product.price)}〜 / ${farePeople(product.fare)}` : ''),
+                sub: sub || (product && product.price > 0 ? `${yenPrice(product.price)}起 / ${farePeople(product.fare)}` : ''),
                 label: product?.category || '蒙古旅行',
                 path,
             };

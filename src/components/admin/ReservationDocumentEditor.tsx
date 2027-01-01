@@ -463,7 +463,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
     // ── 금액 ──
     const perPerson = num(ds.overview.pricePerPerson);
     const total = perPerson * people;
-    // 예약금은 인원과 상관없이 팀당 ¥20,000 (총액이 더 적으면 총액). 직접 적은 값이 있으면 그 값.
+    // 예약금은 인원과 상관없이 팀당 NT$4,100 (총액이 더 적으면 총액). 직접 적은 값이 있으면 그 값.
     // 자동값은 견적에서만 — 이미 받은 예약(확정일정표)은 저장된 예약금을 그대로 둔다(청구서 · 잔금이 바뀌지 않게).
     const autoDeposit = previewMode === 'quote' ? groupDeposit(total) : 0;
     const effDeposit = deposit > 0 ? Math.min(deposit, total || deposit) : autoDeposit;
@@ -558,7 +558,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
                     customer?.name ? `고객 ${customer.name}` : '',
                     `인원 ${people}명`,
                     startDate ? `기간 ${startDate}${endDate ? ` ~ ${endDate}` : ''}${nights != null && nights >= 0 ? ` (${nights}박 ${nights + 1}일)` : ''}` : '',
-                    perPerson ? `1인 ¥${yen(perPerson)} · 총액 ¥${yen(total)}` : '',
+                    perPerson ? `1인 NT$${yen(perPerson)} · 총액 NT$${yen(total)}` : '',
                 ],
                 days: days.map(d => {
                     const stay = assignedOf(d.day)?.name || d.accommodation?.name || '';
@@ -589,7 +589,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
     };
     const steps = ([
         ...(templateMode ? [] : [['customer', '고객 정보', '']]),
-        ['price', '여행 금액', perPerson ? `¥${yen(perPerson)}` : ''],
+        ['price', '여행 금액', perPerson ? `NT$${yen(perPerson)}` : ''],
         ['plan', '일정표', `${days.length}일`],
         ['inc', '포함·불포함', ''],
         ['spot', '대표 여행지', `${spotsPicked.length}개`],
@@ -631,7 +631,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
         };
         const stepMeta: Record<string, string> = {
             customer: `${people}명${nights != null && nights >= 0 ? ` · ${nights ? `${nights}박 ${nights + 1}일` : '당일'}` : ' · 날짜 미정'}`,
-            price: perPerson ? `1인 ¥${yen(perPerson)}` : '아직 안 적었어요',
+            price: perPerson ? `1인 NT$${yen(perPerson)}` : '아직 안 적었어요',
             plan: days.length ? `${days.length}일` : '아직 비어 있어요',
             inc: `포함 ${incNow.length}개, 불포함 ${excNow.length}개`,
             spot: spotsPicked.length ? `${spotsPicked.length}곳` : '아직 안 골랐어요',
@@ -748,13 +748,13 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
                                     <div onFocusCapture={() => setFocus({ section: 'q-price', at: Date.now() })}>
                                         <Panel id="sdp-price" title="여행 금액" sub="총액과 잔금은 자동으로 계산돼요">
                                             <div className="sdx-fields">
-                                                <NumberField label="1인 요금" suffix="엔" placeholder="0" value={perPerson || ''} onValue={(v) => setDs((x) => ({ ...x, overview: { ...x.overview, pricePerPerson: String(num(v)) } }))} />
-                                                <NumberField label="예약금 (팀당, PayPal)" suffix="엔" placeholder={previewMode === 'quote' ? (autoDeposit || DEPOSIT_PER_GROUP).toLocaleString('zh-TW') : '0'} value={deposit || ''} onValue={(v) => setDeposit(num(v))} />
+                                                <NumberField label="1인 요금" suffix="NT$" placeholder="0" value={perPerson || ''} onValue={(v) => setDs((x) => ({ ...x, overview: { ...x.overview, pricePerPerson: String(num(v)) } }))} />
+                                                <NumberField label="예약금 (팀당, PayPal)" suffix="NT$" placeholder={previewMode === 'quote' ? (autoDeposit || DEPOSIT_PER_GROUP).toLocaleString('zh-TW') : '0'} value={deposit || ''} onValue={(v) => setDeposit(num(v))} />
                                             </div>
                                             <details className="sdx-details">
                                                 <summary>추가·할인, 비고, 숙박 등급 (선택)</summary>
                                                 <div className="sdx-fields">
-                                                    <TextField label="추가·할인" placeholder="-¥10,000 (活動折扣)" value={ds.quoteDoc.adjustment} onChange={(e) => setQ({ adjustment: e.target.value })} />
+                                                    <TextField label="추가·할인" placeholder="-NT$2,100 (活動折扣)" value={ds.quoteDoc.adjustment} onChange={(e) => setQ({ adjustment: e.target.value })} />
                                                     <TextField label="비고" value={ds.quoteDoc.remark} onChange={(e) => setQ({ remark: e.target.value })} />
                                                     <SelectBox label="숙박 등급" value={ds.quoteDoc.stayGrade} onValue={(v) => setQ({ stayGrade: v === 'standard' ? 'standard' : 'premium' })}>
                                                         <option value="premium">고급 게르 (프리미엄)</option><option value="standard">일반 게르 (스탠다드)</option>
@@ -997,7 +997,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
 
                             <aside className="sdx-plan-side">
                                 <Panel title={`총액 ${people}명`}>
-                                    <span className="num" style={s('font-size:30px;font-weight:bold;line-height:135%')}>¥{yen(total)}</span>
+                                    <span className="num" style={s('font-size:30px;font-weight:bold;line-height:135%')}>NT${yen(total)}</span>
                                     <div aria-hidden="true" style={s('display:flex;gap:3px;height:12px;border-radius:4px;overflow:hidden')}>
                                         {effDeposit > 0 && <span style={{ flex: `${effDeposit} 1 0`, background: 'var(--seed-scale-color-carrot-400)' }} />}
                                         <span style={{ flex: `${balance || 1} 1 0`, background: total ? 'var(--seed-scale-color-gray-900)' : 'var(--seed-scale-color-gray-200)' }} />
@@ -1006,7 +1006,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
                                         <div key={label} style={s('display:flex;align-items:center;gap:10px')}>
                                             <span style={{ width: 10, height: 10, borderRadius: 9999, background: `var(--seed-scale-color-${color})` }} />
                                             <div style={s('flex:1;font-size:14px;line-height:150%')}>{label}<div style={s('font-size:13px;color:(gray-700)')}>{sub}</div></div>
-                                            <span className="num" style={s('font-size:16px;font-weight:bold;line-height:135%')}>¥{yen(value)}</span>
+                                            <span className="num" style={s('font-size:16px;font-weight:bold;line-height:135%')}>NT${yen(value)}</span>
                                         </div>
                                     ))}
                                 </Panel>
@@ -1105,10 +1105,10 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,220px),1fr))', gap: 14 }}>
                             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Lbl>1인 요금</Lbl>
                                 <span style={{ position: 'relative', display: 'block' }}>
-                                    <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', fontFamily: EN, fontSize: 15, fontWeight: 700, color: C.mute }}>¥</span>
-                                    <input inputMode="numeric" value={perPerson ? perPerson.toLocaleString('zh-TW') : ''} placeholder="128,000"
+                                    <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', fontFamily: EN, fontSize: 15, fontWeight: 700, color: C.mute }}>NT$</span>
+                                    <input inputMode="numeric" value={perPerson ? perPerson.toLocaleString('zh-TW') : ''} placeholder="26,100"
                                         onChange={e => setDs(s => ({ ...s, overview: { ...s.overview, pricePerPerson: String(num(e.target.value)) } }))}
-                                        style={fieldStyle({ padding: '0 14px 0 30px', fontFamily: EN, fontWeight: 700 })} />
+                                        style={fieldStyle({ padding: '0 14px 0 50px', fontFamily: EN, fontWeight: 700 })} />
                                 </span></label>
                         </div>
                         <button type="button" onClick={() => setShowMore(v => !v)}
@@ -1118,7 +1118,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
                         {showMore && (
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: 14, marginTop: -6 }}>
                                 <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Lbl note="고객 화면에 그대로">추가·할인</Lbl>
-                                    <input value={ds.quoteDoc.adjustment} placeholder="-¥10,000 (活動折扣)" onChange={e => setQ({ adjustment: e.target.value })} style={fieldStyle({ fontSize: 14 })} /></label>
+                                    <input value={ds.quoteDoc.adjustment} placeholder="-NT$2,100 (活動折扣)" onChange={e => setQ({ adjustment: e.target.value })} style={fieldStyle({ fontSize: 14 })} /></label>
                                 <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Lbl>비고</Lbl>
                                     <input value={ds.quoteDoc.remark} onChange={e => setQ({ remark: e.target.value })} style={fieldStyle({ fontSize: 14 })} /></label>
                                 <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Lbl>숙박 등급</Lbl>

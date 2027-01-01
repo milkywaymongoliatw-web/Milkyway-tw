@@ -48,10 +48,10 @@ export const resolveEmergencyPhone = (saved: unknown): string => {
 export const DEPOSIT_POLICY = '訂金將用於預付飯店及住宿設施的費用，因此若取消行程，訂金將全額不予退還，敬請事先了解。';
 
 /**
- * 予約金は人数にかかわらず 1組（1予約）¥20,000（オーナー方針 2026-12-11 — 예전에는 상품 요금표의 1인 예약금 × 인원）。
+ * 予約金は人数にかかわらず 1組（1予約）NT$4,100（オーナー方針 2026-12-11 — 예전에는 상품 요금표의 1인 예약금 × 인원）。
  * 旅行代金の合計がそれより少ないときは合計まで。合計がなければ 0。
  */
-export const DEPOSIT_PER_GROUP = 20000;
+export const DEPOSIT_PER_GROUP = 4100;
 
 export const groupDeposit = (total: number): number => {
     const t = Math.round(Number(total) || 0);
@@ -119,7 +119,7 @@ export const CONTRACT_NOTICES = [
     '旅行期間可能因天候狀況或都市塞車等因素變更套裝行程，屆時將由當地導遊判斷並為您安排。',
     '騎馬體驗與騎駱駝體驗各包含1次，若想追加體驗，可於當地另行付費參加。此外，若追加參觀博物館或各類文化設施，可能需另付門票費用。',
     DEPOSIT_POLICY,
-    '尾款請於當地以日圓（現金）支付。',
+    '尾款請於當地以新台幣（現金）支付。',
 ];
 
 export const PRIVACY_NOTICES = [

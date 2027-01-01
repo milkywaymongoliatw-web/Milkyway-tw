@@ -26,14 +26,14 @@ type Kind = 'rc' | 'over' | 'extra';
 const X = {
     mn: {
         pre: 'Явахын өмнө', msgPre: 'Аялал эхлээгүй байна. Хөтөч оруулмагц энд гарна.', profit: 'Ашиг харах', loading: 'Ачаалж байна…', missing: 'Энэ аяллын зардлыг хөтөчид хараахан илгээгээгүй байна.', toSend: 'Хөтөчид холбоос өгөх',
-        fix: 'Бүртгэл засах', fixT: 'Хөтөчийн бодитоор авсан мөнгө (¥)', fixGo: 'Засах', fixClear: 'Аваагүй болгох', clearAsk: 'Мөнгө авсан бүртгэлийг устгаж, захиалгыг «төлөөгүй» болгох уу?',
+        fix: 'Бүртгэл засах', fixT: 'Хөтөчийн бодитоор авсан мөнгө (NT$)', fixGo: 'Засах', fixClear: 'Аваагүй болгох', clearAsk: 'Мөнгө авсан бүртгэлийг устгаж, захиалгыг «төлөөгүй» болгох уу?',
         fixHint: (d: string) => `Авах ёстой дүн ${d}. Дүн таарвал захиалга «төлсөн» болно.`, asked: 'Хөтөчид илгээсэн засвар', loose: 'Бусад баримт', link: 'Хөтөчийн холбоос хуулах', linkOk: 'Хуулсан', copyFail: 'Хуулж чадсангүй:',
         diffT: (g: string, d: string) => `Зочноос ${g} авсан (үлдэгдэл ${d})`, diffS: (g: string) => `${g} дутуу`, diffM: (g: string) => `${g} илүү`, diffHint: 'Дүн таараагүй тул захиалга «төлөөгүй» хэвээр байна. Хөтөчөөс асуугаад «Бүртгэл засах»-аар засна уу.',
         advance: 'Оффисоос урьдчилж өгсөн', unsigned: 'гарын үсэггүй', noDue: 'Зочноос авах үлдэгдэл байхгүй', hangul: 'Хөтөчид харагдана. Монголоор бичнэ үү.', done: 'Батлагдлаа', returned: 'Хөтөчид буцаалаа. Холбоосыг дахин илгээж болно.', fixed: 'Засагдлаа',
     },
     ko: {
         pre: '출발 전', msgPre: '아직 투어 전이에요. 가이드가 입력하면 여기에 나와요.', profit: '수익 보기', loading: '불러오는 중…', missing: '이 투어의 경비를 아직 가이드에게 보내지 않았어요.', toSend: '가이드 링크 주기',
-        fix: '기록 고치기', fixT: '가이드가 실제로 받은 돈 (¥)', fixGo: '고치기', fixClear: '받지 않은 것으로', clearAsk: '잔금 받은 기록을 지우고 예약을 「미납」으로 되돌릴까요?',
+        fix: '기록 고치기', fixT: '가이드가 실제로 받은 돈 (NT$)', fixGo: '고치기', fixClear: '받지 않은 것으로', clearAsk: '잔금 받은 기록을 지우고 예약을 「미납」으로 되돌릴까요?',
         fixHint: (d: string) => `받아야 할 잔금은 ${d}이에요. 금액이 맞으면 예약이 「입금」으로 바뀌어요.`, asked: '가이드에게 보낸 말', loose: '그 밖의 영수증', link: '가이드 링크 복사', linkOk: '복사했어요', copyFail: '복사하지 못했어요:',
         diffT: (g: string, d: string) => `손님에게 ${g} 받았어요 (잔금 ${d})`, diffS: (g: string) => `${g} 모자람`, diffM: (g: string) => `${g} 더 받음`, diffHint: '금액이 달라서 예약은 「미납」 그대로예요. 가이드에게 확인한 뒤 「기록 고치기」로 맞춰 주세요.',
         advance: '사무실이 미리 준 돈', unsigned: '서명 없음', noDue: '손님에게 받을 잔금 없음', hangul: '가이드 화면에 보이는 말이라 몽골어로 적어 주세요.', done: '승인했어요', returned: '가이드에게 돌려보냈어요. 링크를 다시 보내 주셔도 돼요.', fixed: '고쳤어요',
@@ -41,7 +41,7 @@ const X = {
 };
 const ORDER: ('all' | State)[] = ['all', 'sub', 'late', 'run', 'back', 'pre', 'ok'];
 const COL: Record<State, [string, string]> = { sub: ['#36D1A7', '#032B25'], late: ['#FBE9EA', '#9D2E34'], run: ['#f2f3f6', INK], back: ['#f2f3f6', INK], pre: ['#f2f3f6', INK], ok: ['#ECFDF7', '#075E4E'] };
-const yen = (n: number) => `¥${fmt(n)}`;
+const yen = (n: number) => `NT$${fmt(n)}`;
 
 const missRc = (r: Row) => r.rc === 'n' && r.actual !== null;
 const isOver = (r: Row) => !r.extra && r.actual !== null && r.actual > r.plan;

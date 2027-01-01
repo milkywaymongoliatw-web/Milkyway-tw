@@ -63,10 +63,10 @@ export const CENTRAL_TOURS = {
     cta: '免費索取報價',
     /** price 는 시안의 금액. 화면에서는 상품에 저장된 금액이 있으면 그것을 쓴다. */
     items: [
-        { id: 'prod-1771904050522', tags: ['中央蒙古', '4天3夜'], h: '銀河大自然暢遊之旅', route: ['烏蘭巴托', '艾森塔薩爾海', '特勒吉國家公園'], stay: STAY, price: 89000, img: '/img/covers/milkyway-ger.webp' },
-        { id: 'prod-1772687629599', tags: ['中央蒙古', '5天4夜'], h: '銀河沙漠＆溫泉暢遊之旅', route: ['烏蘭巴托', '曾赫爾溫泉', '艾森塔薩爾海', '特勒吉國家公園'], stay: `${STAY}（其中1晚為一般蒙古包）`, price: 119000, img: '/img/covers/camel-dunes.webp' },
-        { id: 'prod-1773292439567', tags: ['中央蒙古', '5天4夜'], h: '銀河大自然暢遊之旅', route: ['烏蘭巴托', '艾森塔薩爾海', '哈拉和林', '特勒吉國家公園'], stay: STAY, price: 130000, img: '/img/covers/yak-camp.webp' },
-        { id: 'prod-1774837755080', tags: ['中央蒙古', '6天5夜'], h: '銀河沙漠＆溫泉暢遊之旅', route: ['烏蘭巴托', '哈拉和林', '曾赫爾溫泉', '艾森塔薩爾海', '特勒吉國家公園'], stay: `${STAY}（其中1晚為一般蒙古包）`, price: 126000, img: '/img/covers/ger-valley.webp' },
+        { id: 'prod-1771904050522', tags: ['中央蒙古', '4天3夜'], h: '銀河大自然暢遊之旅', route: ['烏蘭巴托', '艾森塔薩爾海', '特勒吉國家公園'], stay: STAY, price: 18200, img: '/img/covers/milkyway-ger.webp' },
+        { id: 'prod-1772687629599', tags: ['中央蒙古', '5天4夜'], h: '銀河沙漠＆溫泉暢遊之旅', route: ['烏蘭巴托', '曾赫爾溫泉', '艾森塔薩爾海', '特勒吉國家公園'], stay: `${STAY}（其中1晚為一般蒙古包）`, price: 24300, img: '/img/covers/camel-dunes.webp' },
+        { id: 'prod-1773292439567', tags: ['中央蒙古', '5天4夜'], h: '銀河大自然暢遊之旅', route: ['烏蘭巴托', '艾森塔薩爾海', '哈拉和林', '特勒吉國家公園'], stay: STAY, price: 26500, img: '/img/covers/yak-camp.webp' },
+        { id: 'prod-1774837755080', tags: ['中央蒙古', '6天5夜'], h: '銀河沙漠＆溫泉暢遊之旅', route: ['烏蘭巴托', '哈拉和林', '曾赫爾溫泉', '艾森塔薩爾海', '特勒吉國家公園'], stay: `${STAY}（其中1晚為一般蒙古包）`, price: 25700, img: '/img/covers/ger-valley.webp' },
     ] as ThemeTour[],
 };
 

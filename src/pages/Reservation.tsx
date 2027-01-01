@@ -187,7 +187,7 @@ export const Reservation: React.FC = () => {
         }
 
         const total = baseTotal + vehicleTotal + accomTotal;
-        // 예약금은 인원과 상관없이 팀당 ¥20,000 (합계가 더 적으면 합계) — 상품 요금표의 1인 예약금은 쓰지 않는다.
+        // 예약금은 인원과 상관없이 팀당 NT$4,100 (합계가 더 적으면 합계) — 상품 요금표의 1인 예약금은 쓰지 않는다.
         // 옵션 추가금은 현지 잔금에 더한다 — 잔금 = 합계 − 예약금 (화면·저장값 일치, 서버도 같은 규칙).
         const deposit = groupDeposit(total);
         return { total, deposit, local: Math.max(0, total - deposit) };

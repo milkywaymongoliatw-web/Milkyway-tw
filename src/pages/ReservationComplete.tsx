@@ -97,7 +97,7 @@ export const ReservationComplete: React.FC = () => {
     };
     const start = parseYmd(reservation.startDate || reservation.start_date);
     const end = parseYmd(reservation.endDate || reservation.end_date);
-    const period = start ? (end && end > start ? `${fmtShort(start)} 〜 ${fmtShort(end)}` : fmtShort(start)) : String(reservation.duration || '');
+    const period = start ? (end && end > start ? `${fmtShort(start)} ～ ${fmtShort(end)}` : fmtShort(start)) : String(reservation.duration || '');
     const total = Number(priceBreakdown.total) || 0;
     const deposit = Number(priceBreakdown.deposit) || 0;
     const payUrl: string = reservation.paypalPayUrl || '';

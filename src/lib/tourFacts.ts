@@ -5,7 +5,7 @@ import { isDayOneTour } from './dayOneTour';
  * 일정표에 적혀 있지 않은 것은 비워 두고 카드에도 안 그린다 — 추측해서 채우지 않는다.
  */
 export interface TourFacts {
-    /** 「4つ星ホテル・高級ゲル」. 일반 게르가 섞이면 「主に高級ゲル」 「高級/一般ゲル」, 호텔 등급이 섞이면 「3〜4つ星ホテル」 */
+    /** 「4つ星ホテル・高級ゲル」. 일반 게르가 섞이면 「主に高級ゲル」 「高級/一般ゲル」, 호텔 등급이 섞이면 「3～4つ星ホテル」 */
     stay: string;
     /** 공항 픽업 상품과 現地発着ツアー가 다르다. 2026-12-24 에 상품 18개 모두 첫날 · 마지막 날 일정과 맞춰 봤다 */
     pickup: string;
@@ -14,7 +14,7 @@ export interface TourFacts {
 }
 
 export const PICKUP_AIRPORT = '機場接送（配合航班）';
-export const PICKUP_DAY_ONE = '第一天9〜10點迎接・最後一天送行';
+export const PICKUP_DAY_ONE = '第一天9～10點迎接・最後一天送行';
 
 interface RawTour {
     id?: string;
@@ -53,7 +53,7 @@ function hotelText(stars: number[]) {
     const known = stars.filter(Boolean);
     if (!known.length) return '';
     const [lo, hi] = [Math.min(...known), Math.max(...known)];
-    return `${lo === hi ? lo : `${lo}〜${hi}`}星級飯店`;
+    return `${lo === hi ? lo : `${lo}～${hi}`}星級飯店`;
 }
 
 /** 홉스굴 밤은 고급 게르 또는 목조 로지라, 現地発着ツアー는 밤 수가 많아도 「主に」 라고 적지 않는다 */

@@ -78,7 +78,7 @@ export interface SettleRates {
     items: RateItem[];
     /** 휘발유 리터당(₮) */
     fuelPerLiter: number;
-    /** 환율 ¥1 = ₮ — 투어별 수익(판매가 ¥ − 경비 ₮) 계산의 기본값(정산서마다 바꿀 수 있음, 2026-12-12) */
+    /** 환율 NT$1 = ₮ — 투어별 수익(판매가 NT$ − 경비 ₮) 계산의 기본값(정산서마다 바꿀 수 있음, 2026-12-12) */
     yenRate: number;
     updatedAt: string;
     updatedBy: string;
@@ -191,7 +191,7 @@ const describeChange = (prev: SettleRates, next: SettleRates) => {
         const p = before.get(i.id)!;
         return p.price !== i.price ? `${i.name} ${p.price.toLocaleString()}→${i.price.toLocaleString()}₮` : i.name;
     });
-    if (prev.yenRate !== next.yenRate) parts.push(`환율 ¥1 ${prev.yenRate}→${next.yenRate}₮`);
+    if (prev.yenRate !== next.yenRate) parts.push(`환율 NT$1 ${prev.yenRate}→${next.yenRate}₮`);
     if (prev.fuelPerLiter !== next.fuelPerLiter) parts.push(`휘발유 1L ${prev.fuelPerLiter.toLocaleString()}→${next.fuelPerLiter.toLocaleString()}₮`);
     if (added.length) parts.push(`추가: ${added.slice(0, 6).join(', ')}${added.length > 6 ? ` 외 ${added.length - 6}` : ''}`);
     if (changed.length) parts.push(`수정: ${changed.slice(0, 6).join(', ')}${changed.length > 6 ? ` 외 ${changed.length - 6}` : ''}`);

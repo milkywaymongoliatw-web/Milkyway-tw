@@ -294,7 +294,7 @@ function BookBar({ pricing, fav, onFav, onBook }: { pricing: TourPricing; fav: b
                                     </div>
                                     <div style={{ marginTop: 12, padding: '12px 14px', borderRadius: 8, background: SEED.color.gray50, display: 'flex', flexDirection: 'column', gap: 6 }}>
                                         <SheetLine label="團費總額" value={seedPrice(plan.total)} />
-                                        <SheetLine label="尾款 · 於當地以日圓現金支付" value={seedPrice(plan.balTotal)} />
+                                        <SheetLine label="尾款 · 於當地以新台幣現金支付" value={seedPrice(plan.balTotal)} />
                                     </div>
                                 </>
                             ) : (

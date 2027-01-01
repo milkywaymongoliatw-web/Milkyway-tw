@@ -35,7 +35,7 @@ export const inferActivityType = (t: string): ActivityKind => {
 };
 
 /**
- * 고객이 견적 요청에 적은 희망 일정 글(예: 「2027-08-01 ~ 2027-08-04」, 「2027/8/1〜2027/8/4」)에서 날짜 두 개를 읽는다.
+ * 고객이 견적 요청에 적은 희망 일정 글(예: 「2027-08-01 ~ 2027-08-04」, 「2027/8/1～2027/8/4」)에서 날짜 두 개를 읽는다.
  * 확정 날짜가 아직 없을 때 견적 편집기의 출발일·도착일에 쓴다.
  */
 export const periodDates = (period: unknown): { start: string; end: string } => {

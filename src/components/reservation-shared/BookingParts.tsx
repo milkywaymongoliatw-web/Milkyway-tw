@@ -247,7 +247,7 @@ export function AsideRow({ icon, k, v, sub, muted }: { icon: string; k: string; 
 export function PayTotals({
     total, totalNote, deposit, balance, compact,
 }: { total: number; totalNote?: string; deposit: number; balance: number; compact?: boolean }) {
-    const yen = (n: number) => `${Math.round(n).toLocaleString('zh-TW')}日圓`;
+    const yen = (n: number) => `NT$${Math.round(n).toLocaleString('zh-TW')}`;
     return (
         <div style={{ padding: compact ? 16 : 18, borderRadius: 8, background: SEED.color.gray50, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
@@ -270,7 +270,7 @@ export function PayTotals({
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                         <span style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                             <span style={{ fontSize: 14, fontWeight: 700, color: SEED.color.gray900 }}>預計付款總額</span>
-                            <span style={{ fontSize: 12, color: SEED.color.gray600 }}><strong style={{ color: SEED.color.gray700 }}>當地支付</strong> · 尾款 · 現金（日圓）</span>
+                            <span style={{ fontSize: 12, color: SEED.color.gray600 }}><strong style={{ color: SEED.color.gray700 }}>當地支付</strong> · 尾款 · 現金（新台幣）</span>
                         </span>
                         <span style={{ fontSize: compact ? 15 : 16, fontWeight: 700, color: SEED.color.gray900, whiteSpace: 'nowrap', ...NUM_TABULAR }}>{yen(balance)}</span>
                     </div>

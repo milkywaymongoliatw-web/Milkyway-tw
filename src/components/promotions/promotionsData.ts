@@ -138,7 +138,7 @@ export function usePromotions() {
                     title: c.name,
                     sub: oneLine(c.description),
                     art: artFrom(c.id),
-                    badge: prices.length > 0 ? `${yen(Math.min(...prices))}〜` : '',
+                    badge: prices.length > 0 ? `${yen(Math.min(...prices))}起` : '',
                     tags: tours.length > 0 ? [`行程 ${tours.length}個`] : [],
                     image: categoryImage(c),
                     path: categoryPath(c.id),

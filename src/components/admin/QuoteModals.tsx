@@ -13,7 +13,7 @@ import { parseQuoteDoc } from './quoteConvert';
 import { groupDeposit } from '../../constants/company';
 
 /**
- * 예약금은 팀당 ¥20,000 — 비어 있거나 아직 자동값(이전 총액의 groupDeposit)이면 새 총액을 따라가고,
+ * 예약금은 팀당 NT$4,100 — 비어 있거나 아직 자동값(이전 총액의 groupDeposit)이면 새 총액을 따라가고,
  * 담당자가 직접 다른 값을 적었으면 그 값을 지킨다 (1인 가격을 한 글자씩 칠 때 중간 값이 굳지 않게).
  */
 const followDeposit = (prevDeposit: number | undefined, prevTotal: number | undefined, nextTotal: number): number =>
@@ -60,7 +60,7 @@ export interface QuoteRequest {
     document_content?: any;
 }
 
-const yenText = (n?: number) => `¥${Math.round(n || 0).toLocaleString('zh-TW')}`;
+const yenText = (n?: number) => `NT$${Math.round(n || 0).toLocaleString('zh-TW')}`;
 
 const parsePeopleCount = (value?: string) => {
     const matches = String(value || '').match(/\d+/g);
@@ -108,7 +108,7 @@ export const ConvertSelectionModal: React.FC<{
     const [endDate, setEndDate] = useState('');
     const [totalAmount, setTotalAmount] = useState(0);
     const [deposit, setDeposit] = useState(0);
-    // 예약금은 팀당 ¥20,000 — 직접 고치기 전까지는 총액을 따라간다.
+    // 예약금은 팀당 NT$4,100 — 직접 고치기 전까지는 총액을 따라간다.
     const [depositEdited, setDepositEdited] = useState(false);
     const [busy, setBusy] = useState(false);
     const alive = useRef(true);
@@ -131,8 +131,8 @@ export const ConvertSelectionModal: React.FC<{
         }
 
         // 2순위: 확정 데이터 없으면 period 문자열 파싱
-        if (!confirmedStart && request.period && /[~〜～]/.test(request.period)) {
-            const parts = request.period.split(/[~〜～]/).map(p => p.trim());
+        if (!confirmedStart && request.period && /[~～～]/.test(request.period)) {
+            const parts = request.period.split(/[~～～]/).map(p => p.trim());
             if (parts.length === 2) {
                 if (parts[0].includes('-') && parts[0].length >= 10) {
                     setStartDate(parts[0].substring(0, 10));
@@ -208,8 +208,8 @@ export const ConvertSelectionModal: React.FC<{
                     <TextField type="date" label="여행 시작일" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
                     <TextField type="date" label="여행 종료일" min={startDate || undefined} value={endDate} onChange={(e) => setEndDate(e.target.value)} />
                 </div>
-                <NumberField label="총 확정 금액" suffix="엔" placeholder="0" value={totalAmount || ''} onValue={(v) => { const val = Number(v) || 0; setTotalAmount(val); if (!depositEdited) setDeposit(groupDeposit(val)); }} />
-                <NumberField label="예약금 (팀당, 기본 ¥20,000)" suffix="엔" placeholder="0" value={deposit || ''} onValue={(v) => { setDepositEdited(true); setDeposit(Number(v) || 0); }} />
+                <NumberField label="총 확정 금액" suffix="NT$" placeholder="0" value={totalAmount || ''} onValue={(v) => { const val = Number(v) || 0; setTotalAmount(val); if (!depositEdited) setDeposit(groupDeposit(val)); }} />
+                <NumberField label="예약금 (팀당, 기본 NT$4,100)" suffix="NT$" placeholder="0" value={deposit || ''} onValue={(v) => { setDepositEdited(true); setDeposit(Number(v) || 0); }} />
                 <div style={s('padding:16px;display:flex;gap:12px;border-radius:16px;background:(gray-50)')}>
                     <span style={{ flex: 'none', color: convertDays > 0 ? 'var(--seed-scale-color-carrot-700)' : 'var(--seed-semantic-color-danger)' }}><SdIcon name={convertDays > 0 ? 'check' : 'warn'} size={20} /></span>
                     <p style={s('font-size:14px;line-height:150%')}>{convertDays > 0
@@ -744,9 +744,9 @@ export const QuoteDetailModal: React.FC<{
                             <NumberField label="인원" suffix="명" style={{ flex: '.6 1 90px' }} value={priceDetail.peopleCount} onValue={(v) => updatePeopleCount(Number(v))} />
                         </div>
                         <div className="sdx-fields">
-                            <NumberField label="1인 기준가" suffix="엔" placeholder="0" value={priceDetail.pricePerPerson || ''} onValue={(v) => updatePricePerPerson(Number(v) || 0)} />
-                            <NumberField label="총 견적금액" suffix="엔" placeholder="0" readOnly={!priceDetail.manualTotal} value={priceDetail.totalAmount || ''} onValue={(v) => setPriceDetail((prev) => ({ ...prev, totalAmount: Number(v) || 0 }))} />
-                            <NumberField label="예약금 (팀당)" suffix="엔" placeholder="0" value={priceDetail.deposit || ''} onValue={(v) => setPriceDetail({ ...priceDetail, deposit: Number(v) || 0 })} />
+                            <NumberField label="1인 기준가" suffix="NT$" placeholder="0" value={priceDetail.pricePerPerson || ''} onValue={(v) => updatePricePerPerson(Number(v) || 0)} />
+                            <NumberField label="총 견적금액" suffix="NT$" placeholder="0" readOnly={!priceDetail.manualTotal} value={priceDetail.totalAmount || ''} onValue={(v) => setPriceDetail((prev) => ({ ...prev, totalAmount: Number(v) || 0 }))} />
+                            <NumberField label="예약금 (팀당)" suffix="NT$" placeholder="0" value={priceDetail.deposit || ''} onValue={(v) => setPriceDetail({ ...priceDetail, deposit: Number(v) || 0 })} />
                         </div>
                         <div style={s('display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px')}>
                             <Checkbox checked={priceDetail.manualTotal} onChange={updateManualTotal}>총 견적금액을 직접 입력할게요</Checkbox>

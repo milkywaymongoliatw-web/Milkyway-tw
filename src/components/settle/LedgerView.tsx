@@ -199,7 +199,7 @@ export const LedgerView: React.FC<{ v: Item }> = ({ v }) => (
                         <section style={{ marginTop: '14px', padding: '20px', border: '1px solid #212124', borderRadius: '12px', background: '#fff' }}>
                             <label style={{ display: 'grid', gap: '8px', fontSize: '16px', fontWeight: 700 }}>
                                 {v.x.fixT}
-                                <input className="sl-num" value={v.fixYen} onChange={v.onFixYen} inputMode="numeric" placeholder="¥" style={{ boxSizing: 'border-box', width: '100%', maxWidth: '280px', height: '48px', padding: '0 12px', border: '1px solid #868b94', borderRadius: '8px', fontSize: '18px', fontWeight: 700 }} />
+                                <input className="sl-num" value={v.fixYen} onChange={v.onFixYen} inputMode="numeric" placeholder="NT$" style={{ boxSizing: 'border-box', width: '100%', maxWidth: '280px', height: '48px', padding: '0 12px', border: '1px solid #868b94', borderRadius: '8px', fontSize: '18px', fontWeight: 700 }} />
                             </label>
                             <p style={{ margin: '8px 0 0', color: '#5b6068' }}>{v.d.fixHint}</p>
                             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>

@@ -8,7 +8,7 @@ import { groupDeposit } from '../../../constants/company';
  * 인원별 가격이 하나도 없으면 undefined — 템플릿에 직접 입력한 값/기본값이 그대로 쓰인다.
  */
 export function priceRowsFromOptions(options: TourPricingOption[] | undefined): string | undefined {
-    const yen = (n: number) => `${Math.max(0, Math.round(n)).toLocaleString('zh-TW')}¥`;
+    const yen = (n: number) => `NT$${Math.max(0, Math.round(n)).toLocaleString('zh-TW')}`;
     const rows = (options ?? []).filter(
         o => o.people > 0 && o.pricePerPerson > 0,
     );

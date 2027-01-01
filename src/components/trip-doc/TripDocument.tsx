@@ -217,7 +217,7 @@ export const TripDocument: React.FC<TripDocumentProps> = ({ doc, images, bar, no
             {extra}
         </div>
     );
-    const yenBig = (n: number) => <span style={{ ...inter, fontSize: 20, fontWeight: 700, whiteSpace: 'nowrap' }}>{yen(n)}<span style={{ fontSize: 12, marginLeft: 1 }}>日圓</span></span>;
+    const yenBig = (n: number) => <span style={{ ...inter, fontSize: 20, fontWeight: 700, whiteSpace: 'nowrap' }}><span style={{ fontSize: 12, marginRight: 2 }}>NT$</span>{yen(n)}</span>;
 
     const navBtnMobile = NAV.map(([id, label]) => {
         const on = sec === id;
@@ -372,14 +372,14 @@ export const TripDocument: React.FC<TripDocumentProps> = ({ doc, images, bar, no
                                 {yenBig(price.deposit)}
                             </span>,
                             tip === 'dep' && tipBox('預付訂金請以 PayPal 支付。', doc.payUrl ? '可從下方按鈕開啟 PayPal 帳單頁面。' : '預約成立後，將以電子郵件寄送 PayPal 帳單。'))}
-                        {priceRow(tipBtn('bal', '尾款', '(當地・日圓)'), yenBig(price.balance),
-                            tip === 'bal' && tipBox('尾款於當地以日圓現金支付。', '請於旅行當天，在當地付給負責導遊。'))}
+                        {priceRow(tipBtn('bal', '尾款', '(當地・新台幣)'), yenBig(price.balance),
+                            tip === 'bal' && tipBox('尾款於當地以新台幣現金支付。', '請於旅行當天，在當地付給負責導遊。'))}
                         {doc.q.adjustment && priceRow(<span style={{ fontSize: 13, color: C.sub }}>加價・折扣</span>, <span style={{ fontSize: 14, fontWeight: 700, textAlign: 'right' }}>{doc.q.adjustment}</span>)}
                         {doc.q.remark && priceRow(<span style={{ fontSize: 13, color: C.sub, whiteSpace: 'nowrap' }}>備註</span>, <span style={{ fontSize: 13, fontWeight: 700, textAlign: 'right' }}>{doc.q.remark}</span>)}
                         <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginTop: 14, padding: '14px 16px', borderRadius: 14, background: C.grad, color: '#FFFFFF' }}>
                             <span style={{ position: 'absolute', left: -6, top: -12, display: 'inline-flex', alignItems: 'center', height: 22, padding: '0 9px', borderRadius: 999, background: C.red, ...inter, fontSize: 10, fontWeight: 800, color: '#FFFFFF', whiteSpace: 'nowrap', boxShadow: '0 4px 10px rgba(229,72,77,0.3)' }}>{doc.q.planTag || 'PRIVATE'}</span>
                             <span style={{ fontSize: 15, fontWeight: 800, whiteSpace: 'nowrap' }}>每人</span>
-                            <span style={{ ...inter, fontSize: 30, fontWeight: 800, letterSpacing: '-0.03em', whiteSpace: 'nowrap' }}>{yen(price.perPerson)}<span style={{ fontSize: 15, marginLeft: 2 }}>日圓</span></span>
+                            <span style={{ ...inter, fontSize: 30, fontWeight: 800, letterSpacing: '-0.03em', whiteSpace: 'nowrap' }}><span style={{ fontSize: 15, marginRight: 3 }}>NT$</span>{yen(price.perPerson)}</span>
                         </div>
                         {(doc.q.planSub || doc.q.stayLabel) && <span style={{ display: 'block', marginTop: 8, fontSize: 11, color: C.mute, textAlign: 'right' }}>{doc.q.planSub || doc.q.stayLabel}</span>}
                         {doc.payUrl && !doc.depositPaid && (
@@ -392,7 +392,7 @@ export const TripDocument: React.FC<TripDocumentProps> = ({ doc, images, bar, no
                     </div>
                     <span style={{ fontSize: 11, lineHeight: 1.6, color: C.mute }}>
                         {price.estimated && <>此為依商品基準費用估算的概略金額，正式金額將由專人確認後通知您。<br /></>}
-                        {isQuote ? `報價金額以每人計算。本報價有效至${validJa}。` : '此為預約時確定的團費。尾款請於旅行當天，在當地以日圓現金付給負責導遊。'}
+                        {isQuote ? `報價金額以每人計算。本報價有效至${validJa}。` : '此為預約時確定的團費。尾款請於旅行當天，在當地以新台幣現金付給負責導遊。'}
                     </span>
                 </section>
             )}
@@ -409,7 +409,7 @@ export const TripDocument: React.FC<TripDocumentProps> = ({ doc, images, bar, no
                             <span style={{ fontSize: 11, color: C.faint, whiteSpace: 'nowrap' }}>當地額外費用</span>
                             <span style={{ fontSize: 'min(12px,3.1cqw)', fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap' }}>當地沒有任何額外費用。</span>
                         </span>
-                        <span style={{ flex: 'none', ...inter, fontSize: 30, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.03em', color: C.mintPale }}>¥0</span>
+                        <span style={{ flex: 'none', ...inter, fontSize: 30, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.03em', color: C.mintPale }}>NT$0</span>
                     </div>
                     <span style={{ fontSize: 12, lineHeight: 1.7, color: C.sub }}>旅途所需服務全部包含，為您提供舒適安全的旅程。</span>
                 </div>
@@ -610,7 +610,7 @@ export const TripDocument: React.FC<TripDocumentProps> = ({ doc, images, bar, no
                     {(bar.amount || bar.sub) && (
                         <span style={{ flex: 'none', display: 'flex', flexDirection: 'column', maxWidth: '42%' }}>
                             <span style={{ fontSize: 10, color: C.mute, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{bar.amount ? (bar.amountLabel || '訂金') + (bar.sub ? ` · ${bar.sub}` : '') : bar.sub}</span>
-                            {bar.amount && <span style={{ ...inter, fontSize: 20, fontWeight: 700, whiteSpace: 'nowrap' }}>¥{bar.amount}</span>}
+                            {bar.amount && <span style={{ ...inter, fontSize: 20, fontWeight: 700, whiteSpace: 'nowrap' }}>NT${bar.amount}</span>}
                         </span>
                     )}
                     <button type="button" onClick={bar.onClick} disabled={bar.disabled}

@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 /**
  * 디자인 템플릿(Claude Design 원본)은 Noto Sans TC 로 그려져 있다.
  * 사이트 기본 글꼴은 Pretendard JP 라 Noto 를 전역으로 불러오지 않으므로,
- * 디자인 블록 · 디자인 일정표가 화면에 나올 때만 원본이 쓰던 굵기(400〜800)를 불러온다.
+ * 디자인 블록 · 디자인 일정표가 화면에 나올 때만 원본이 쓰던 굵기(400～800)를 불러온다.
  * 빠지면 글자 폭 · 줄바꿈이 원본 디자인과 달라진다.
  */
 export function useDesignFonts() {

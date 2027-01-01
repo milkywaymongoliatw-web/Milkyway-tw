@@ -70,7 +70,7 @@ export function PaymentDesktop(props: PaymentStepProps) {
                         <div style={{ marginTop: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                             <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                                 <span style={{ fontSize: 15, color: SEED.color.gray700 }}>當地支付的尾款</span>
-                                <span style={{ fontSize: 12, color: SEED.color.gray600 }}>旅行期間以日圓現金付給負責導遊</span>
+                                <span style={{ fontSize: 12, color: SEED.color.gray600 }}>旅行期間以新台幣現金付給負責導遊</span>
                             </span>
                             <span style={{ fontSize: 17, fontWeight: 700, color: SEED.color.gray900, fontVariantNumeric: 'tabular-nums' }}>{yenJa(balance)}</span>
                         </div>

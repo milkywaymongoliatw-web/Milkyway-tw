@@ -548,7 +548,7 @@ function Tours({ t, pc, lake, tours }: Part & { tours: HomeProduct[] }) {
     ));
     const price = (x: ThemeTour, size: number, top: number) => {
         const yen = live.get(x.id)?.price || x.price;
-        return yen ? <div style={{ marginTop: u(top), fontFamily: NUM, fontSize: u(size), lineHeight: 1.3, fontWeight: 800 }}>¥{yen.toLocaleString('zh-TW')}<span style={{ fontSize: '.75em' }}>〜</span></div> : null;
+        return yen ? <div style={{ marginTop: u(top), fontFamily: NUM, fontSize: u(size), lineHeight: 1.3, fontWeight: 800 }}>NT${yen.toLocaleString('zh-TW')}<span style={{ fontSize: '.6em', marginLeft: '.15em' }}>起</span></div> : null;
     };
     /** 숙소 · 픽업은 다른 상품 카드와 같은 두 줄(강토, 2026-12-24). 상품을 못 불러왔을 때만 손으로 쓴 숙소 글 */
     const stay = (x: ThemeTour, top: number) => {

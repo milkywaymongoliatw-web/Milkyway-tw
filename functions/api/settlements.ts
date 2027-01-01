@@ -40,7 +40,7 @@ const NEEDS_MIGRATION = { error: '정산서 표가 아직 없습니다. /api/mig
 const NO_SHEET = '정산서가 없습니다.';
 const DEAD = ['cancelled', 'canceled', 'refunded'];
 const str = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim() : v == null ? '' : String(v)).slice(0, max);
-const money = (v: unknown) => { const n = Number(typeof v === 'string' ? v.replace(/[,\s₮¥]/g, '') : v); return Number.isFinite(n) ? Math.min(Math.max(0, Math.round(n)), 9_999_999_999) : 0; };
+const money = (v: unknown) => { const n = Number(typeof v === 'string' ? v.replace(/[,\s₮¥NT$]/g, '') : v); return Number.isFinite(n) ? Math.min(Math.max(0, Math.round(n)), 9_999_999_999) : 0; };
 const bodyOf = async (c: any): Promise<any> => { try { return (await c.req.json()) || {}; } catch { return {}; } };
 const reply = (s: Settlement) => ({ settlement: s, totals: totalsOf(s) });
 
@@ -390,7 +390,7 @@ app.post('/:rid/confirm', requireAdmin, async (c) => {
     });
 });
 
-/** 이 투어의 환율 ¥1 = ₮ (0 = 단가표 기본값) — 수익 계산용, 상태와 무관하게 바꿀 수 있음 */
+/** 이 투어의 환율 NT$1 = ₮ (0 = 단가표 기본값) — 수익 계산용, 상태와 무관하게 바꿀 수 있음 */
 app.post('/:rid/fx', requireAdmin, async (c) => {
     const body = await bodyOf(c);
     return changed(c, (s) => ({ ...s, yenRate: rate(body.rate) }));

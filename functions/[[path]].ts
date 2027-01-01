@@ -373,11 +373,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                             name: r.title || undefined,
                         })),
                     } : {}),
-                    // 금액을 아직 정하지 않은 상품(0)은 ¥0 상품으로 읽히지 않게 offers 를 넣지 않는다
+                    // 금액을 아직 정하지 않은 상품(0)은 NT$0 상품으로 읽히지 않게 offers 를 넣지 않는다
                     offers: Number(product.price) > 0 ? {
                         '@type': 'Offer',
                         url: pageUrl,
-                        priceCurrency: 'JPY',
+                        priceCurrency: 'TWD',
                         price: product.price,
                         priceValidUntil: priceValidUntil,
                         itemCondition: 'https://schema.org/NewCondition',
@@ -390,7 +390,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                         // requirement and avoids the "shippingDetails missing" warning.
                         shippingDetails: {
                             '@type': 'OfferShippingDetails',
-                            shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'JPY' },
+                            shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'TWD' },
                             shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'JP' },
                             deliveryTime: {
                                 '@type': 'ShippingDeliveryTime',

@@ -16,7 +16,7 @@ type Reservation = Record<string, any>;
 
 const num = (v: unknown) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 
-/** 예약에 적힌 잔금(¥) — 비었으면 합계 − 예약금 */
+/** 예약에 적힌 잔금(NT$) — 비었으면 합계 − 예약금 */
 export const dueOf = (r: Reservation): number =>
     Math.round(num(r.balance_amount) > 0 ? num(r.balance_amount) : Math.max(0, num(r.total_price) - num(r.deposit_amount)));
 /** 위와 같은 계산(SQL) — 저장하는 순간의 잔금과 맞는지 다시 본다 */
@@ -66,7 +66,7 @@ const putSignature = async (bucket: R2Bucket, rid: string, png: Uint8Array) => {
 };
 
 export interface CollectInput {
-    /** 받은 금액(¥) */
+    /** 받은 금액(NT$) */
     yen: number;
     /** 화면에 보이던 잔금 — 그사이 사무실이 금액을 바꿨으면 저장하지 않고 다시 확인하게 한다 */
     seenDue: number;

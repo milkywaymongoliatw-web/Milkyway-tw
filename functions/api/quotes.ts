@@ -169,7 +169,7 @@ app.post('/:id/request-booking', async (c) => {
                 <div class="card">
                     <p><b>${esc(row.name)}</b> · ${esc(row.headcount)} · ${esc(row.destination)}</p>
                     <p>연락처: ${esc(row.email)} ${esc(row.phone)}</p>
-                    ${row.confirmed_price ? `<p>견적 금액: ¥${Number(row.confirmed_price).toLocaleString()}</p>` : ''}
+                    ${row.confirmed_price ? `<p>견적 금액: NT$${Number(row.confirmed_price).toLocaleString()}</p>` : ''}
                     ${message ? `<p>고객 메시지: ${esc(message)}</p>` : ''}
                 </div>
                 <p>관리자 「통합 예약 관리」에서 이 견적을 열어 「예약으로 전환」을 눌러 주세요.</p>`);

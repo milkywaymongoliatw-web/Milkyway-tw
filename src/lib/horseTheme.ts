@@ -61,7 +61,7 @@ export const HORSE_TOURS = {
     note: '依您的人數與日程量身提案，報價完全免費。',
     cta: '免費索取報價',
     /** price 는 시안의 금액. 화면에서는 상품에 저장된 금액이 있으면 그것을 쓴다. */
-    feature: { id: 'prod-1775007433482', tags: ['騎馬專門', '5天4夜'], h: '蒙古騎馬之旅', text: '從學習與馬互動開始，隔天展開\n穿越森林小徑與河流的22km騎馬縱走。', stay: '入住四星級飯店・豪華蒙古包・度假小屋', price: 119000, img: '/img/covers/horse-fence.webp' } as ThemeTour,
+    feature: { id: 'prod-1775007433482', tags: ['騎馬專門', '5天4夜'], h: '蒙古騎馬之旅', text: '從學習與馬互動開始，隔天展開\n穿越森林小徑與河流的22km騎馬縱走。', stay: '入住四星級飯店・豪華蒙古包・度假小屋', price: 24300, img: '/img/covers/horse-fence.webp' } as ThemeTour,
     /** 乗馬カテゴリー(horse-riding-tour)의 상품만 올린다(강토, 2026-12-22). 새로 올린 상품은 이 제목 아래에 저절로 나온다. */
     listTitle: '其他騎馬行程',
     items: [] as ThemeTour[],

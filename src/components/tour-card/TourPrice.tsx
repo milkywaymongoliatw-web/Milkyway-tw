@@ -13,7 +13,7 @@ const useMontserrat = () => useEffect(() => {
     document.head.appendChild(l);
 }, []);
 
-/** 상품 금액 「¥89,000〜 1名様(6名参加時)」. 폭이 좁으면 인원 글이 다음 줄로 내려간다. 2명 등 다른 인원의 금액은 상세 화면의 가격표에 있다. */
+/** 상품 금액 「NT$18,200～ 1名様(6名参加時)」. 폭이 좁으면 인원 글이 다음 줄로 내려간다. 2명 등 다른 인원의 금액은 상세 화면의 가격표에 있다. */
 export function TourPrice({ fare, size, small, off = 0, end = false }: { fare: TourFare; size: number; small: number; off?: number; end?: boolean }) {
     useMontserrat();
     if (!hasPrice(fare.price)) {
@@ -23,7 +23,7 @@ export function TourPrice({ fare, size, small, off = 0, end = false }: { fare: T
         <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: end ? 'flex-end' : undefined, columnGap: 3, minWidth: 0 }}>
             <span style={{ fontFamily: NUM, fontSize: size, fontWeight: 700, lineHeight: 1.4, color: SEED.color.gray900 }}>
                 {off > 0 && <span style={{ display: 'inline-block', marginRight: 6, fontSize: size - 4, color: SEED.color.danger }}>{off}%OFF</span>}
-                <span style={{ whiteSpace: 'nowrap' }}>{yenPrice(fare.price)}<span style={{ fontFamily: SEED.font, fontSize: small, fontWeight: 400, color: SEED.color.gray600 }}>〜</span></span>
+                <span style={{ whiteSpace: 'nowrap' }}>{yenPrice(fare.price)}<span style={{ fontFamily: SEED.font, fontSize: small, fontWeight: 400, color: SEED.color.gray600, marginLeft: 2 }}>起</span></span>
             </span>
             <span style={{ fontSize: small, lineHeight: 1.45, color: SEED.color.gray600, whiteSpace: 'nowrap' }}>{farePeople(fare)}</span>
         </span>

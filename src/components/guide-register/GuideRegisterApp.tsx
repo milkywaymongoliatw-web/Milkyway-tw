@@ -23,9 +23,9 @@ const GUIDE_SPECIALTIES = ['戈壁沙漠', '特勒吉', '庫蘇古爾', '哈拉�
 /** 경력 칩 — 저장 값은 그 구간의 아래 끝 연수(guides.experience_years) */
 const EXPERIENCE = [
     { value: '0', label: '未滿1年' },
-    { value: '1', label: '1〜2年' },
-    { value: '3', label: '3〜4年' },
-    { value: '5', label: '5〜9年' },
+    { value: '1', label: '1～2年' },
+    { value: '3', label: '3～4年' },
+    { value: '5', label: '5～9年' },
     { value: '10', label: '10年以上' },
 ];
 
@@ -36,8 +36,8 @@ const ROLE_ITEMS: { value: GuideRole; label: string }[] = [
 ];
 /** 손님 인원 칩 — 저장 값은 그 구간의 최대 인원(guides.vehicle_seats) */
 const SEAT_ITEMS = [
-    { value: '3', label: '〜3人' },
-    { value: '6', label: '4〜6人' },
+    { value: '3', label: '～3人' },
+    { value: '6', label: '4～6人' },
     { value: '8', label: '7人以上' },
 ];
 
@@ -182,7 +182,7 @@ export function GuideRegisterApp() {
         if (!photo) next.photo = '請上傳個人照片。';
         if (!name.trim()) next.name = '請輸入姓名。';
         if (!phone.trim()) next.phone = '請輸入電話號碼。';
-        else if (phoneDigits(phone) < 8 || phoneDigits(phone) > 15) next.phone = '請輸入正確的電話號碼（含國碼共8〜15碼）。';
+        else if (phoneDigits(phone) < 8 || phoneDigits(phone) > 15) next.phone = '請輸入正確的電話號碼（含國碼共8～15碼）。';
         if (!bio.trim()) next.bio = '請填寫自我介紹。';
         if (languages.length === 0) next.languages = '請至少選擇1種可服務語言。';
         if (!jlpt) next.jlpt = '請選擇日本語能力試驗（JLPT）的級數。若未取得，請選擇「無證照」。';

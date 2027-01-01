@@ -205,7 +205,7 @@ export function toMatePost(p: ApiMatePost, now = new Date()): MatePost {
         region: regionLabel(p.region),
         start,
         end,
-        period: start ? (end && end !== start ? `${start} 〜 ${end}` : start) : '日期未定',
+        period: start ? (end && end !== start ? `${start} ～ ${end}` : start) : '日期未定',
         daysLeft: startDate ? Math.round((startDate.getTime() - today.getTime()) / 86400000) : null,
         nightsLabel: nightsLabel(p.duration),
         styles: [...new Set(parseList(p.styles).map(styleLabel).filter(Boolean))],

@@ -50,7 +50,7 @@ export const formatRange = (start?: string, end?: string) => {
         return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}(${wd})`;
     };
     const s = f(start), e = f(end);
-    return (!s && !e) ? '—' : `${s}〜${e}`;
+    return (!s && !e) ? '—' : `${s}～${e}`;
 };
 export const dayDate = (start: string | undefined, dayNum: number) => {
     if (!start) return '';

@@ -366,7 +366,7 @@ const AdminSettleRates: React.FC = () => {
                 </div>
                 <div className="rt-yen">
                     <span style={s('font-size:14px;color:(gray-700)')}>{T.rate}</span>
-                    <b className="num" style={s('font-size:16px;white-space:nowrap')}>¥1 =</b>
+                    <b className="num" style={s('font-size:16px;white-space:nowrap')}>NT$1 =</b>
                     <div style={{ width: 112 }}>
                         <MoneyBox
                             {...price('yen', view.yen, T.rateAria)} value={yenText} low={!Number(yenText)} inputMode="decimal" placeholder="0"

@@ -28,7 +28,7 @@ export const horseTrekFields: DesignTemplateField[] = [
 
     // ── 04 이용자 특전 ────────────────────────────────────────
     { key: 'perks_title', label: '제목', type: 'text', section: '04 이용자 특전', default: '行程旅客限定禮遇' },
-    { key: 'perks_sub', label: '부제', type: 'text', section: '04 이용자 특전', default: '― 適用於4月〜10月出發的行程 ―' },
+    { key: 'perks_sub', label: '부제', type: 'text', section: '04 이용자 특전', default: '― 適用於4月～10月出發的行程 ―' },
     { key: 'perk1_img', label: '특전 1 사진', type: 'image', section: '04 이용자 특전' },
     { key: 'perk1_title', label: '특전 1 제목', type: 'text', section: '04 이용자 특전', default: '機場接送服務' },
     { key: 'perk1_sub', label: '특전 1 설명', type: 'text', section: '04 이용자 특전', default: '來回1次免費' },
@@ -57,7 +57,7 @@ export const horseTrekFields: DesignTemplateField[] = [
     { key: 'worry1', label: '말풍선 1', type: 'textarea', section: '05 여행 고민', default: '到底什麼時候才會回覆？回得也太慢了… 😧' },
     { key: 'worry2', label: '말풍선 2', type: 'textarea', section: '05 여행 고민', default: '以為很便宜，結果到了當地還是多出各種額外費用…' },
     { key: 'worry3', label: '말풍선 3', type: 'textarea', section: '05 여행 고민', default: '語言完全不通，又不安又不方便… 😵' },
-    { key: 'worry4', label: '말풍선 4', type: 'textarea', section: '05 여행 고민', default: '真的沒有熱水嗎？🥶 我沒辦法洗冷水澡〜😭' },
+    { key: 'worry4', label: '말풍선 4', type: 'textarea', section: '05 여행 고민', default: '真的沒有熱水嗎？🥶 我沒辦法洗冷水澡～😭' },
     { key: 'worry5', label: '말풍선 5', type: 'textarea', section: '05 여행 고민', default: '咦…蒙古包的廁所是茅坑！？😨' },
 
     // ── 06 숙소 ───────────────────────────────────────────────
@@ -232,12 +232,12 @@ export const horseTrekFields: DesignTemplateField[] = [
     // ── 18 투어 가격 ──────────────────────────────────────────
     { key: 'price_kicker', label: '작은 제목', type: 'text', section: '18 투어 가격', default: '人數越多越划算！' },
     { key: 'price_title', label: '큰 제목', type: 'text', section: '18 투어 가격', default: '行程費用' },
-    { key: 'price_head', label: '표 헤더 (| 구분)', type: 'text', section: '18 투어 가격', default: '參加人數|訂金（日圓）|尾款（日圓）|每人 合計金額' },
-    { key: 'price_rows', label: '표 내용 (한 줄에 한 행, | 구분)', type: 'textarea', section: '18 투어 가격', default: '2人|20,000¥|200,000¥|200,000¥\n3人|20,000¥|200,000¥|200,000¥\n4人|20,000¥|200,000¥|200,000¥\n5人|20,000¥|200,000¥|200,000¥\n6人|20,000¥|200,000¥|200,000¥' },
+    { key: 'price_head', label: '표 헤더 (| 구분)', type: 'text', section: '18 투어 가격', default: '參加人數|訂金（新台幣）|尾款（新台幣）|每人 合計金額' },
+    { key: 'price_rows', label: '표 내용 (한 줄에 한 행, | 구분)', type: 'textarea', section: '18 투어 가격', default: '2人|NT$4,100|NT$40,700|NT$40,700\n3人|NT$4,100|NT$40,700|NT$40,700\n4人|NT$4,100|NT$40,700|NT$40,700\n5人|NT$4,100|NT$40,700|NT$40,700\n6人|NT$4,100|NT$40,700|NT$40,700' },
     { key: 'price_tag1', label: '결제 태그 1', type: 'text', section: '18 투어 가격', default: '訂金' },
     { key: 'price_tag1_desc', label: '결제 설명 1', type: 'text', section: '18 투어 가격', default: 'PayPal付款' },
     { key: 'price_tag2', label: '결제 태그 2', type: 'text', section: '18 투어 가격', default: '尾款' },
-    { key: 'price_tag2_desc', label: '결제 설명 2', type: 'text', section: '18 투어 가격', default: '於當地以日圓現金支付（請交給負責的導遊）' },
+    { key: 'price_tag2_desc', label: '결제 설명 2', type: 'text', section: '18 투어 가격', default: '於當地以新台幣現金支付（請交給負責的導遊）' },
     { key: 'price_img', label: '하단 사진', type: 'image', section: '18 투어 가격' },
 
     // ── 19 예약 전 확인사항 ───────────────────────────────────
@@ -246,7 +246,7 @@ export const horseTrekFields: DesignTemplateField[] = [
     { key: 'cancel_body', label: '취소 규정 본문 (줄바꿈 구분)', type: 'textarea', section: '19 예약 전 확인사항', default: '預約後如取消，訂金恕不退還。\n訂金將作為飯店、蒙古包及住宿設施的預付款，因此無論何時取消皆無法退款，敬請見諒。' },
     { key: 'cancel_box', label: '취소 규정 강조 박스 (줄바꿈 구분)', type: 'textarea', section: '19 예약 전 확인사항', default: '★ 無論何時取消，訂金恕不退還' },
     { key: 'tour_title', label: '투어 안내 제목', type: 'text', section: '19 예약 전 확인사항', default: '關於行程' },
-    { key: 'tour_body', label: '투어 안내 본문 (줄바꿈 구분)', type: 'textarea', section: '19 예약 전 확인사항', default: '・官網刊登的所有行程皆不含海外旅遊保險。強烈建議您務必投保海外旅遊保險。\n・在蒙古，移動與行程時間可能因天候（下雨等）、路況（道路損壞等）及旅客的觀光步調而大幅變動。因此，所列行程時間僅供參考。\n・若因未遵從導遊說明或安全指示而發生事故，旅行社可能難以處理或賠償。\n・每天抵達營地後及晚餐後為自由活動時間。自由活動期間發生的事故可能難以處理，請務必留意安全。\n・晚餐後為導遊下班後的個人時間。此外，在營地內請遵守禮儀，避免過量飲酒或喧嘩，以免影響其他旅客。\n・免費提供的物品，在7〜8月旺季期間可能有部分無法提供。此情況不列入賠償或退款範圍，敬請見諒。\n・萬一發生突發車輛故障，旅行社會儘速安排替代車輛。但由於蒙古的移動距離非常長，替代車輛抵達可能需要一些時間。\n・體驗騎馬、騎駱駝時，請避免驚嚇動物的行為。體驗過程中請務必握緊把手或韁繩，並遵從當地工作人員的指示。\n・參加體驗活動時，請充分了解可能發生的事故與注意事項，並於簽署同意書後參加。\n・請於投保海外旅遊保險後再參加行程。也建議加保能涵蓋騎馬、騎駱駝等體驗期間事故的附加條款。\n・手機與貴重物品（現金等）請務必自行保管，離開座位時請勿遺留在住宿設施或餐廳等處。如有遺失，本公司恕不負責。' },
+    { key: 'tour_body', label: '투어 안내 본문 (줄바꿈 구분)', type: 'textarea', section: '19 예약 전 확인사항', default: '・官網刊登的所有行程皆不含海外旅遊保險。強烈建議您務必投保海外旅遊保險。\n・在蒙古，移動與行程時間可能因天候（下雨等）、路況（道路損壞等）及旅客的觀光步調而大幅變動。因此，所列行程時間僅供參考。\n・若因未遵從導遊說明或安全指示而發生事故，旅行社可能難以處理或賠償。\n・每天抵達營地後及晚餐後為自由活動時間。自由活動期間發生的事故可能難以處理，請務必留意安全。\n・晚餐後為導遊下班後的個人時間。此外，在營地內請遵守禮儀，避免過量飲酒或喧嘩，以免影響其他旅客。\n・免費提供的物品，在7～8月旺季期間可能有部分無法提供。此情況不列入賠償或退款範圍，敬請見諒。\n・萬一發生突發車輛故障，旅行社會儘速安排替代車輛。但由於蒙古的移動距離非常長，替代車輛抵達可能需要一些時間。\n・體驗騎馬、騎駱駝時，請避免驚嚇動物的行為。體驗過程中請務必握緊把手或韁繩，並遵從當地工作人員的指示。\n・參加體驗活動時，請充分了解可能發生的事故與注意事項，並於簽署同意書後參加。\n・請於投保海外旅遊保險後再參加行程。也建議加保能涵蓋騎馬、騎駱駝等體驗期間事故的附加條款。\n・手機與貴重物品（現金等）請務必自行保管，離開座位時請勿遺留在住宿設施或餐廳等處。如有遺失，本公司恕不負責。' },
     { key: 'tour_banner', label: '투어 안내 배너', type: 'text', section: '19 예약 전 확인사항', default: '請務必各自投保海外旅遊保險。' },
     { key: 'gerstay_title', label: '게르 숙박 제목', type: 'text', section: '19 예약 전 확인사항', default: '關於旅客用蒙古包住宿' },
     { key: 'gerstay_lead', label: '게르 숙박 강조 문구', type: 'text', section: '19 예약 전 확인사항', default: 'Milkyway Mongolia原則上提供豪華蒙古包，不另加價。' },
@@ -275,7 +275,7 @@ export const horseTrekFields: DesignTemplateField[] = [
     { key: 'faq2_q', label: '질문 2', type: 'text', section: '20 FAQ', default: '行程費用包含機票嗎？' },
     { key: 'faq2_a', label: '답변 2', type: 'textarea', section: '20 FAQ', default: '行程費用原則上不含機票。 建議您自行預訂並開立機票。  本行程為當地全包套裝行程，會配合您的航班時間調整蒙古當地行程。' },
     { key: 'faq3_q', label: '질문 3', type: 'text', section: '20 FAQ', default: '團費如何支付？' },
-    { key: 'faq3_a', label: '답변 3', type: 'textarea', section: '20 FAQ', default: '預約時請以PayPal支付訂金。  尾款請於抵達蒙古、到達住宿地點後，以日圓現金支付給負責的導遊。  付款後，請在現金收據上簽名，並務必領取存根。' },
+    { key: 'faq3_a', label: '답변 3', type: 'textarea', section: '20 FAQ', default: '預約時請以PayPal支付訂金。  尾款請於抵達蒙古、到達住宿地點後，以新台幣現金支付給負責的導遊。  付款後，請在現金收據上簽名，並務必領取存根。' },
     { key: 'faq4_q', label: '질문 4', type: 'text', section: '20 FAQ', default: '導遊溝通沒問題嗎？' },
     { key: 'faq4_a', label: '답변 4', type: 'textarea', section: '20 FAQ', default: '我們會安排能順利溝通的蒙古當地導遊。  負責導遊的性別為隨機安排。' },
     { key: 'faq5_q', label: '질문 5', type: 'text', section: '20 FAQ', default: '行程是完全專屬包團嗎？' },
@@ -300,7 +300,8 @@ export const horseTrekSectionDefs: DesignSectionDef[] = [
     { id: '09 고비 히어로', fieldSections: ['09 고비 히어로'], repeatable: true },
     { id: '10 하이라이트', fieldSections: ['10 하이라이트'], repeatable: true },
     { id: '11 은하수', fieldSections: ['11 은하수'], repeatable: true },
-    { id: '12 공항 도착', fieldSections: ['12 공항 도착'] },    { id: '16 여행의 순간들', fieldSections: ['16 여행의 순간들'], repeatable: true },
+    { id: '12 공항 도착', fieldSections: ['12 공항 도착'] },
+    { id: '16 여행의 순간들', fieldSections: ['16 여행의 순간들'], repeatable: true },
     { id: '17 포함/불포함', fieldSections: ['17 포함/불포함'] },
     { id: '18 투어 가격', fieldSections: ['18 투어 가격'] },
     { id: '19 예약 전 확인사항', fieldSections: ['19 예약 전 확인사항'] },

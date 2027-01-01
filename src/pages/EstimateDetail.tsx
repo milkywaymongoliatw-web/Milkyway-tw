@@ -46,7 +46,7 @@ export const EstimateDetail: React.FC = () => {
         const pricePerPerson = parseMoney(settings?.overview?.pricePerPerson);
         const productTotal = pricePerPerson > 0 ? pricePerPerson * peopleCount : 0;
         const total = confirmedTotal > 0 ? confirmedTotal : productTotal;
-        // 저장된 예약금이 없으면 팀당 ¥20,000 (인원과 상관없이 — 총액이 더 적으면 총액)
+        // 저장된 예약금이 없으면 팀당 NT$4,100 (인원과 상관없이 — 총액이 더 적으면 총액)
         const explicitDeposit = parseMoney(source?.deposit);
         const deposit = explicitDeposit > 0 ? explicitDeposit : groupDeposit(total);
         return {
@@ -314,7 +314,7 @@ export const EstimateDetail: React.FC = () => {
     const isConverted = estimate.status === 'converted';
     const quoteNumber = String(estimate.id || '').slice(0, 8).toUpperCase();
     const periodLabel = (estimate.confirmedStartDate && estimate.confirmedEndDate)
-        ? `${String(estimate.confirmedStartDate).slice(0, 10)} 〜 ${String(estimate.confirmedEndDate).slice(0, 10)}`
+        ? `${String(estimate.confirmedStartDate).slice(0, 10)} ～ ${String(estimate.confirmedEndDate).slice(0, 10)}`
         : (estimate.date || '日期協調中');
     const ds = estimate.documentContent?.documentSettings;
     const splitLines = (t?: string) => (t || '').split(/\r?\n/).map((x: string) => x.trim()).filter(Boolean);
@@ -349,7 +349,7 @@ export const EstimateDetail: React.FC = () => {
         { label: '車輛', value: estimate.vehicle || '專車' },
     ];
 
-    const yen = (n: number) => `¥${(n || 0).toLocaleString()}`;
+    const yen = (n: number) => `NT$${(n || 0).toLocaleString()}`;
     const sectionPad = m ? '20px 18px' : '38px 56px';
     const btnBase: React.CSSProperties = { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', padding: '15px 0', borderRadius: 14, fontSize: 14, fontWeight: 800, border: 'none', cursor: 'pointer', textDecoration: 'none' };
 
@@ -419,7 +419,7 @@ export const EstimateDetail: React.FC = () => {
                     <span style={{ fontSize: m ? 15 : 17, fontWeight: 800, color: BLUE_DK }}>{yen(deposit)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 8 }}>
-                    <span style={{ fontSize: 12.5, color: MUTE }}>尾款（當地現金・日圓）</span>
+                    <span style={{ fontSize: 12.5, color: MUTE }}>尾款（當地現金・新台幣）</span>
                     <span style={{ fontSize: m ? 15 : 17, fontWeight: 800, color: INK }}>{yen(pricing.local)}</span>
                 </div>
             </div>

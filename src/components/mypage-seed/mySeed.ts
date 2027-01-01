@@ -122,7 +122,7 @@ export function stampText(value: string): string {
     return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-export const yenText = (n: number) => `${Math.round(n).toLocaleString('zh-TW')}日圓`;
+export const yenText = (n: number) => `NT$${Math.round(n).toLocaleString('zh-TW')}`;
 
 /* ------------------------------------------------------------------ bookings */
 
@@ -201,7 +201,7 @@ export function quoteTitle(q: Pick<MyQuote, 'destination'>): string {
 /** 「2027.8.01(日) – 8.05(木)」 from a stored 「2027-08-01 ~ 2027-08-05」 period; other wording is kept. */
 export function quotePeriod(period: string): string {
     const v = period.trim();
-    const m = /^(\d{4}-\d{2}-\d{2})\s*[~〜–-]\s*(\d{4}-\d{2}-\d{2})$/.exec(v);
+    const m = /^(\d{4}-\d{2}-\d{2})\s*[~～–-]\s*(\d{4}-\d{2}-\d{2})$/.exec(v);
     if (m) return tripDates(m[1], m[2]);
     return /^\d{4}-\d{2}-\d{2}$/.test(v) ? tripDates(v, '') : period;
 }

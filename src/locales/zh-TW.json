@@ -63,8 +63,8 @@
     },
     "theme": {
       "price_inquiry": "價格請洽詢",
-      "won_from": "日圓起",
-      "won": "日圓",
+      "won_from": "元起",
+      "won": "元",
       "more_items_prefix": "查看更多",
       "more_items_suffix": "查看行程",
       "no_items": "目前沒有已上架的旅遊行程。",
@@ -201,7 +201,7 @@
     "title": "感興趣的行程",
     "total_count": "共 {{count}}個",
     "delete_failed": "刪除失敗。",
-    "won_suffix": "日圓起",
+    "won_suffix": "元起",
     "empty_title": "沒有感興趣的行程",
     "empty_subtitle": "把喜歡的行程加入收藏吧",
     "browse_products": "查看行程"
@@ -451,7 +451,7 @@
     },
     "price_info": {
       "per_person_current": "依目前人數計算 每人",
-      "currency": "日圓",
+      "currency": "元",
       "view_price_by_guests": "查看各人數價格",
       "live_estimate": "即時預估總額",
       "deposit": "訂金",
@@ -522,7 +522,7 @@
     },
     "agree_terms": "我已確認訂單內容並同意付款。",
     "processing": "處理中...",
-    "pay_amount": "支付{{amount}}日圓",
+    "pay_amount": "支付NT${{amount}}",
     "messages": {
       "invalid_price": "金額資訊有誤，請聯絡管理員。",
       "invalid_access": "無效的存取。",

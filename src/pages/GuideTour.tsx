@@ -29,7 +29,7 @@ type Lang = 'mn' | 'ja';
 const X = {
     mn: {
         loading: 'Ачаалж байна…', dead: 'Энэ холбоос хүчингүй эсвэл хугацаа нь дууссан байна.', deadHint: 'Оффистой холбогдоно уу.', netFail: 'Интернэт холболтоо шалгаад дахин оролдоно уу.', again: 'Дахин оролдох',
-        otherYen: 'Өөр дүн авсан', yenH: 'Зочноос хэдэн иен авсан бэ?', yenL: 'Авсан мөнгө (¥)', yenOk: 'Болсон', part: (d: string) => `Үлдэгдэл төлбөр ${d}. Зөрүүг оффис шалгана.`,
+        otherYen: 'Өөр дүн авсан', yenH: 'Зочноос хэдэн Тайвань доллар авсан бэ?', yenL: 'Авсан мөнгө (NT$)', yenOk: 'Болсон', part: (d: string) => `Үлдэгдэл төлбөр ${d}. Зөрүүг оффис шалгана.`,
         noDueH: 'Зочноос авах мөнгө байхгүй', noDueD: 'Үлдэгдэл төлбөрийг оффис хүлээж авсан байна.', prepH: 'Оффис зардлыг бэлдэж байна', prepD: 'Бэлэн болмогц энд гарна.', askH: 'Оффисоос засвар хүссэн',
         beforeT: 'Аялал эхлээгүй байна', beforeK: 'Эхлэх өдөр', offline: (n: number) => `Интернэтгүй байна. ${n} зүйл утсанд хадгалагдсан.`, sending: 'Илгээж байна…', saving: 'Хадгалж байна…', wait: 'Хадгалж дуусахыг хүлээнэ үү.',
         none: 'Байхгүй', noFlight: 'Нислэг бүртгэгдээгүй. Оффисоос асууна уу.', driver: 'Жолооч', photoFail: 'Зургийг уншиж чадсангүй. Дахин авна уу.', diffK: 'Авах ёстой байсан', signFail: 'Хадгалж чадсангүй. Дахин дарна уу.', close: 'Хаах',
@@ -37,7 +37,7 @@ const X = {
     },
     ja: {
         loading: '載入中…', dead: '此連結無效或已過期。', deadHint: '請聯絡辦公室。', netFail: '請確認網路連線後再試一次。', again: '再試一次',
-        otherYen: '收到的金額不同', yenH: '您收到了多少？', yenL: '收到的金額（¥）', yenOk: '確定', part: (d: string) => `尾款為${d}。差額將由辦公室確認。`,
+        otherYen: '收到的金額不同', yenH: '您收到了多少？', yenL: '收到的金額（NT$）', yenOk: '確定', part: (d: string) => `尾款為${d}。差額將由辦公室確認。`,
         noDueH: '沒有需要收取的尾款', noDueD: '尾款已由辦公室收取。', prepH: '辦公室正在準備經費', prepD: '準備完成後會顯示在這裡。', askH: '辦公室請您修改',
         beforeT: '行程尚未開始', beforeK: '開始日期', offline: (n: number) => `目前離線。已將${n}筆資料儲存在手機中。`, sending: '提交中…', saving: '儲存中…', wait: '請等待儲存完成。',
         none: '無', noFlight: '尚未登錄航班。請向辦公室確認。', driver: '司機', photoFail: '無法讀取照片，請重新拍攝。', diffK: '應收金額', signFail: '儲存失敗，請再按一次。', close: '關閉',
@@ -51,7 +51,7 @@ const RULES: [string, string[]][] = [
     ['禮儀', ['禁止與旅客一起飲酒，也禁止在旅客身旁吸菸。', '請勿將照片或個人資料發布到社群網站。', '請勿要求旅客購物、給小費或支付額外費用。']],
     ['聯絡與時間', ['接送請提前10分鐘抵達。如可能遲到，請立即聯絡辦公室。', '行程變更或發生問題時，請務必聯絡辦公室。']],
 ];
-const yen = (n: number) => `¥${fmt(n)}`;
+const yen = (n: number) => `NT$${fmt(n)}`;
 const tel = (p: string) => `tel:${p.replace(/[^\d+]/g, '')}`;
 const mapOf = (n: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n} Mongolia`)}`;
 /** 몽골 시각 지금 */
@@ -179,7 +179,7 @@ const Screen: React.FC<{ data: Guide; token: string; reload: () => Promise<Guide
     const rateText = b.cash?.rate ? `${b.cash.rate}` : '';
     const t = {
         ...base, lead: lang === 'mn' ? `Зочин ${lead}` : `代表 ${lead}`, pax: lang === 'mn' ? `${tour.travelers} хүн` : `${tour.travelers}人`,
-        askNoD: base.askNoD.replace('¥244,000', yen(take)), notYet: base.notYet.replace('¥244,000', yen(due)), rateK: base.rateK.replace('22.4', rateText),
+        askNoD: base.askNoD.replace('NT$49,700', yen(take)), notYet: base.notYet.replace('NT$49,700', yen(due)), rateK: base.rateK.replace('22.4', rateText),
     };
     const nameOf = (r: GRow) => (r.byGuide ? t.cats[Math.max(0, EXTRA.indexOf(r.cat))] : r.name);
     const dn = (d: number) => (d ? t.dayN(d) : t.whole);
@@ -382,7 +382,7 @@ const Screen: React.FC<{ data: Guide; token: string; reload: () => Promise<Guide
         sum: [{ k: t.got, v: tug(cash) }, { k: t.spent, v: `− ${tug(used)}` }], backT: left < 0 ? t.getBack : t.giveBack, note: note ?? s?.guideNote ?? '', onNote: (e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value.slice(0, 1000)),
         ok: () => void ok(), okOff: !canOk, okText: busy ? x.sending : isRow ? t.save : isAdd ? t.add : isNo ? t.yesGot : isYen ? x.yenOk : t.doSend, okBg: canOk ? '#36D1A7' : '#eaebee', okInk: canOk ? '#032B25' : '#4d5159',
         isSign: sign, openSign: () => { setSign(true); setInk(false); setSignErr(''); }, closeSign: () => { if (!busy) setSign(false); },
-        rcpt: [{ k: '行程', v: tour.productName }, { k: '旅行期間', v: `${start.replace(/-/g, '.')} 〜 ${end.slice(5).replace('-', '.')} ・ ${tour.travelers}人` }, { k: '開立', v: 'Milkyway Mongolia' }, { k: '收款人', v: tour.guideName || '導遊' }],
+        rcpt: [{ k: '行程', v: tour.productName }, { k: '旅行期間', v: `${start.replace(/-/g, '.')} ～ ${end.slice(5).replace('-', '.')} ・ ${tour.travelers}人` }, { k: '開立', v: 'Milkyway Mongolia' }, { k: '收款人', v: tour.guideName || '導遊' }],
         noInk: !ink, signBg: ink && !busy ? '#36D1A7' : '#eaebee', signInk: ink && !busy ? '#032B25' : '#4d5159', signOk: () => void signOk(), signText: busy ? '傳送中…' : '簽名並提交', signErr,
         goPay: () => { setTab(1); setLast(null); }, noSign: () => { setErr(''); setSheet('nosign'); }, otherYen: () => { setErr(''); setAmt(payYen ? fmt(payYen) : ''); setSheet('yen'); }, unsigned: b.got && !signed, hasSig: !!sig, sigBg: sig ? `url("${sig}")` : 'none', how: t.how.map((text: string, i: number) => ({ key: i, n: i + 1, text })),
         gotRows: [

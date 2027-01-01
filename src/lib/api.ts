@@ -313,7 +313,7 @@ export const api = {
         confirm: async (reservationId: string, undo = false) => request(`${API_BASE}/settlements/${reservationId}/confirm`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ undo }),
         }),
-        /** 이 투어의 환율 ¥1 = ₮ (0 = 단가표 기본값) */
+        /** 이 투어의 환율 NT$1 = ₮ (0 = 단가표 기본값) */
         setFx: async (reservationId: string, rate: number) => request(`${API_BASE}/settlements/${reservationId}/fx`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rate }),
         }),

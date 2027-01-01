@@ -5,14 +5,14 @@ import { fmtAdminDateTime } from './ui/date';
 
 /**
  * 간이 마진 계산기 (내부 전용, 2026-12-12 어드민 남은 개발 3번).
- * 원가(차량 · 가이드 · 숙박 …)를 ₮ 또는 ¥ 로 적으면 판매가(이 견적 · 예약의 총액)와 비교해 예상 마진 · 마진율을 보여 준다.
+ * 원가(차량 · 가이드 · 숙박 …)를 ₮ 또는 NT$ 로 적으면 판매가(이 견적 · 예약의 총액)와 비교해 예상 마진 · 마진율을 보여 준다.
  * 저장 = `margin_sheets` 표(`/api/margins`, 관리자만) — 고객 견적서 · 공개 화면은 이 표를 읽지 않는다.
  * 금액 자동 계산(원가표 · 환율 연동, 2026-11-18 되돌림)은 하지 않음: 원가 · 환율은 담당자가 적는다.
  */
 
 export type MarginOwnerKind = 'quote' | 'reservation';
 
-type Currency = 'MNT' | 'JPY';
+type Currency = 'MNT' | 'TWD';
 interface Row { cat: string; memo: string; amount: number; currency: Currency }
 
 const CATS = ['차량', '가이드', '기사', '숙박', '식사', '입장료 · 체험', '유류비', '항공 · 기차', '기타'];
@@ -22,7 +22,7 @@ const num = (v: string) => {
     const n = Number(String(v).replace(/[^\d.]/g, ''));
     return Number.isFinite(n) ? n : 0;
 };
-const yen = (n: number) => `¥${Math.round(n).toLocaleString('zh-TW')}`;
+const yen = (n: number) => `NT$${Math.round(n).toLocaleString('zh-TW')}`;
 const tug = (n: number) => `₮${Math.round(n).toLocaleString('zh-TW')}`;
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -39,7 +39,7 @@ const smallBtn: React.CSSProperties = {
 export const MarginCalculator: React.FC<{
     kind: MarginOwnerKind;
     ownerId: string;
-    /** 판매가 = 이 견적 · 예약의 총액(¥). 화면에서 바꾸면 바로 다시 계산 */
+    /** 판매가 = 이 견적 · 예약의 총액(NT$). 화면에서 바꾸면 바로 다시 계산 */
     saleTotal: number;
     people?: number;
     /** 처음에 펼쳐 둘지 */
@@ -86,7 +86,7 @@ export const MarginCalculator: React.FC<{
     const calc = useMemo(() => {
         let mnt = 0, jpy = 0;
         for (const r of rows) {
-            if (r.currency === 'JPY') jpy += r.amount; else mnt += r.amount;
+            if (r.currency === 'TWD') jpy += r.amount; else mnt += r.amount;
         }
         const mntInYen = rate > 0 ? mnt / rate : 0;
         const cost = jpy + mntInYen;
@@ -162,9 +162,9 @@ export const MarginCalculator: React.FC<{
                                         onChange={(e) => update(i, { amount: num(e.target.value) })}
                                         style={{ ...field, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
                                     />
-                                    <select aria-label="통화" value={r.currency} onChange={(e) => update(i, { currency: e.target.value === 'JPY' ? 'JPY' : 'MNT' })} style={{ ...field, padding: '0 6px' }}>
+                                    <select aria-label="통화" value={r.currency} onChange={(e) => update(i, { currency: e.target.value === 'TWD' ? 'TWD' : 'MNT' })} style={{ ...field, padding: '0 6px' }}>
                                         <option value="MNT">₮</option>
-                                        <option value="JPY">¥</option>
+                                        <option value="TWD">NT$</option>
                                     </select>
                                     <button type="button" aria-label={`${r.cat} 줄 지우기`} onClick={() => remove(i)} style={{ ...smallBtn, padding: 0, width: 32, justifyContent: 'center', border: 0, background: 'transparent', color: 'var(--mw-muted)' }}>
                                         <Trash2 size={15} strokeWidth={1.5} />
@@ -177,9 +177,9 @@ export const MarginCalculator: React.FC<{
                         </div>
 
                         <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--mw-gray-800)' }}>
-                            환율 ¥1 =
+                            환율 NT$1 =
                             <input
-                                aria-label="환율 (1엔당 투그릭)"
+                                aria-label="환율 (1 대만 달러당 투그릭)"
                                 inputMode="decimal"
                                 placeholder="예: 22.5"
                                 value={rate || ''}

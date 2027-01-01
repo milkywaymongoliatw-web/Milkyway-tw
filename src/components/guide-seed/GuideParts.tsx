@@ -196,7 +196,7 @@ export function MilkyWayCalendar({ pc }: { pc: boolean }) {
     const ti = moonIllum(tp);
     const verdict = ti < 0.2 ? '適合觀賞銀河的夜晚' : ti < 0.5 ? '星空清晰的夜晚' : '月光明亮的夜晚';
     const next = nextMilkyWayNight(now);
-    const season = m >= 4 && m <= 8 ? '現在是銀河季。銀河中心會高掛夜空。' : '銀河中心在5〜9月最清楚。這個時期可欣賞繁星灑落般的星空。';
+    const season = m >= 4 && m <= 8 ? '現在是銀河季。銀河中心會高掛夜空。' : '銀河中心在5～9月最清楚。這個時期可欣賞繁星灑落般的星空。';
     const round: CSSProperties = { width: 40, height: 40, padding: 0, borderRadius: 9999, border: `1px solid ${SEED.color.gray300}`, background: SEED.color.gray00, color: SEED.color.gray900, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' };
     const tourLink = `/products?q=${encodeURIComponent('銀河')}`;
 

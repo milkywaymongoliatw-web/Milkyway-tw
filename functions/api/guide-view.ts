@@ -109,7 +109,7 @@ const maskContacts = (text: string): string => text
 
 const flight = (f: any) => (f && typeof f === 'object' ? { date: str(f.date), time: str(f.time), flight: str(f.flight) } : null);
 
-/** 잔금 카드 — 받아야 할 금액 · 받은 기록 · 가이드가 쓸 돈(¥ × 환율) */
+/** 잔금 카드 — 받아야 할 금액 · 받은 기록 · 가이드가 쓸 돈(NT$ × 환율) */
 const balanceView = async (db: D1Database, r: Record<string, any>, s: Settlement | null | undefined) => {
     const rid = String(r.id);
     const ops = await opsOf(db, rid).catch(() => undefined);

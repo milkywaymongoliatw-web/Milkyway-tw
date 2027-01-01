@@ -56,7 +56,7 @@ export async function sendCustomerMail(
         reservationNumber: row.reservation_number,
         reservationId: row.reservation_number,
         reservationDbId: row.id,
-        travelDates: start && end ? `${start} 〜 ${end}` : start,
+        travelDates: start && end ? `${start} ～ ${end}` : start,
         people: Number(row.travelers) > 0 ? `${Number(row.travelers)}人` : '',
         totalAmount: total,
         depositAmount: deposit,

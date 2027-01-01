@@ -191,7 +191,7 @@ const CalendarDetailModal = ({ item, onClose }: { item: CalendarItem | null; onC
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                         <div className="card card-pad">
                             <div className="cell-muted" style={{ fontSize: 12.5, marginBottom: 6 }}>금액</div>
-                            <div className="cell-price" style={{ fontSize: 18 }}>{(item.totalAmount || 0).toLocaleString()} 엔</div>
+                            <div className="cell-price" style={{ fontSize: 18 }}>NT${(item.totalAmount || 0).toLocaleString()}</div>
                         </div>
                         <div className="card card-pad">
                             <div className="cell-muted" style={{ fontSize: 12.5, marginBottom: 6 }}>다음 처리</div>

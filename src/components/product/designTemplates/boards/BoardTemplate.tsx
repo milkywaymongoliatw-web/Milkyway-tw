@@ -281,7 +281,7 @@ function makeBoards({ load, sectionDefs, fields, itinerarySection, defaultScenes
         }, [boards]);
         /**
          * 사진 크기 고르기: 보드는 화면 폭에 맞춰 줄어들고 사진 칸 크기도 제각각이라, sizes 를 「화면 전체 폭」으로 두면
-         * 휴대폰의 작은 칸(약 140px)도 960〜1280px 사진(200〜400KB)을 받는다. 그리기 직후(사진을 받기 전 — 모두 lazy)
+         * 휴대폰의 작은 칸(약 140px)도 960～1280px 사진(200～400KB)을 받는다. 그리기 직후(사진을 받기 전 — 모두 lazy)
          * 칸마다 실제로 보이는 폭으로 sizes 를 바꾼다. 화면 밀도는 2배까지만 쳐서 3배 휴대폰이 큰 사진을 받지 않게.
          */
         useLayoutEffect(() => {

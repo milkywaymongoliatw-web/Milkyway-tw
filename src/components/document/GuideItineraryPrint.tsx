@@ -43,8 +43,8 @@ const compactDateRange = (start?: string, end?: string) => {
     const e = dateParts(end);
     if (!s || !e) return formatRange(start, end);
     return s.year === e.year
-        ? `${s.year}/${s.month}/${s.day}〜${e.month}/${e.day}`
-        : `${s.year}/${s.month}/${s.day}〜${e.year}/${e.month}/${e.day}`;
+        ? `${s.year}/${s.month}/${s.day}～${e.month}/${e.day}`
+        : `${s.year}/${s.month}/${s.day}～${e.year}/${e.month}/${e.day}`;
 };
 
 const longDayDate = (start?: string, dayNumber = 1) => {

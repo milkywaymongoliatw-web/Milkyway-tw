@@ -388,7 +388,7 @@ export const DocumentContract: React.FC = () => {
 
     const tripRows: Array<[string, React.ReactNode]> = [
         ['旅程名稱', reservation.productName],
-        ['旅遊期間', `${fmtDate(reservation.startDate)} 〜 ${fmtDate(reservation.endDate)}`],
+        ['旅遊期間', `${fmtDate(reservation.startDate)} ～ ${fmtDate(reservation.endDate)}`],
         ['參加人數', `${reservation.travelers}人`],
         ['旅客姓名', `${reservation.customerName} 貴賓`],
         ['旅遊形式', contract.category || '專屬包團行程'],
@@ -545,23 +545,23 @@ export const DocumentContract: React.FC = () => {
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 22, borderRadius: 20, background: C.ink, color: '#FFFFFF' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
                                     <span style={{ fontSize: 13, fontWeight: 600, color: C.faint }}>總金額</span>
-                                    <span style={{ fontFamily: EN, fontSize: 34, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }}>{yenNum(reservation.totalPrice)}<span style={{ marginLeft: 2, fontFamily: JP, fontSize: 16 }}>日圓</span></span>
+                                    <span style={{ fontFamily: EN, fontSize: 34, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }}><span style={{ marginRight: 4, fontSize: 16 }}>NT$</span>{yenNum(reservation.totalPrice)}</span>
                                 </div>
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,220px),1fr))', gap: 10 }}>
                                     {([['訂金', 'STEP 1', reservation.depositAmount ? yenNum(reservation.depositAmount) : '-', `${depositMethod}（預約成立時）`, 'rgba(255,255,255,0.08)', 'rgba(255,255,255,0.14)', C.faint],
-                                        ['尾款', 'STEP 2', yenNum(balance), '於當地以現金（日圓）支付', GRAD, 'rgba(255,255,255,0.22)', '#FFFFFF']] as const).map(([k, step, v, note, bg, chip, noteC]) => (
+                                        ['尾款', 'STEP 2', yenNum(balance), '於當地以現金（新台幣）支付', GRAD, 'rgba(255,255,255,0.22)', '#FFFFFF']] as const).map(([k, step, v, note, bg, chip, noteC]) => (
                                         <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: 16, borderRadius: 16, background: bg }}>
                                             <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                                                 <span style={{ fontSize: 12, fontWeight: 700 }}>{k}</span>
                                                 <span style={{ height: 22, padding: '0 8px', borderRadius: 6, background: chip, fontFamily: EN, fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', display: 'inline-flex', alignItems: 'center' }}>{step}</span>
                                             </span>
-                                            <span style={{ fontFamily: EN, fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em' }}>{v}{v !== '-' && <span style={{ fontFamily: JP, fontSize: 13 }}>日圓</span>}</span>
+                                            <span style={{ fontFamily: EN, fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em' }}>{v !== '-' && <span style={{ marginRight: 3, fontSize: 13 }}>NT$</span>}{v}</span>
                                             <span style={{ fontSize: 11, color: noteC }}>{note}</span>
                                         </div>
                                     ))}
                                 </div>
                             </div>
-                            <KvTable rows={[['付款方式', `訂金：${depositMethod} ／ 尾款：當地現金（日圓）`], ['付款期限', settings.paymentDeadline]]} />
+                            <KvTable rows={[['付款方式', `訂金：${depositMethod} ／ 尾款：當地現金（新台幣）`], ['付款期限', settings.paymentDeadline]]} />
                         </section>
 
                         {/* 03 / 04 포함 · 불포함 */}

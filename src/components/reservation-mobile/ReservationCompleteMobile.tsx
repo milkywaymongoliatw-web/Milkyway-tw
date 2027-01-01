@@ -94,7 +94,7 @@ export function ReservationCompleteMobile(props: CompleteStepProps) {
                     </div>
                     {line('團費總額', '', yenJa(total), false, !hasDeposit)}
                     {hasDeposit && line('訂金', 'PayPal · 現在付款', yenJa(deposit), true)}
-                    {hasDeposit && line('當地支付的尾款', '旅行期間以日圓現金付給導遊', yenJa(balance), false, true)}
+                    {hasDeposit && line('當地支付的尾款', '旅行期間以新台幣現金付給導遊', yenJa(balance), false, true)}
                     <div style={{ marginTop: 20, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                         <BkButton variant="tertiary" onClick={home} style={{ height: 48, fontSize: 14 }}>回首頁</BkButton>
                         <LineButton label="透過LINE聯絡" height={48} style={{ fontSize: 13 }} />

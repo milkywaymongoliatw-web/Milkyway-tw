@@ -23,7 +23,7 @@ export const normalizeImages = (value: any): string[] => {
     return [];
 };
 
-export const yen = (n?: number | null) => (typeof n === 'number' && !Number.isNaN(n)) ? `¥${n.toLocaleString('zh-TW')}` : '—';
+export const yen = (n?: number | null) => (typeof n === 'number' && !Number.isNaN(n)) ? `NT$${n.toLocaleString('zh-TW')}` : '—';
 
 export interface DocDay {
     day: number;
@@ -120,7 +120,7 @@ export const PaymentSummary: React.FC<{ total: number; deposit: number; methodNo
                     <span className="material-symbols-outlined absolute right-4 top-4 text-[34px] opacity-40">account_balance_wallet</span>
                     <p className="text-[12px] font-bold text-white/85">團費總額</p>
                     <p className="mt-2 text-[32px] font-black tracking-tight">{yen(total)}</p>
-                    <p className="mt-1 text-[10.5px] font-bold text-white/70">（日圓・含稅）</p>
+                    <p className="mt-1 text-[10.5px] font-bold text-white/70">（新台幣・含稅）</p>
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-slate-100">
                     {rows.map(([l, v], i) => (
@@ -421,11 +421,11 @@ export const GuideTips: React.FC<{
                         <div className="overflow-hidden rounded-2xl border border-slate-100">
                             <div className="flex items-center gap-2 bg-[#FFF7E6] px-4 py-2.5">
                                 <span className="material-symbols-outlined text-[18px] text-amber-500" style={{ fontVariationSettings: "'FILL' 1" }}>sunny</span>
-                                <p className="text-[12.5px] font-black text-amber-700">夏季（6月〜8月）平均氣溫</p>
+                                <p className="text-[12.5px] font-black text-amber-700">夏季（6月～8月）平均氣溫</p>
                             </div>
                             {[
-                                { icon: 'light_mode', label: '白天', v: '20 〜 30℃', c: '#F59E0B' },
-                                { icon: 'dark_mode', label: '夜間', v: '5 〜 15℃', c: '#6366F1' },
+                                { icon: 'light_mode', label: '白天', v: '20 ～ 30℃', c: '#F59E0B' },
+                                { icon: 'dark_mode', label: '夜間', v: '5 ～ 15℃', c: '#6366F1' },
                             ].map((r, i) => (
                                 <div key={i} className="flex items-center justify-between border-t border-slate-100 px-4 py-2.5">
                                     <span className="flex items-center gap-2 text-[12px] font-bold text-slate-500">

@@ -52,7 +52,7 @@ function escapeHtml(value: unknown) {
 
 function money(value: unknown) {
     if (value === null || value === undefined || value === '') return '-';
-    if (typeof value === 'number') return `${value.toLocaleString('zh-TW')}日圓`;
+    if (typeof value === 'number') return `NT$${value.toLocaleString('zh-TW')}`;
     return escapeHtml(value);
 }
 
@@ -196,7 +196,7 @@ export function tplReservationConfirmed(data: any) {
         ...(data.depositPaid ? [] : ['若您尚未支付訂金，請透過PayPal帳單完成付款。']),
         ...(data.docsSent ? [] : ['確定行程表與國外旅遊契約書將另以電子郵件寄送。']),
         '請於國外旅遊契約書頁面填寫參加者資料與航班資訊。',
-        '尾款請於抵達蒙古後，以日圓現金支付給導遊。',
+        '尾款請於抵達蒙古後，以新台幣現金支付給導遊。',
     ];
     return baseLayout('您的預訂已確認。請查看預訂內容與後續流程。', `
 <div class="header">
