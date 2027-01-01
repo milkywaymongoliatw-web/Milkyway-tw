@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/fonts/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/fonts/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('/fonts/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Shared border / easing values still used by older screens. Colours: SEED (src/design-system). */
+:root {
+    --border-subtle: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body {
+    font-family: 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+    -webkit-tap-highlight-color: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+/*
+  App Layout styling
+  Applied to the root wrapper in App.tsx for non-admin routes.
+  Below 1024px → 480px "phone frame" with shadow (existing mobile experience).
+  At 1024px+ → full-width desktop canvas (PC handoff design).
+*/
+.mobile-app-wrapper {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: clip;
+}
+
+@media (max-width: 1023px) {
+    .mobile-app-wrapper {
+        max-width: 480px;
+        background-color: #ffffff;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+    }
+    .dark .mobile-app-wrapper {
+        background-color: #0f172a;
+    }
+}
+
+@media (min-width: 1024px) {
+    .mobile-app-wrapper {
+        background-color: #ffffff;
+    }
+}
+
+.admin-app-wrapper {
+    width: 100%;
+    min-height: 100dvh;
+    position: relative;
+    font-family: var(--font-sans);
+}
+
+/* Standalone printable documents must not inherit the 480px mobile frame. */
+.guide-document-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    overflow: visible;
+    background: #ffffff;
+}
+
+@media print {
+    .guide-document-wrapper {
+        width: auto !important;
+        min-height: 0;
+        margin: 0 !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+    }
+}
+
+.admin-app-wrapper .font-sans,
+.admin-app-wrapper input,
+.admin-app-wrapper button,
+.admin-app-wrapper select,
+.admin-app-wrapper textarea {
+    font-family: var(--font-sans) !important;
+}
+
+.magazine-card {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.text-shadow-sm {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.review-card {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Material Symbols — FOUT prevention.
+   The @font-face is served from Google Fonts with display=block (see index.html),
+   which hides the text for ~3s while the font loads instead of showing the
+   ligature literal (e.g. "menu", "close"). Below we additionally hide the text
+   visually until the font is confirmed loaded via font-display detection. */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    /* No color here: icons inherit the text color, and Tailwind text-* color classes on the
+       icon itself apply (a color: inherit here used to override them). Size stays 24px below. */
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+
+    /* FOUT 방지 및 Layout Shift 방지 */
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    word-wrap: normal;
+    vertical-align: middle;
+}
+
+/* Prevent image download */
+img {
+    -webkit-touch-callout: none;
+    /* iOS Safari */
+    -webkit-user-drag: none;
+    /* Safari */
+    -khtml-user-drag: none;
+    /* Konqueror */
+    -moz-user-drag: none;
+    /* Firefox */
+    -o-user-drag: none;
+    /* Opera */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Move Channel Talk floating launcher above the Bottom Navigation Bar.
+   BottomNav is h-[84px] + iPhone home indicator safe-area (~34px) → need ~100px clearance.
+   IMPORTANT: target ONLY the launcher button. A wildcard like [id^="ch-plugin"] also
+   matches the messenger window container, which pushes the chat panel up by 100px on
+   open and clips the header (close button) off-screen on mobile. */
+@media (max-width: 768px) {
+    #ch-plugin-entry,
+    #ch-plugin-launcher {
+        bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+
+/* LINE quick-chat floating button (FloatingConsultation) — stacks directly ABOVE the
+   Channel Talk launcher so the two never overlap.
+   Launcher: ~54px tall, sits at bottom:24px (desktop) / bottom:100px (mobile, see above).
+   So offset = launcher-bottom + launcher-height(54) + gap(14). */
+.floating-line-btn {
+    position: fixed;
+    right: 20px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    z-index: 9999;
+}
+@media (max-width: 768px) {
+    .floating-line-btn {
+        bottom: calc(168px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* PC header: hide the rotating HOT keyword when the logo/search row gets tight. */
+@media (max-width: 1100px) {
+    .mw-hide-narrow {
+        display: none !important;
+    }
+}
+
+.mw-faq summary::-webkit-details-marker {
+    display: none;
+}
+.mw-faq[open] .mw-faq-mark {
+    transform: rotate(45deg);
+}
+.mw-faq-mark {
+    transition: transform 0.2s;
+}
+
+/* Quote page boarding pass: plane flying NRT → UBN. */
+@keyframes mwPlane {
+    0% { left: 0; opacity: 0; }
+    8% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+}
+@keyframes mwTrail {
+    0% { width: 0; }
+    85% { width: 100%; opacity: 1; }
+    100% { width: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mw-plane,
+    .mw-trail {
+        animation: none !important;
+    }
+    .mw-plane {
+        left: 50% !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Mobile redesign (Claude Design: "Milkyway Mongolia Mobile"): horizontal scrollers without a scrollbar. */
+[data-noscroll]::-webkit-scrollbar {
+    display: none;
+}
+
+.mw-article.mw-article-m blockquote { padding: 14px 16px; border-radius: 16px; font-size: 14px; line-height: 1.7; }
+.mw-article.mw-article-m table { font-size: 14px; }
+.mw-article.mw-article-m th, .mw-article.mw-article-m td { padding: 10px 12px; }
+.mw-article.mw-article-m th { white-space: normal; }
+.mw-article.mw-article-m .not-prose { margin: 6px 0; }
+.mw-article.mw-article-m .not-prose h3::before { content: none; }
+
+/* Mobile redesign: the floating chat buttons step aside while a sheet / drawer is open
+   and on screens whose bottom edge is a sticky action bar (quote form, mate detail). */
+body:has([data-mw-overlay]) .floating-line-btn,
+body:has([data-mw-overlay]) #ch-plugin-entry,
+body:has([data-mw-overlay]) #ch-plugin-launcher,
+body:has([data-mw-actionbar]) .floating-line-btn,
+body:has([data-mw-actionbar]) #ch-plugin-entry,
+body:has([data-mw-actionbar]) #ch-plugin-launcher {
+    display: none !important;
+}
+
+/* Mobile guide / magazine article: the floating LINE button sat on top of the text.
+   The article already ends with a「LINEで相談する」button, so the floating one is hidden there. */
+@media (max-width: 768px) {
+    body:has([data-gd-article]) .floating-line-btn {
+        display: none !important;
+    }
+}

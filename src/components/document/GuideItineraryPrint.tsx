@@ -1,0 +1,288 @@
+import React from 'react';
+import { computeDuration, formatRange, type DayData } from './ItineraryDocParts';
+
+interface GuidePrintExtra {
+    customerName?: string;
+    people?: string;
+    arrival?: string;
+    departure?: string;
+    guideName?: string;
+    guidePhone?: string;
+    vehicleType?: string;
+    vehiclePhone?: string;
+    memos?: string[];
+}
+
+interface GuideItineraryPrintProps {
+    reservation: {
+        reservationNumber?: string | null;
+        productName: string;
+        customerName: string;
+        travelers: number;
+        startDate: string;
+        endDate: string;
+    };
+    title: string;
+    days: DayData[];
+    extra: GuidePrintExtra | null;
+}
+
+const clean = (value?: string) => {
+    const text = String(value || '').trim();
+    return text && text !== '미입력' && text !== 'undefined' ? text : '—';
+};
+
+const dateParts = (value?: string) => {
+    const match = String(value || '').match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+    if (!match) return null;
+    return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+};
+
+const compactDateRange = (start?: string, end?: string) => {
+    const s = dateParts(start);
+    const e = dateParts(end);
+    if (!s || !e) return formatRange(start, end);
+    return s.year === e.year
+        ? `${s.year}/${s.month}/${s.day}〜${e.month}/${e.day}`
+        : `${s.year}/${s.month}/${s.day}〜${e.year}/${e.month}/${e.day}`;
+};
+
+const longDayDate = (start?: string, dayNumber = 1) => {
+    const parts = dateParts(start);
+    if (!parts) return '';
+    const date = new Date(parts.year, parts.month - 1, parts.day + dayNumber - 1);
+    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+};
+
+const todayLabel = () => {
+    const now = new Date();
+    return `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+};
+
+const asTextList = (value?: string[] | string) => {
+    if (Array.isArray(value)) return value.filter(Boolean);
+    return String(value || '').split(/\r?\n|、|,/).map((item) => item.trim()).filter(Boolean);
+};
+
+const shortDayNote = (summary?: string, region?: string) => {
+    const text = String(summary || '').replace(/\s+/g, ' ').trim();
+    // 상품 설명형 장문은 카드 헤더에 넣지 않는다. 이동시간처럼 짧은 요약만 노출한다.
+    if (text && text.length <= 32) return text;
+    return String(region || '').trim();
+};
+
+export const GuideItineraryPrint: React.FC<GuideItineraryPrintProps> = ({ reservation, title, days, extra }) => {
+    const customerName = extra?.customerName || reservation.customerName;
+    const people = extra?.people || (reservation.travelers ? `${reservation.travelers}人` : '—');
+    const guide = [extra?.guideName, extra?.guidePhone].filter(Boolean).join(' · ');
+    const vehicle = [extra?.vehicleType, extra?.vehiclePhone].filter(Boolean).join(' · ');
+    const duration = computeDuration(reservation.startDate, reservation.endDate);
+    const durationLabel = duration ? `${duration.days}天${duration.nights}夜` : `共${days.length}天`;
+    const regions = Array.from(new Set(days.map((day) => day.region).filter(Boolean)))
+        .slice(0, 4).join(' · ');
+
+    const customerRows = [
+        ['預訂人', customerName ? `${customerName} 貴賓` : '—'],
+        ['旅遊人數', people],
+        ['旅遊期間', formatRange(reservation.startDate, reservation.endDate)],
+    ];
+    const operationRows = [
+        ['抵達蒙古', clean(extra?.arrival)],
+        ['離開蒙古・返國', clean(extra?.departure)],
+        ['負責導遊', clean(guide)],
+        ['車輛', clean(vehicle)],
+    ];
+
+    return (
+        <div className="guide-print-page">
+            <style>{`
+                * { box-sizing: border-box; }
+                html, body { margin: 0; background: #fff !important; }
+                .guide-print-page {
+                    width: 100%; max-width: 920px; margin: 0 auto; padding: 24px 28px 32px;
+                    color: #17202b; background: #fff;
+                    font-family: 'Noto Sans TC', 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Pretendard', 'Malgun Gothic', Arial, sans-serif;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+                }
+                .guide-cover { break-after: page; page-break-after: always; }
+                .guide-brand { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+                .guide-brand-left { min-width: 0; }
+                .guide-brand-name { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 900; letter-spacing: -.025em; }
+                .guide-brand-mark { width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: #fff; background: #0bb99c; font-size: 16px; }
+                .guide-brand-name b { color: #08b99a; }
+                .guide-brand-sub { margin-top: 5px; color: #8a96a3; font-size: 10.5px; font-weight: 600; }
+                .guide-doc-label { text-align: right; color: #8b96a2; font-size: 10.5px; font-weight: 700; }
+                .guide-doc-label strong { display: block; color: #18202c; font-size: 22px; letter-spacing: .08em; line-height: 1.05; }
+                .guide-doc-meta { margin-top: 13px; display: grid; grid-template-columns: auto auto; gap: 4px 12px; justify-content: end; font-size: 10.5px; }
+                .guide-doc-meta span:nth-child(odd) { color: #929ca8; text-align: right; }
+                .guide-doc-meta span:nth-child(even) { color: #18202c; font-weight: 800; }
+                .guide-hero { position: relative; overflow: hidden; margin-top: 21px; padding: 20px 24px; border-radius: 18px; background: linear-gradient(115deg,#e5fbf6,#edf6ff); }
+                .guide-hero::after { content: ''; position: absolute; inset: 0; opacity: .55; background-image: radial-gradient(circle,#2bcdb0 1px,transparent 1.5px),radial-gradient(circle,#8fc8ff 1px,transparent 1.5px); background-size: 144px 84px,188px 104px; background-position: 48px 22px,120px 48px; pointer-events: none; }
+                .guide-hero > * { position: relative; z-index: 1; }
+                .guide-kicker { color: #009f86; font-size: 10.5px; font-weight: 900; letter-spacing: .2em; }
+                .guide-title { margin: 8px 0 0; font-size: 24px; line-height: 1.3; letter-spacing: -.035em; }
+                .guide-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+                .guide-chip { max-width: 100%; padding: 6px 12px; border: 1px solid #bde9e1; border-radius: 999px; color: #3e4b58; background: rgba(255,255,255,.8); font-size: 10.5px; font-weight: 800; line-height: 1.25; }
+                .guide-chip b { color: #009e85; }
+                .guide-info-grid { display: grid; grid-template-columns: 1fr 1.18fr; gap: 12px; margin-top: 13px; }
+                .guide-info-card { padding: 15px 17px 14px; border-radius: 16px; background: #f1f3f5; break-inside: avoid; page-break-inside: avoid; }
+                .guide-info-title { margin-bottom: 9px; color: #009e85; font-size: 11.5px; font-weight: 900; }
+                .guide-info-row { display: grid; grid-template-columns: 78px minmax(0,1fr); gap: 10px; padding: 4px 0; align-items: start; }
+                .guide-info-row span:first-child { color: #8d97a3; font-size: 10.5px; }
+                .guide-info-row span:last-child { color: #1b2330; font-size: 10.5px; font-weight: 800; line-height: 1.55; text-align: right; word-break: normal; overflow-wrap: break-word; white-space: pre-wrap; }
+                .guide-memos { margin-top: 13px; padding: 13px 16px; border: 1px solid #f2d39f; border-radius: 14px; background: #fff8ec; break-inside: avoid; page-break-inside: avoid; }
+                .guide-memos-title { color: #b56c08; font-size: 11.5px; font-weight: 900; }
+                .guide-memos ul { margin: 7px 0 0; padding-left: 17px; }
+                .guide-memos li { margin: 3px 0; color: #5e5549; font-size: 10.5px; line-height: 1.55; white-space: pre-wrap; }
+                .guide-itinerary-section { padding-top: 2px; }
+                .guide-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 14px; break-after: avoid; page-break-after: avoid; }
+                .guide-section-kicker { color: #009e85; font-size: 10.5px; font-weight: 900; letter-spacing: .18em; }
+                .guide-section-head h2 { margin: 4px 0 0; font-size: 23px; letter-spacing: -.03em; }
+                .guide-section-note { display: flex; align-items: center; gap: 7px; color: #8b96a2; font-size: 9.5px; }
+                .guide-section-note::before { content: ''; width: 24px; border-top: 2px solid #17c4a6; }
+                .guide-day-grid { display: block; }
+                .guide-day-card { overflow: hidden; width: 100%; margin-bottom: 12px; border: 1px solid #cfe6df; border-radius: 13px; background: #fbfefd; break-inside: avoid-page; page-break-inside: avoid; }
+                .guide-day-head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; min-height: 38px; padding: 9px 13px; color: #fff; background: #0cc3a2; }
+                .guide-day-title { min-width: 0; font-size: 13px; font-weight: 900; line-height: 1.35; }
+                .guide-day-title b { margin-right: 8px; }
+                .guide-day-summary { max-width: 210px; font-size: 9.5px; font-weight: 800; line-height: 1.35; text-align: right; }
+                .guide-day-summary span { display: block; margin-top: 2px; opacity: .82; font-size: 8.5px; }
+                .guide-activities { position: relative; padding: 9px 18px 9px 46px; }
+                .guide-activities::before { content: ''; position: absolute; left: 23px; top: 17px; bottom: 17px; border-left: 2px solid #19c4a6; }
+                .guide-activity { position: relative; min-height: 27px; padding: 5px 0; break-inside: avoid; page-break-inside: avoid; }
+                .guide-activity::before { content: ''; position: absolute; left: -28px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #15bea1; box-shadow: 0 0 0 2px #fbfefd; }
+                .guide-action { color: #293542; font-size: 11.5px; font-weight: 700; line-height: 1.5; word-break: normal; overflow-wrap: break-word; white-space: pre-wrap; }
+                .guide-empty { padding: 14px; color: #98a2ac; font-size: 10.5px; }
+                .guide-day-details { padding: 8px 14px 10px; border-top: 1px dashed #d9e5e1; }
+                .guide-stay { color: #0b4050; font-size: 9.5px; font-weight: 800; line-height: 1.5; word-break: normal; overflow-wrap: break-word; }
+                .guide-meals { margin-top: 3px; color: #8a96a1; font-size: 9px; font-weight: 600; line-height: 1.45; }
+                .guide-footer { margin-top: 18px; padding-top: 10px; border-top: 1px solid #e2e8e6; color: #8c98a3; font-size: 9px; line-height: 1.6; text-align: center; }
+                .guide-footer b { color: #009e85; }
+                @page { size: A4 portrait; margin: 12mm 10mm; }
+                @media print {
+                    html, body, #root {
+                        width: auto !important;
+                        min-width: 0 !important;
+                        max-width: none !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        overflow: visible !important;
+                    }
+                    .guide-print-page {
+                        width: 100% !important;
+                        max-width: none !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                    }
+                    .guide-day-card { box-shadow: none; }
+                }
+                @media screen and (max-width: 620px) {
+                    .guide-print-page { width: 100%; max-width: none; }
+                    .guide-info-grid { grid-template-columns: 1fr; }
+                }
+            `}</style>
+
+            <section className="guide-cover">
+                <header className="guide-brand">
+                    <div className="guide-brand-left">
+                        <div className="guide-brand-name"><span className="guide-brand-mark">★</span><span>MILKYWAY <b>TRAVEL</b></span></div>
+                        <div className="guide-brand-sub">蒙古星空（銀河）旅遊專家 · milkyway-tw.pages.dev</div>
+                    </div>
+                    <div className="guide-doc-label">
+                        <strong>GUIDE SHEET</strong>
+                        導遊用行程表
+                        <div className="guide-doc-meta">
+                            <span>預訂編號</span><span>{reservation.reservationNumber || '—'}</span>
+                            <span>開立日期</span><span>{todayLabel()}</span>
+                            <span>全部行程</span><span>{durationLabel}</span>
+                        </div>
+                    </div>
+                </header>
+
+                <section className="guide-hero">
+                    <div className="guide-kicker">MILKY WAY · MONGOLIA</div>
+                    <h1 className="guide-title">{title || reservation.productName}</h1>
+                    <div className="guide-chips">
+                        <span className="guide-chip"><b>日程</b>　{durationLabel}</span>
+                        <span className="guide-chip">（{compactDateRange(reservation.startDate, reservation.endDate)}）</span>
+                        <span className="guide-chip"><b>人數</b>　{people}</span>
+                        {regions && <span className="guide-chip"><b>路線</b>　{regions}</span>}
+                    </div>
+                </section>
+
+                <section className="guide-info-grid">
+                    <div className="guide-info-card">
+                        <div className="guide-info-title">旅客資訊</div>
+                        {customerRows.map(([label, value]) => (
+                            <div className="guide-info-row" key={label}><span>{label}</span><span>{value}</span></div>
+                        ))}
+                    </div>
+                    <div className="guide-info-card">
+                        <div className="guide-info-title">當地安排資訊</div>
+                        {operationRows.map(([label, value]) => (
+                            <div className="guide-info-row" key={label}><span>{label}</span><span>{value}</span></div>
+                        ))}
+                    </div>
+                </section>
+
+                {!!extra?.memos?.length && (
+                    <section className="guide-memos">
+                        <div className="guide-memos-title">重要需求・工作備註</div>
+                        <ul>{extra.memos.map((memo, index) => <li key={index}>{memo}</li>)}</ul>
+                    </section>
+                )}
+            </section>
+
+            <section className="guide-itinerary-section">
+                <div className="guide-section-head">
+                    <div><div className="guide-section-kicker">ITINERARY · {durationLabel}</div><h2>旅行日程</h2></div>
+                    <div className="guide-section-note">由預訂的確定行程表自動產生</div>
+                </div>
+
+                {days.length === 0
+                    ? <div className="guide-empty">行程目前準備中。</div>
+                    : <main className="guide-day-grid">
+                        {days.map((day, index) => {
+                            const dayNumber = day.day || index + 1;
+                            const activities = day.activities || [];
+                            const facilities = asTextList(day.accommodation?.facilities);
+                            const stayParts = [day.accommodation?.name, day.accommodation?.type, ...facilities].filter(Boolean);
+                            const meals = [
+                                day.meals?.breakfast ? `早餐 ${day.meals.breakfast}` : '',
+                                day.meals?.lunch ? `午餐 ${day.meals.lunch}` : '',
+                                day.meals?.dinner ? `晚餐 ${day.meals.dinner}` : '',
+                            ].filter(Boolean);
+                            return (
+                                <article className="guide-day-card" key={`${dayNumber}-${index}`}>
+                                    <div className="guide-day-head">
+                                        <div className="guide-day-title"><b>第{dayNumber}天</b>{day.title || day.region || ''}</div>
+                                        <div className="guide-day-summary">
+                                            {shortDayNote(day.summary, day.region)}
+                                            <span>{longDayDate(reservation.startDate, dayNumber)}</span>
+                                        </div>
+                                    </div>
+                                    {activities.length === 0
+                                        ? <div className="guide-empty">安排中</div>
+                                        : <div className="guide-activities">
+                                            {activities.map((activity, activityIndex) => (
+                                                <div className="guide-activity" key={activityIndex}>
+                                                    <div className="guide-action">{activity.title}</div>
+                                                </div>
+                                            ))}
+                                        </div>}
+                                    {(stayParts.length > 0 || meals.length > 0) && (
+                                        <div className="guide-day-details">
+                                            {stayParts.length > 0 && <div className="guide-stay">住宿　{stayParts.join(' · ')}</div>}
+                                            {meals.length > 0 && <div className="guide-meals">餐食　{meals.join(' · ')}</div>}
+                                        </div>
+                                    )}
+                                </article>
+                            );
+                        })}
+                    </main>}
+            </section>
+
+            <footer className="guide-footer"><b>MILKYWAY TRAVEL</b> · 導遊工作用資料<br />本行程可能因當地天候・交通狀況而變更。</footer>
+        </div>
+    );
+};

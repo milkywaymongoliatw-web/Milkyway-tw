@@ -1,0 +1,9 @@
+/**
+ * 1일차 아침에 가이드가 고객 숙소로 가서 바로 투어를 시작하는 상품(전날까지 울란바토르 도착)의 배지 — 숙소 등급(여행 타입)보다 먼저다(lib/tourKind.ts).
+ * 문구는 여기 한 곳에서만 바꾼다. 상품에는 이 글을 태그로 넣어 두면 배지가 보인다(관리자 → 상품 → 태그).
+ */
+export const DAY_ONE_LABEL = '當地出發行程';
+/** 배지 아래에 붙는 한 줄 */
+export const DAY_ONE_NOTE = '第1天早上9點〜10點，導遊前往您的住宿地點迎接';
+
+export const isDayOneTour = (tags: unknown): boolean => Array.isArray(tags) && tags.some((t) => String(t).replace(/^#+/, '').trim() === DAY_ONE_LABEL);

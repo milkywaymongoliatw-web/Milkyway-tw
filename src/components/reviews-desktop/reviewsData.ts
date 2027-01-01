@@ -1,0 +1,205 @@
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../../lib/api';
+import { shouldShowTitle } from '../review/ReviewStars';
+import { isUsableImage } from '../desktop-primitives/mwTokens';
+import { ANIMALS, type Animal } from './AnimalAvatar';
+import { cleanCompanion, cleanHighlights, type ReviewHighlightKey } from '../../constants/reviewTags';
+
+export interface RawReview {
+    id?: string | number;
+    user_id?: string;
+    user_name?: string;
+    rating?: number;
+    title?: string;
+    content?: string;
+    images?: string | string[];
+    product_id?: string;
+    product_name?: string;
+    created_at?: string;
+    comments?: string | RawComment[];
+    helpful_count?: number;
+    companion?: string | null;
+    highlights?: string | string[] | null;
+}
+
+/** Comments are stored as a JSON array; mobile writes author/date, older PC code wrote user_name/created_at. */
+export interface RawComment {
+    id?: string | number;
+    author?: string;
+    user_name?: string;
+    userName?: string;
+    content?: string;
+    date?: string;
+    created_at?: string;
+    createdAt?: string;
+}
+
+export interface DesktopReview {
+    id: string;
+    author: string;
+    animal: Animal;
+    rating: number;
+    date: string;
+    createdAt: number;
+    /** Reviewer-written title; empty when it only repeats the tour name or the body. */
+    title: string;
+    /** Title for headings / links, falling back to the reviewer's name. */
+    heading: string;
+    content: string;
+    productName: string;
+    productId: string;
+    images: string[];
+    helpful: number;
+    /** 「どなたとの旅行」 answer, empty when not given. */
+    companion: string;
+    /** 「よかったところ」 keys picked on the form. */
+    highlights: ReviewHighlightKey[];
+}
+
+export function parseJsonArray<T>(val: unknown): T[] {
+    if (Array.isArray(val)) return val as T[];
+    if (typeof val !== 'string' || !val) return [];
+    try {
+        const parsed = JSON.parse(val);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+export function formatDotDate(iso?: string): string {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Normalises full-width / compatibility characters and spacing so tour names compare reliably. */
+export const tourKey = (name: string) => name.normalize('NFKC').replace(/\s+/g, ' ').trim();
+
+export function mapReview(r: RawReview, index: number): DesktopReview {
+    const author = (r.user_name || '').trim() || '旅客';
+    const content = (r.content || '').trim();
+    const productName = tourKey(r.product_name || '') || '蒙古行程';
+    const rawTitle = (r.title || '').trim();
+    const autoTitle = tourKey(rawTitle).replace(/\s/g, '') === `${productName}評價`.replace(/\s/g, '');
+    const title = shouldShowTitle(rawTitle, content) && !autoTitle ? rawTitle : '';
+    const created = new Date(r.created_at || '').getTime();
+    return {
+        id: String(r.id ?? ''),
+        author,
+        animal: ANIMALS[index % ANIMALS.length],
+        rating: Math.max(1, Math.min(5, Math.round(r.rating || 5))),
+        date: formatDotDate(r.created_at),
+        createdAt: Number.isNaN(created) ? 0 : created,
+        title,
+        heading: title || `${author} 貴賓的評價`,
+        content,
+        productName,
+        productId: r.product_id || '',
+        images: parseJsonArray<string>(r.images).filter(isUsableImage),
+        helpful: Number(r.helpful_count || 0),
+        companion: cleanCompanion(r.companion),
+        highlights: cleanHighlights(parseJsonArray<string>(r.highlights)),
+    };
+}
+
+/**
+ * All reviews in API order (newest first). The avatar animal follows that order,
+ * matching the PC home review cards.
+ */
+export function useDesktopReviews() {
+    const { data, isLoading } = useQuery({
+        queryKey: ['userReviews', 'desktop'],
+        staleTime: 1000 * 60 * 5,
+        queryFn: async () => {
+            const raw = await api.reviews.list();
+            return (Array.isArray(raw) ? (raw as RawReview[]) : []).map(mapReview);
+        },
+    });
+    return { reviews: data ?? [], isLoading };
+}
+
+export interface ReviewTour {
+    id: string;
+    name: string;
+    duration: string;
+    summary: string;
+    image: string;
+}
+
+/** Tour shown next to a review: by product id, else by a tour name that matches exactly one published product. */
+export function useReviewTour(productId: string, productName: string) {
+    const { data } = useQuery({
+        queryKey: ['reviewTourProducts'],
+        staleTime: 1000 * 60 * 10,
+        queryFn: async () => {
+            const raw = await api.products.list();
+            const list = Array.isArray(raw) ? (raw as Record<string, unknown>[]) : [];
+            return list
+                .filter((p) => !p.status || p.status === 'active')
+                .map((p): ReviewTour => {
+                    const images = parseJsonArray<string>(p.mainImages ?? p.main_images).filter(isUsableImage);
+                    const firstLine = String(p.description || '')
+                        .split('\n')
+                        .map((l) => l.replace(/^[#>\-*\s]+/, '').trim())
+                        .find(Boolean);
+                    return {
+                        id: String(p.id),
+                        name: String(p.name || '').trim(),
+                        duration: String(p.duration || ''),
+                        summary: firstLine || '',
+                        image: images[0] || '',
+                    };
+                });
+        },
+    });
+    const tours = data ?? [];
+    if (productId) return tours.find((t) => t.id === productId);
+    const byName = tours.filter((t) => tourKey(t.name) === productName);
+    return byName.length === 1 ? byName[0] : undefined;
+}
+
+export interface ReviewComment {
+    id: string;
+    author: string;
+    content: string;
+    date?: string;
+}
+
+export function normalizeComments(val: unknown): ReviewComment[] {
+    return parseJsonArray<RawComment>(val)
+        .filter((c) => c && (c.content || '').trim())
+        .map((c, i) => ({
+            id: String(c.id ?? i),
+            author: (c.author || c.user_name || c.userName || '').trim() || '匿名',
+            content: (c.content || '').trim(),
+            date: c.date || c.created_at || c.createdAt,
+        }));
+}
+
+/** SEO props shared by the mobile and PC review list. */
+export function reviewsSeoProps(total: number, average: string) {
+    return {
+        title: '旅客的蒙古旅行評價',
+        description: `參加蒙古行程旅客的真實旅遊評價${total > 0 ? `（${total}則・平均${average}分）` : ''}。歡迎參考實際體驗心得來挑選行程。`,
+        keywords: '蒙古旅遊評價, 蒙古行程評價, 蒙古旅遊心得, Milkyway Mongolia 評價',
+        canonical: '/reviews',
+        structuredData:
+            total > 0
+                ? {
+                      '@context': 'https://schema.org',
+                      '@type': 'TravelAgency',
+                      name: 'Milkyway Mongolia',
+                      url: 'https://milkyway-tw.pages.dev',
+                      aggregateRating: {
+                          '@type': 'AggregateRating',
+                          ratingValue: average,
+                          reviewCount: total.toString(),
+                          bestRating: '5',
+                          worstRating: '1',
+                      },
+                  }
+                : undefined,
+    };
+}
