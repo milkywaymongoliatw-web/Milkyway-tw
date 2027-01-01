@@ -93,7 +93,7 @@ export const TravelMagazine: React.FC = () => {
     return (
         <>
             <SEO
-                title="旅遊情報 | Milkyway Mongolia"
+                title="蒙古旅遊情報"
                 description={desc}
                 keywords="蒙古旅遊 體驗記, 庫蘇古爾 遊記, 戈壁沙漠 行程 體驗, 烏蘭巴托 自由行"
                 canonical={GUIDE_ROUTES.magazine}

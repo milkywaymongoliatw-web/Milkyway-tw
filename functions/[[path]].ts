@@ -391,7 +391,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                         shippingDetails: {
                             '@type': 'OfferShippingDetails',
                             shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'TWD' },
-                            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'JP' },
+                            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TW' },
                             deliveryTime: {
                                 '@type': 'ShippingDeliveryTime',
                                 handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
@@ -402,7 +402,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                         // is "not permitted"; declaring a policy is what satisfies Google's requirement.
                         hasMerchantReturnPolicy: {
                             '@type': 'MerchantReturnPolicy',
-                            applicableCountry: 'JP',
+                            applicableCountry: 'TW',
                             returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
                         },
                     } : undefined,
