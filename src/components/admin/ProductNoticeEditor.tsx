@@ -122,7 +122,7 @@ function NoticePreview({ notices }: { notices: TourNotices }) {
                                 {lines.map((l, j) => <li key={j} style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--text-body)' }}>{plain(l)}</li>)}
                             </ul>
                         ) : lines[0] ? <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: 'var(--text-body)' }}>{plain(lines[0])}</p> : null}
-                        {s.stayTable && <div style={{ fontSize: 12, color: 'var(--mw-muted)' }}>＋ 「宿泊タイプ別の設備」 표</div>}
+                        {s.stayTable && <div style={{ fontSize: 12, color: 'var(--mw-muted)' }}>＋ 「各住宿類型設備」 표</div>}
                     </div>
                 );
             })}
@@ -151,7 +151,7 @@ function NoticeSectionsEditor({ value, onChange }: { value: TourNotices; onChang
             {sections.map((s, i) => (
                 <div className="edit-row" key={i}>
                     <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                        <input type="text" className="inp" value={s.title} onChange={(e) => update(i, { title: e.target.value })} placeholder="제목 (일본어, 예: 予約金のキャンセル規定)" />
+                        <input type="text" className="inp" value={s.title} onChange={(e) => update(i, { title: e.target.value })} placeholder="제목 (번체, 예: 訂金取消規定)" />
                         <textarea
                             className="inp"
                             rows={Math.min(10, Math.max(3, s.body.split('\n').length + 1))}
@@ -159,10 +159,10 @@ function NoticeSectionsEditor({ value, onChange }: { value: TourNotices; onChang
                             onChange={(e) => update(i, { body: e.target.value })}
                             placeholder={'내용 (일본어). 한 줄이면 문단, 여러 줄이면 줄마다 항목으로 보입니다.\n**굵게** 처럼 감싸면 굵은 글씨가 됩니다.'}
                         />
-                        <input type="text" className="inp" value={s.highlight ?? ''} onChange={(e) => update(i, { highlight: e.target.value })} placeholder="강조 문구 (선택 — 검은 띠로 표시, 예: 予約金はキャンセル時期にかかわらず返金不可)" />
+                        <input type="text" className="inp" value={s.highlight ?? ''} onChange={(e) => update(i, { highlight: e.target.value })} placeholder="강조 문구 (선택 — 검은 띠로 표시, 예: 訂金無論何時取消皆不予退還)" />
                         <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-body)', cursor: 'pointer' }}>
                             <input type="checkbox" checked={!!s.stayTable} onChange={(e) => update(i, { stayTable: e.target.checked })} />
-                            「宿泊タイプ別の設備」 표 붙이기 (게르 · 호텔 설비 비교)
+                            「各住宿類型設備」 표 붙이기 (게르 · 호텔 설비 비교)
                         </label>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -178,7 +178,7 @@ function NoticeSectionsEditor({ value, onChange }: { value: TourNotices; onChang
                     </div>
                 </div>
             ))}
-            <input type="text" className="inp" value={closing} onChange={(e) => set(sections, e.target.value)} placeholder="마무리 문구 (선택 — 맨 아래 회색 상자, 예: 安全で楽しいツアーになるよう…)" />
+            <input type="text" className="inp" value={closing} onChange={(e) => set(sections, e.target.value)} placeholder="마무리 문구 (선택 — 맨 아래 회색 상자, 예: 為了讓旅程安全又愉快…)" />
             <button type="button" className="add-line" onClick={() => set([...sections, { title: '', body: '' }])}>
                 <Plus size={16} strokeWidth={1.5} />항목 묶음 추가
             </button>

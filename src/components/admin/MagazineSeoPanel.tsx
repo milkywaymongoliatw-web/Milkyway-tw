@@ -138,7 +138,7 @@ export const MagazineSeoPanel: React.FC<Props> = ({ id, title, subtitle, content
 
             <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)' }}>자주 묻는 질문 (FAQ) — 글 아래 「よくある質問」으로 보이고 검색엔진에도 전달됩니다</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)' }}>자주 묻는 질문 (FAQ) — 글 아래 「常見問題」으로 보이고 검색엔진에도 전달됩니다</span>
                     <Button size="sm" icon={<Plus size={14} />} onClick={() => setFaq([...faq, { q: '', a: '' }])}>질문 추가</Button>
                 </div>
                 {faq.length === 0 && <p style={{ margin: 0, fontSize: 13, color: 'var(--text-secondary)' }}>아직 없어요.</p>}

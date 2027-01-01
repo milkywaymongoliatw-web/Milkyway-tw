@@ -675,9 +675,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
             alert('기간을 입력해주세요.');
             return;
         }
-        // 금액을 아직 정하지 않은 상품은 0 으로 저장할 수 있다(고객 화면에는 「料金はお問い合わせください」)
+        // 금액을 아직 정하지 않은 상품은 0 으로 저장할 수 있다(고객 화면에는 「費用請洽詢」)
         if (!formData.price || formData.price <= 0) {
-            if (!confirm('판매가가 비어 있습니다. 고객 화면에는 금액 대신 「料金はお問い合わせください」로 보입니다. 이대로 저장할까요?')) return;
+            if (!confirm('판매가가 비어 있습니다. 고객 화면에는 금액 대신 「費用請洽詢」로 보입니다. 이대로 저장할까요?')) return;
         }
 
         console.log('Calling onSave');
@@ -1926,7 +1926,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                             <option value="value">실속형 (3성급 호텔 + 스탠다드 게르)</option>
                                         </select>
                                         <div className="cell-muted" style={{ fontSize: 12, marginTop: 6 }}>
-                                            상품 사진 위 배지(フルパッケージ / お得パッケージ)와 투어 목록 필터에 쓰입니다. 태그에 「現地発着ツアー」가 있는 상품은 그 배지가 대신 나옵니다.
+                                            상품 사진 위 배지(全包套裝 / 超值方案)와 투어 목록 필터에 쓰입니다. 태그에 「當地出發行程」가 있는 상품은 그 배지가 대신 나옵니다.
                                         </div>
                                     </div>
                                 </div>
@@ -2315,7 +2315,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
 
 
                                                 {(() => {
-                                                    // 고객 화면의 일차 번호(빈 일차는 건너뜀) — 미리보기의 「N日目」가 고객 화면과 같게
+                                                    // 고객 화면의 일차 번호(빈 일차는 건너뜀) — 미리보기의 「第N天」가 고객 화면과 같게
                                                     const custNo = new Map(groupItinerary({ itineraryBlocks: formData.itineraryBlocks || [] } as unknown as TourProduct).days.map((d, i) => [d.key, i + 1]));
                                                     return days.map((day, dayIdx) => {
                                                         const dc = day.dayInfo.content as DayInfoContent;
@@ -2342,7 +2342,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, categories,
                                                                             <SceneThumb src={dayScene.thumb} width={160} />
                                                                         </span>
                                                                     )}
-                                                                    <input type="text" className="inp" style={{ flex: 1, fontWeight: 700 }} value={dc.title || ''} onChange={(e) => updateItineraryBlockContent(day.dayInfoFlatIndex, { ...dc, title: e.target.value })} placeholder="일차 제목 (예: テレルジ国立公園) — 고객 화면 「N日目」 옆 글" />
+                                                                    <input type="text" className="inp" style={{ flex: 1, fontWeight: 700 }} value={dc.title || ''} onChange={(e) => updateItineraryBlockContent(day.dayInfoFlatIndex, { ...dc, title: e.target.value })} placeholder="일차 제목 (예: 特勒吉國家公園) — 고객 화면 「第N天」 옆 글" />
                                                                     <div className="edit-move" style={{ flex: 'none' }}>
                                                                         <button type="button" onClick={() => moveItineraryDay(dayIdx, -1)} disabled={dayIdx === 0}><Icon name="expand_less" /></button>
                                                                         <button type="button" onClick={() => moveItineraryDay(dayIdx, 1)} disabled={dayIdx === days.length - 1}><Icon name="expand_more" /></button>

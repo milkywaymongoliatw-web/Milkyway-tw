@@ -14,7 +14,8 @@ import { findCategorySeo } from '../src/lib/categorySeo';
 import { reviewsPageBody, type ReviewRow } from './lib/preRender';
 import { productImageSet } from '../src/utils/productImage';
 import { tourListHtml } from './lib/tourListHtml';
-import { categoryBody, guideBody, themeBody, matchesCategory, notFoundBody, parseCustomSceneTexts, parseRouteTexts, productBody, routeIdsOfRaw, type CustomSceneText, type ProductRow, type RouteText } from './lib/preRender';
+import { categoryBody, guideBody, themeBody, matchesCategory, notFoundBody, parseCustomSceneTexts, parseRouteTexts, productBody, routeIdsOfRaw, staticBody, type CustomSceneText, type ProductRow, type RouteText } from './lib/preRender';
+import { BRAND, PAGE_SEO, isPrivatePath, productSeoDescription, productSeoTitle } from '../src/lib/pageSeo';
 
 interface Env {
     DB: D1Database;
@@ -47,66 +48,6 @@ const LEGACY_REDIRECTS: Record<string, string> = {
     '/horse-riding-tour': '/theme/horse-riding',
     '/mongol-travel': '/travel-guide',
     '/mongol-tour': '/products',
-};
-
-// Per-page SEO configurations for static routes
-const STATIC_PAGE_META: Record<string, { title: string; description: string }> = {
-    '/products': {
-        title: '蒙古行程一覽｜依天數・費用比較蒙古旅遊 | Milkyway Mongolia',
-        description: '蒙古騎馬之旅、戈壁沙漠行程、特勒吉國家公園、庫蘇古爾湖等，可依地區・主題尋找蒙古行程。專屬導遊隨行，安心出遊。'
-    },
-    '/travel-guide': {
-        title: '蒙古旅遊情報 | Milkyway Mongolia',
-        description: '蒙古的大自然、遊牧文化、推薦景點、攜帶物品清單等，蒙古旅行前值得了解的資訊一次整理給您。'
-    },
-    '/travel-guide/list': {
-        title: '旅遊情報文章一覽 | Milkyway Mongolia',
-        description: '蒙古旅遊情報與旅遊文章一覽。可依關鍵字搜尋或分類尋找文章。'
-    },
-    '/travel-guide/magazine': {
-        title: '旅遊情報 | Milkyway Mongolia',
-        description: '由蒙古當地旅行社工作人員撰寫的庫蘇古爾・戈壁沙漠・烏蘭巴托體驗記與旅遊小撇步。'
-    },
-    '/faq': {
-        title: '常見問題（FAQ） | Milkyway Mongolia',
-        description: '蒙古旅遊常見問題與解答。從預訂方式、行程內容、攜帶物品、簽證到付款・取消等，為您解答蒙古行程的各種疑問。'
-    },
-    '/reviews': {
-        title: '蒙古旅遊旅客評價 | Milkyway Mongolia',
-        description: '參加蒙古行程旅客的真實旅遊評價。歡迎參考實際體驗，挑選適合您的行程。'
-    },
-    '/custom-estimate': {
-        title: '蒙古旅遊免費報價｜客製化・包團行程 | Milkyway Mongolia',
-        description: '只要告訴我們人數・日期・想去的地點，即可免費為您製作蒙古旅遊的客製化報價單。附專車・專屬導遊的包團行程。'
-    },
-    '/travel-mates': {
-        title: '徵旅伴 | Milkyway Mongolia',
-        description: '徵求・搜尋蒙古旅遊旅伴。擔心一個人旅行的您，也能找到旅伴，一起享受蒙古之旅。'
-    },
-    '/promotions': {
-        title: '旅遊企劃展｜蒙古旅遊專題・優惠活動 | Milkyway Mongolia',
-        description: '蒙古旅遊專題與優惠活動一次看。戈壁沙漠・騎馬・中央蒙古等，依主題挑選您喜歡的蒙古行程專題。'
-    },
-    '/booking-flow': {
-        title: '預訂流程 | Milkyway Mongolia',
-        description: '為您介紹蒙古旅遊・蒙古行程的預訂流程。從挑選行程・免費報價，到支付訂金、出發為止的步驟一次整理。'
-    },
-    '/contact': {
-        title: '聯絡我們 | Milkyway Mongolia',
-        description: '聯絡Milkyway Mongolia（蒙古旅遊・蒙古行程專門的當地旅行社）。預訂・付款・行程內容的問題，由專人為您服務。'
-    },
-    '/terms-of-service': {
-        title: '服務條款 | Milkyway Mongolia',
-        description: 'Milkyway Mongolia的服務條款。'
-    },
-    '/privacy-policy': {
-        title: '隱私權政策 | Milkyway Mongolia',
-        description: 'Milkyway Mongolia的隱私權政策（個人資料保護方針）。'
-    },
-    '/about': {
-        title: '公司介紹 – 蒙古當地的旅行社 | Milkyway Mongolia',
-        description: '蒙古當地的旅行社「Milkyway Mongolia（銀河）」。由畢業於韓國飯店管理系、定居蒙古的代表與副代表共同創立的家族經營旅行社。以貼近旅客需求的行程與實惠的價格，為您規劃獨一無二的蒙古之旅。'
-    }
 };
 
 /** 투어 목록 상품이 들어갈 자리 표시(#root 바로 뒤) */
@@ -266,9 +207,30 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     // Check static routes first
     const normalizedPath = path.replace(/\/$/, '') || '/';
-    if (STATIC_PAGE_META[normalizedPath]) {
-        pageTitle = STATIC_PAGE_META[normalizedPath].title;
-        pageDescription = STATIC_PAGE_META[normalizedPath].description;
+    const pageSeo = normalizedPath.startsWith('/category/') ? undefined : PAGE_SEO[normalizedPath]; // 카테고리는 아래에서
+    if (pageSeo) {
+        pageTitle = pageSeo.title + BRAND;
+        pageDescription = pageSeo.description;
+        // 화면마다 그 화면의 제목 · 소개 · 상품 링크를 첫 HTML 에(예전에는 모두 홈 글이었다)
+        try {
+            const { results } = await context.env.DB.prepare("SELECT id, name, duration, price, pricing_options, tags, package_type FROM products WHERE status = 'active' ORDER BY sort_order ASC").all<ProductRow>();
+            let faqs: Array<{ question: string; answer: string }> = [];
+            if (normalizedPath === '/faq') {
+                faqs = (await context.env.DB.prepare('SELECT question, answer FROM faqs WHERE is_active = 1 ORDER BY sort_order ASC').all<{ question: string; answer: string }>()).results || [];
+                if (faqs.length) extraJsonLd.push(JSON.stringify({
+                    '@context': 'https://schema.org', '@type': 'FAQPage',
+                    mainEntity: faqs.slice(0, 20).map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+                }));
+            }
+            if (!isPrivatePath(normalizedPath)) preRenderHtml = staticBody(pageSeo, results || [], faqs);
+        } catch (e) { console.error('[page] first html', e); }
+        if (normalizedPath !== '/' && !isPrivatePath(normalizedPath)) extraJsonLd.push(JSON.stringify({
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '首頁', item: `${SEO_CONSTANTS.SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: pageSeo.h1, item: canonicalUrl },
+            ],
+        }));
     }
 
     // Paths the app has no screen for answer 404 (they used to be 200 copies of the home page).
@@ -297,8 +259,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             if (product) product.price = tourFare(product).price; // 화면 카드와 같은 금액
             if (!product) notFound = true;
             if (product) {
-                pageTitle = `${product.name} | Milkyway Mongolia`;
-                pageDescription = product.description || SEO_CONSTANTS.DESCRIPTION;
+                pageTitle = productSeoTitle(product) + BRAND;
+                pageDescription = productSeoDescription(product, SEO_CONSTANTS.DESCRIPTION);
                 // 「일차 장면 관리」에서 만든 장면을 고른 일차가 있으면 그 장면의 일본어 글도 첫 HTML 에
                 let customScenes: Map<string, CustomSceneText> | undefined;
                 if (String(product.itinerary_blocks ?? '').includes('"sceneId":"cs-')) {
@@ -431,8 +393,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                 const name = String(category.name || '');
                 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : '');
                 const catSeo = findCategorySeo(slug);
-                pageTitle = `${catSeo?.title || name} | Milkyway Mongolia`;
-                pageDescription = catSeo?.description || str(category.landing_hero_subtitle) || str(category.description) || `為您介紹${name}的蒙古行程。`;
+                pageTitle = (PAGE_SEO[normalizedPath]?.title || catSeo?.title || name) + BRAND;
+                pageDescription = PAGE_SEO[normalizedPath]?.description || catSeo?.description || str(category.landing_hero_subtitle) || str(category.description) || `為您介紹${name}的蒙古行程。`;
 
                 const hero = categoryHero(category);
                 if (hero) pageImage = getAbsoluteImageUrl(hero);
@@ -541,7 +503,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         // --- Logic for Travel Guides (Magazines) ---
         else {
             const guideMatch = path.match(/^\/travel-guide\/([^/]+)$/);
-            if (guideMatch && !STATIC_PAGE_META[normalizedPath]) {
+            if (guideMatch && !PAGE_SEO[normalizedPath]) {
                 let guideId = guideMatch[1];
                 try { guideId = decodeURIComponent(guideId); } catch { /* keep raw */ }
                 try {
@@ -716,7 +678,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             element(el) {
                 for (const h of headFirst) el.prepend(h, { html: true });
                 for (const h of headLast) el.append(h, { html: true });
-                if (notFound) el.append('<meta name="robots" content="noindex">', { html: true });
+                if (notFound || isPrivatePath(normalizedPath)) el.append('<meta name="robots" content="noindex">', { html: true });
                 if (articleMeta && !notFound) {
                     if (articleMeta.published) el.append(`<meta property="article:published_time" content="${escape(articleMeta.published)}">`, { html: true });
                     if (articleMeta.modified) el.append(`<meta property="article:modified_time" content="${escape(articleMeta.modified)}">`, { html: true });

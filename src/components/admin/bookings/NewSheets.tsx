@@ -39,13 +39,13 @@ export const BookingNewSheet: React.FC<Props<typeof BLANK_ADD>> = ({ form, onCha
                         <SelectBox label="주문 경로" value={form.source} onValue={(v) => onChange({ source: v })}>{SOURCE_OPTIONS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}</SelectBox>
                     </div>
                     <div className="sdx-fields">
-                        <TextField label="연락처" placeholder="090-1234-5678" value={form.phone} onChange={(e) => onChange({ phone: e.target.value })} />
+                        <TextField label="연락처" placeholder="0912-345-678" value={form.phone} onChange={(e) => onChange({ phone: e.target.value })} />
                         <TextField label="이메일" type="email" placeholder="example@mail.com" value={form.email} onChange={(e) => onChange({ email: e.target.value })} />
                     </div>
                 </fieldset>
                 <fieldset>
                     <legend>여행</legend>
-                    <TextField label="상품 또는 투어명" placeholder="예: 銀河の大自然満喫ツアー (4日)" value={form.productName} onChange={(e) => onChange({ productName: e.target.value })} />
+                    <TextField label="상품 또는 투어명" placeholder="예: 銀河大自然暢遊之旅 (4天3夜)" value={form.productName} onChange={(e) => onChange({ productName: e.target.value })} />
                     <div className="sdx-fields">
                         <TextField label="여행 시작일" type="date" value={form.startDate} onChange={(e) => onChange({ startDate: e.target.value })} />
                         <TextField label="여행 종료일" type="date" min={form.startDate || undefined} value={form.endDate} onChange={(e) => onChange({ endDate: e.target.value })} />
@@ -86,7 +86,7 @@ export const QuoteNewSheet: React.FC<Props<typeof BLANK_QUOTE>> = ({ form, onCha
                     <SelectBox label="문의 경로" value={form.source} onValue={(v) => onChange({ source: v })}>{SOURCE_OPTIONS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}</SelectBox>
                 </div>
                 <div className="sdx-fields">
-                    <TextField label="연락처" placeholder="@instagram_id / 090-..." value={form.contact} onChange={(e) => onChange({ contact: e.target.value })} />
+                    <TextField label="연락처" placeholder="@instagram_id / 0912-..." value={form.contact} onChange={(e) => onChange({ contact: e.target.value })} />
                     <TextField label="이메일" type="email" placeholder="example@mail.com" value={form.email} onChange={(e) => onChange({ email: e.target.value })} />
                 </div>
                 <p style={{ fontSize: 13, color: 'var(--seed-scale-color-gray-700)' }}>이메일이 있으면 견적서를 메일로 보낼 수 있어요</p>
@@ -102,7 +102,7 @@ export const QuoteNewSheet: React.FC<Props<typeof BLANK_QUOTE>> = ({ form, onCha
                     <TextField label="도착일" type="date" min={form.startDate || undefined} value={form.endDate} onChange={(e) => onChange({ endDate: e.target.value })} />
                 </div>
             </fieldset>
-            <MultilineTextField label="요청 메모" rows={4} placeholder="DM에서 받은 요청 내용 (乗馬したい、高級ゲル希望 등)" value={form.memo} onChange={(e) => onChange({ memo: e.target.value })} />
+            <MultilineTextField label="요청 메모" rows={4} placeholder="DM에서 받은 요청 내용 (想騎馬、希望住豪華蒙古包 등)" value={form.memo} onChange={(e) => onChange({ memo: e.target.value })} />
         </div>
     </Sheet>
 );

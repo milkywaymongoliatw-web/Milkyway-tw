@@ -233,7 +233,7 @@ export const EstimateDetail: React.FC = () => {
         return (
             <>
                 <SEO title="報價" description="這是您專屬的報價頁面。" robots="noindex, nofollow" />
-                <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: PAGE_BG, fontFamily: "Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif" }}>
+                <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: PAGE_BG, fontFamily: "Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif" }}>
                     <div style={{ maxWidth: 360, background: '#fff', borderRadius: 4, padding: 28, textAlign: 'center', boxShadow: '0 1px 3px rgba(0,0,0,.08)' }}>
                         <div style={{ fontSize: 40 }}>📄</div>
                         <p style={{ marginTop: 10, fontSize: 15, fontWeight: 800, color: INK }}>找不到報價資訊。</p>
@@ -533,7 +533,7 @@ export const EstimateDetail: React.FC = () => {
                 description="這是您專屬的報價頁面。"
                 robots="noindex, nofollow"
             />
-            <div className="doc-page jp" style={{ minHeight: '100vh', background: PAGE_BG, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: m ? '0 0 40px' : '0 24px 48px', fontFamily: "Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif", boxSizing: 'border-box' }}>
+            <div className="doc-page jp" style={{ minHeight: '100vh', background: PAGE_BG, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: m ? '0 0 40px' : '0 24px 48px', fontFamily: "Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif", boxSizing: 'border-box' }}>
                 {/* 상단 바 (뒤로가기) */}
                 <div style={{ position: 'sticky', top: 0, zIndex: 50, width: '100%', background: 'rgba(255,255,255,.95)', backdropFilter: 'blur(6px)', borderBottom: `1px solid ${HAIRLINE}` }}>
                     <div style={{ maxWidth: m ? 430 : 1120, margin: '0 auto', display: 'flex', alignItems: 'center', padding: '12px 14px' }}>

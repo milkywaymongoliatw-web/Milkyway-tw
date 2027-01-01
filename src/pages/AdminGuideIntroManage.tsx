@@ -91,7 +91,7 @@ export const AdminGuideIntroManage: React.FC = () => {
                 <div className="grid-2" style={{ gridTemplateColumns: '1fr 360px', alignItems: 'start', marginTop: 18 }}>
                     <div className="card card-pad">
                         <div className="field">
-                            <label>제목 <span className="muted" style={{ fontWeight: 400 }}>(예: 日本語ガイド同行)</span></label>
+                            <label>제목 <span className="muted" style={{ fontWeight: 400 }}>(예: 中文導遊隨行)</span></label>
                             <input
                                 className="inp"
                                 value={title}
@@ -108,7 +108,7 @@ export const AdminGuideIntroManage: React.FC = () => {
                             />
                         </div>
                         <div className="field" style={{ marginBottom: 0 }}>
-                            <label>칩(태그) <span className="muted" style={{ fontWeight: 400 }}>(한 줄에 하나씩, 예: N1 取得済み)</span></label>
+                            <label>칩(태그) <span className="muted" style={{ fontWeight: 400 }}>(한 줄에 하나씩, 예: 華語能力檢定合格)</span></label>
                             <textarea
                                 className="inp"
                                 rows={4}

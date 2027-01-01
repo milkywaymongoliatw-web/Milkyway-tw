@@ -54,8 +54,8 @@ export function getOptimizedImageUrl(
         return `${baseUrl}=${params.join('-')}`;
     }
 
-    // 도메인 연결 전(pages.dev)에는 이미지 변환이 없어 원본을 쓴다
-    if (url.startsWith('/')) return url;
+    // 변환은 우리 도메인에서만 된다 — 미리보기(pages.dev)와 로컬은 원본
+    if (url.startsWith('/') && (typeof window === 'undefined' || window.location.hostname !== 'milkywaymongolia-tw.com')) return url;
 
     // Cloudflare Image Resizing 사용
     // 형식: /cdn-cgi/image/width=X,quality=Y,format=webp/URL
@@ -75,7 +75,7 @@ export function getOptimizedImageUrl(
     // (otherwise `/cdn-cgi/image/OPT/` + `/api/...` becomes `/cdn-cgi/image/OPT//api/...`
     // with a double slash and Cloudflare returns 415).
     const sourcePath = url.startsWith('/') ? url.slice(1) : url;
-    return `/cdn-cgi/image/${widthParam}quality=${quality},format=webp,fit=${fit}/${sourcePath}`;
+    return `/cdn-cgi/image/${widthParam}quality=${quality},format=webp,fit=${fit},onerror=redirect/${sourcePath}`;
 }
 
 /**

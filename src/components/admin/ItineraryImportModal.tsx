@@ -104,7 +104,7 @@ function DayPicker({ currentProductId, onPick }: { currentProductId?: string; on
                     type="text"
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
-                    placeholder="여행지·일정 제목·상품명 검색 (예: Terelj, テレルジ, ミニゴビ)"
+                    placeholder="여행지·일정 제목·상품명 검색 (예: Terelj, 特勒吉, 迷你戈壁)"
                     className="w-full px-3 py-2 border border-[color:var(--mw-line)] rounded-lg bg-[var(--mw-surface)] text-sm focus:ring-2 focus:ring-[color:var(--mw-green-700)] outline-none"
                 />
             </div>

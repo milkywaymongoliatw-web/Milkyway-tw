@@ -83,9 +83,9 @@ const C = {
     line: '#DDEBE7', line2: '#EEF3F1', bg: '#F7FAF9', mint: '#00A88B', mintDeep: '#007F75', mintHi: '#06C4A0', mintBg: '#E8FAF5',
 };
 const GRAD = 'linear-gradient(160deg,#007F75 0%,#06C4A0 100%)';
-const JP = "'Noto Sans TC','Pretendard Variable',Pretendard,sans-serif";
+const JP = "NotoTC,'Noto Sans TC','Pretendard Variable',Pretendard,sans-serif";
 const EN = "'Inter',sans-serif";
-const EN_JP = "'Inter','Noto Sans TC',sans-serif";
+const EN_JP = "'Inter',NotoTC,'Noto Sans TC',sans-serif";
 const ANTON = "'Anton',sans-serif";
 
 const PAGE_CSS = `
@@ -472,14 +472,14 @@ export const DocumentContract: React.FC = () => {
                                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Label>姓名</Label>
                                             <input value={tv.name || ''} onChange={e => updTraveler(i, 'name', e.target.value)} placeholder="王 小明" style={inputStyle()} /></label>
                                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Label>護照姓名</Label>
-                                            <input value={tv.passportName || ''} onChange={e => updTraveler(i, 'passportName', e.target.value.toUpperCase())} placeholder="YAMADA TARO" autoCapitalize="characters" style={inputStyle({ fontFamily: EN, letterSpacing: '0.02em' })} /></label>
+                                            <input value={tv.passportName || ''} onChange={e => updTraveler(i, 'passportName', e.target.value.toUpperCase())} placeholder="WANG XIAOMING" autoCapitalize="characters" style={inputStyle({ fontFamily: EN, letterSpacing: '0.02em' })} /></label>
                                         <PickField label="出生年月日" type="date" value={tv.birthdate} onChange={v => updTraveler(i, 'birthdate', v)} />
                                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><Label>性別</Label>
                                             <select value={tv.gender || ''} onChange={e => updTraveler(i, 'gender', e.target.value)} style={inputStyle({ padding: '0 12px' })}>
                                                 <option value="">請選擇</option><option value="男性">男性</option><option value="女性">女性</option><option value="其他">其他</option>
                                             </select></label>
                                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6, gridColumn: '1 / -1' }}><Label>電話號碼</Label>
-                                            <input type="tel" value={tv.phone || ''} onChange={e => updTraveler(i, 'phone', e.target.value)} placeholder="090-1234-5678" style={inputStyle({ fontFamily: EN })} /></label>
+                                            <input type="tel" value={tv.phone || ''} onChange={e => updTraveler(i, 'phone', e.target.value)} placeholder="0912-345-678" style={inputStyle({ fontFamily: EN })} /></label>
                                     </div>
                                 </div>
                             ))}

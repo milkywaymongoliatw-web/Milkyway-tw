@@ -699,7 +699,7 @@ const LandingPageEditor: React.FC<LandingEditorProps> = ({ formData, setFormData
                                             className="inp"
                                             value={section.label || ''}
                                             onChange={(e) => updateSection(sIdx, { label: e.target.value })}
-                                            placeholder="뱃지 라벨 (例: ハイライト 1)"
+                                            placeholder="뱃지 라벨 (예: 亮點 1)"
                                         />
                                         <input
                                             type="text"

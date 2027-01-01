@@ -178,7 +178,7 @@ export const AdminDayScenesManage: React.FC = () => {
         const clean = normalizeScene({ ...draft, updatedAt: new Date().toISOString() });
         if (!clean) return;
         if (!clean.name) { setMessage({ ok: false, text: '장면 이름(관리자용)을 적어 주세요.' }); return; }
-        if (!clean.region) { setMessage({ ok: false, text: '지역 이름(일본어)을 적어 주세요. 고객 화면 「N日目」 옆에 나옵니다.' }); return; }
+        if (!clean.region) { setMessage({ ok: false, text: '지역 이름(일본어)을 적어 주세요. 고객 화면 「第N天」 옆에 나옵니다.' }); return; }
         // 한국어가 든 칸은 저장 버튼 위 안내(빨간 상자)에 이미 나와 있음
         if (koreanFields(clean).length) return;
         setSaving(true);
@@ -294,10 +294,10 @@ export const AdminDayScenesManage: React.FC = () => {
                                 </Section>
 
                                 <Section title="① 제목 · 위 사진 (일본어)">
-                                    <Field label="지역 이름" hint="「N日目」 옆 민트 글자. 상품 일정 탭에서 일차 제목을 적으면 그 제목이 우선입니다. 예: バヤンザグ">
+                                    <Field label="지역 이름" hint="「第N天」 옆 민트 글자. 상품 일정 탭에서 일차 제목을 적으면 그 제목이 우선입니다. 예: 巴彥扎格">
                                         <input className="inp" value={draft.region} onChange={(e) => edit({ region: e.target.value })} maxLength={60} />
                                     </Field>
-                                    <Field label="굵은 한 줄" hint="제목 아래. 예: 恐竜化石が眠る赤い断崖">
+                                    <Field label="굵은 한 줄" hint="제목 아래. 예: 沉睡著恐龍化石的紅色斷崖">
                                         <input className="inp" value={draft.subtitle} onChange={(e) => edit({ subtitle: e.target.value })} maxLength={120} />
                                     </Field>
                                     <Field label="소개 글" hint="2～3줄. 줄을 바꾸면 화면에서도 바뀝니다.">
@@ -323,9 +323,9 @@ export const AdminDayScenesManage: React.FC = () => {
                                 <Section title="② 식사 · 숙소 · 일정 상자 (일본어)">
                                     <div className="grid-2" style={{ gap: 12 }}>
                                         <Field label="영문 라벨" hint="식사 위 민트 글자. 예: BAYANZAG"><input className="inp" value={draft.label} onChange={(e) => edit({ label: e.target.value })} maxLength={40} /></Field>
-                                        <Field label="일정 부제" hint="오른쪽 일정 제목 아래. 예: 恐竜の谷を歩く"><input className="inp" value={draft.timelineSub} onChange={(e) => edit({ timelineSub: e.target.value })} maxLength={120} /></Field>
+                                        <Field label="일정 부제" hint="오른쪽 일정 제목 아래. 예: 漫步恐龍谷"><input className="inp" value={draft.timelineSub} onChange={(e) => edit({ timelineSub: e.target.value })} maxLength={120} /></Field>
                                     </div>
-                                    <Field label="숙소 편의 표시" hint="쉼표(,)로 나눔. 예: シャワー可, 充電可">
+                                    <Field label="숙소 편의 표시" hint="쉼표(,)로 나눔. 예: 可淋浴, 可充電">
                                         <input className="inp" value={draft.amenities.join(', ')} onChange={(e) => edit({ amenities: e.target.value.split(/[,、]/).map((x) => x.trim()).filter(Boolean) })} maxLength={200} />
                                     </Field>
                                     <div>
@@ -386,8 +386,8 @@ export const AdminDayScenesManage: React.FC = () => {
 
                                 <Section title="④ 일차에 미리 채우는 값 (일본어 — 상품 일정 탭에서 상품마다 고쳐 씀)">
                                     <div className="grid-2" style={{ gap: 12 }}>
-                                        <Field label="이동 시간" hint="예: 車で約4時間"><input className="inp" value={draft.defaults.move} onChange={(e) => editDefaults({ move: e.target.value })} maxLength={60} /></Field>
-                                        <Field label="숙소" hint="예: 高級ゲル"><input className="inp" value={draft.defaults.stay} onChange={(e) => editDefaults({ stay: e.target.value })} maxLength={120} /></Field>
+                                        <Field label="이동 시간" hint="예: 車程約4小時"><input className="inp" value={draft.defaults.move} onChange={(e) => editDefaults({ move: e.target.value })} maxLength={60} /></Field>
+                                        <Field label="숙소" hint="예: 豪華蒙古包"><input className="inp" value={draft.defaults.stay} onChange={(e) => editDefaults({ stay: e.target.value })} maxLength={120} /></Field>
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12 }}>
                                         <Field label="조식"><input className="inp" value={draft.defaults.breakfast} onChange={(e) => editDefaults({ breakfast: e.target.value })} maxLength={40} placeholder="營地餐" /></Field>
@@ -399,9 +399,9 @@ export const AdminDayScenesManage: React.FC = () => {
                                             <PhotoInput label="숙소 사진 (팝업)" compact src={draft.defaults.stay_img} busy={uploading === 'stay'} onFile={(f) => upload('stay', f, (url) => editDefaults({ stay_img: url }))} onClear={() => editDefaults({ stay_img: '' })} />
                                         </div>
                                         <div className="stack" style={{ flex: 1, minWidth: 220, gap: 8 }}>
-                                            <Field label="숙소 이름 (팝업)" hint="숙소를 누르면 뜨는 창의 제목. 예: バヤンザグ 高級ゲル"><input className="inp" value={draft.defaults.stay_title} onChange={(e) => editDefaults({ stay_title: e.target.value })} maxLength={120} /></Field>
+                                            <Field label="숙소 이름 (팝업)" hint="숙소를 누르면 뜨는 창의 제목. 예: 巴彥扎格 豪華蒙古包"><input className="inp" value={draft.defaults.stay_title} onChange={(e) => editDefaults({ stay_title: e.target.value })} maxLength={120} /></Field>
                                             <Field label="숙소 설명 (팝업)"><textarea className="inp" rows={2} value={draft.defaults.stay_desc} onChange={(e) => editDefaults({ stay_desc: e.target.value })} maxLength={600} /></Field>
-                                            <Field label="숙소 메모 (팝업, 민트 글자)" hint="예: シャワー・充電可能"><input className="inp" value={draft.defaults.stay_note} onChange={(e) => editDefaults({ stay_note: e.target.value })} maxLength={120} /></Field>
+                                            <Field label="숙소 메모 (팝업, 민트 글자)" hint="예: 可淋浴・可充電"><input className="inp" value={draft.defaults.stay_note} onChange={(e) => editDefaults({ stay_note: e.target.value })} maxLength={120} /></Field>
                                         </div>
                                     </div>
                                     <Field label="일정 줄" hint="한 줄에 하나씩. 시간이 있으면 앞에 적으면 됩니다(예: 9:00 出発). 조식은 일차를 넣을 때 전날 숙소에 맞춰 바뀝니다.">

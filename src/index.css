@@ -44,7 +44,7 @@
 }
 
 body {
-    font-family: Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif !important;
+    font-family: Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif !important;
     -webkit-tap-highlight-color: transparent;
     margin: 0;
     padding: 0;

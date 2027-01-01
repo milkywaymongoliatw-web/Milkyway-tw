@@ -356,7 +356,7 @@ export const AdminInquiryManage: React.FC = () => {
                             문의 목록
                             {counts.new > 0 && <span className="badge b-wait" style={{ marginLeft: 10, verticalAlign: 'middle' }}>미처리 {counts.new}건</span>}
                         </h3>
-                        <div className="cell-muted" style={{ fontSize: 13 }}>고객 화면 「お問い合わせ」(/contact) 폼으로 접수된 문의입니다. 최신순으로 표시됩니다.</div>
+                        <div className="cell-muted" style={{ fontSize: 13 }}>고객 화면 「聯絡我們」(/contact) 폼으로 접수된 문의입니다. 최신순으로 표시됩니다.</div>
                     </div>
                 </div>
 

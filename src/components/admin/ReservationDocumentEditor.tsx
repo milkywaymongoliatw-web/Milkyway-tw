@@ -1292,7 +1292,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
                                                         </button>
                                                         {linesOpen && (
                                                             <>
-                                                                <span style={{ marginTop: -4, fontSize: 11, color: C.mute }}>누르면 관광지 마스터에서 골라 사진과 설명이 붙어요 (고객 견적서의 루트·見どころ 사진) · 이름은 위 칸 그대로</span>
+                                                                <span style={{ marginTop: -4, fontSize: 11, color: C.mute }}>누르면 관광지 마스터에서 골라 사진과 설명이 붙어요 (고객 견적서의 루트·景點 사진) · 이름은 위 칸 그대로</span>
                                                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                                                                     {d.activities.map((a, j) => {
                                                                         const img = (a.images || [])[0];

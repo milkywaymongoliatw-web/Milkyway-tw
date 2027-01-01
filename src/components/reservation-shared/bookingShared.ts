@@ -22,7 +22,7 @@ export interface ParsedDuration {
 
 export interface CustomerInfo {
     name: string;
-    /** Passport spelling, e.g. "YAMADA HANAKO". */
+    /** Passport spelling, e.g. "WANG XIAOMING". */
     nameRomaji: string;
     phone: string;
     email: string;

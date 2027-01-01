@@ -44,7 +44,7 @@ interface GuideExtra {
 }
 
 const Center: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, background: C.paper, fontFamily: "Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif" }}>{children}</div>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, background: C.paper, fontFamily: "Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif" }}>{children}</div>
 );
 
 export const DocumentItinerary: React.FC = () => {

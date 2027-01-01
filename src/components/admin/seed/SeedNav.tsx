@@ -27,7 +27,7 @@ export const SeedNav: React.FC<{ activePage: string; pending: AdminPending | nul
             <a href="/admin" aria-label="Milkyway Mongolia 관리자 홈" style={s('padding:0 12px;display:flex;align-items:center;gap:12px;color:inherit')}>
                 <BrandMark />
                 <span>
-                    <span className="num" style={s('display:block;font-size:16px;letter-spacing:-0.02em;white-space:nowrap;font-weight:bold')}>Milkyway <span style={s('color:(carrot-700)')}>Japan</span></span>
+                    <span className="num" style={s('display:block;font-size:16px;letter-spacing:-0.02em;white-space:nowrap;font-weight:bold')}>Milkyway <span style={s('color:(carrot-700)')}>Taiwan</span></span>
                     <span style={s('display:block;font-size:12px;line-height:150%;color:(gray-700)')}>관리자 콘솔</span>
                 </span>
             </a>

@@ -7,6 +7,7 @@ if (typeof window !== 'undefined') {
 
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import './styles/noto-tc.css'
 import './index.css'
 import './design-system/seed.css'
 import App from './App.tsx'

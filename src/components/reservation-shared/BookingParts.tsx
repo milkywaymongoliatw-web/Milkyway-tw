@@ -408,11 +408,11 @@ export function CustomerFields({
                 type="text"
                 autoComplete="off"
                 autoCapitalize="characters"
-                placeholder="YAMADA HANAKO"
+                placeholder="WANG XIAOMING"
                 inputStyle={{ textTransform: 'uppercase' }}
                 onBlur={(e) => onChange('nameRomaji', e.target.value.toUpperCase())}
             />
-            <TextField {...common('phone')} label="手機號碼" type="tel" autoComplete="tel" inputMode="tel" placeholder="090-1234-5678" description={pc ? undefined : '用於在當地與您聯絡。'} />
+            <TextField {...common('phone')} label="手機號碼" type="tel" autoComplete="tel" inputMode="tel" placeholder="0912-345-678" description={pc ? undefined : '用於在當地與您聯絡。'} />
             <TextField {...common('email')} label="電子郵件" type="email" autoComplete="email" inputMode="email" placeholder="example@email.com" description="申請內容與 PayPal 付款連結將寄至此信箱。" style={full} />
             <MultilineTextField
                 label="需求・特別事項"

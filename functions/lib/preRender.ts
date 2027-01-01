@@ -15,6 +15,7 @@ import { GOBI_THEME } from '../../src/lib/gobiTheme';
 import { HORSE_THEME } from '../../src/lib/horseTheme';
 import { KH_THEME } from '../../src/lib/khuvsgulTheme';
 import type { WhiteTheme } from '../../src/lib/whiteTheme';
+import { productSeoTitle } from '../../src/lib/pageSeo';
 import { farePeople, tourFare, type TourFare } from '../../src/lib/tourFare';
 import type { CategorySeo } from '../../src/lib/categorySeo';
 
@@ -35,6 +36,7 @@ export interface ProductRow {
     itinerary_blocks?: string | null;
     detail_blocks?: string | null;
     faqs?: string | null;
+    package_type?: string | null;
 }
 
 const esc = (s: unknown) =>
@@ -64,9 +66,14 @@ const yenFrom = (f: TourFare) => (f.price > 0 ? `NT$${f.price.toLocaleString('zh
 
 const NAV = `<nav><ul>
 <li><a href="/products">蒙古行程一覽</a></li>
-<li><a href="/custom-estimate">免費報價</a></li>
+<li><a href="/theme/gobi">戈壁沙漠行程</a></li>
+<li><a href="/theme/khuvsgul">庫蘇古爾湖行程</a></li>
+<li><a href="/theme/central-mongolia">中央蒙古行程</a></li>
+<li><a href="/theme/horse-riding">蒙古騎馬行程</a></li>
+<li><a href="/custom-estimate">蒙古自由行・包團免費報價</a></li>
 <li><a href="/travel-guide">蒙古旅遊情報</a></li>
 <li><a href="/faq">常見問題</a></li>
+<li><a href="/about">蒙古當地旅行社介紹</a></li>
 </ul></nav>`;
 
 interface DayInfo { dayLabel?: string; title?: string; description?: string; meals?: { breakfast?: string; lunch?: string; dinner?: string }; accommodation?: string; sceneId?: string }
@@ -333,6 +340,17 @@ export function reviewsPageBody(rows: ReviewRow[]): string {
     ].join('\n');
 }
 
+/** 상품 목록 · FAQ · 안내 화면: 화면 제목 · 소개 · 판매 중인 상품 링크(+FAQ 글) */
+export function staticBody(page: { h1: string; description: string }, tours: ProductRow[], faqs: Array<{ question: string; answer: string }> = []): string {
+    const items = tours.map((p) => `<li><a href="${productPath(p.id)}">${esc(productSeoTitle(p))}</a>${yenFrom(tourFare(p)) ? `（${yenFrom(tourFare(p))}）` : ''}</li>`);
+    return [
+        `<h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p>`,
+        faqs.length ? `<dl>${faqs.map((f) => `<dt>${text(f.question)}</dt><dd>${text(f.answer)}</dd>`).join('')}</dl>` : '',
+        items.length ? `<h2>蒙古行程與費用</h2><ul>${items.join('')}</ul>` : '',
+        NAV,
+    ].join('\n');
+}
+
 export function productBody(p: ProductRow, customScenes: Map<string, CustomSceneText> = new Map(), routes: Map<string, RouteText> = new Map(), reviews: ReviewRow[] = []): string {
     const facts = [
         p.duration ? `<li>日程：${esc(p.duration)}</li>` : '',
@@ -341,7 +359,7 @@ export function productBody(p: ProductRow, customScenes: Map<string, CustomScene
     ].join('');
     const faqs = json<{ q?: string; a?: string }>(p.faqs).filter((f) => f && f.q?.trim() && f.a?.trim());
     return [
-        `<h1>${esc(p.name)}</h1>`,
+        `<h1>${esc([p.name, p.duration && !p.name.includes(p.duration) ? p.duration : ''].filter(Boolean).join(' '))}</h1>`,
         p.description?.trim() ? `<p>${text(p.description)}</p>` : '',
         facts ? `<ul>${facts}</ul>` : '',
         routesHtml(p.detail_blocks, routes),

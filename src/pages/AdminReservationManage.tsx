@@ -933,7 +933,7 @@ const ReservationDetailModal = ({ reservation, onClose, onUpdate: saveReservatio
             <ul style="margin:0;padding-left:18px">${d.memos.map((m) => `<li style="margin:4px 0;font-size:12.5px;line-height:1.5;white-space:pre-wrap">${esc(m)}</li>`).join('')}</ul>` : '';
         const html = `<!doctype html><html lang="mn"><head><meta charset="utf-8"><title>Зочид буудлын захиалга ${esc(d.number)}</title>
         <style>
-          *{box-sizing:border-box} body{font-family:Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;color:#212124;margin:0;padding:28px 32px}
+          *{box-sizing:border-box} body{font-family:Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;color:#212124;margin:0;padding:28px 32px}
           h1{font-size:20px;margin:0 0 4px} .sub{color:#868B94;font-size:12px;margin:0 0 18px}
           .meta{width:100%;border-collapse:collapse;margin-bottom:18px}
           .meta td{border:1px solid #EAEBEE;padding:8px 10px;font-size:13px}
@@ -1047,7 +1047,7 @@ const ReservationDetailModal = ({ reservation, onClose, onUpdate: saveReservatio
             const nameMaxWidth = canvas.width * 0.92;
             let nameFontSize = Math.round(canvas.width * 0.17);
             // Seed: 글꼴 하나(Pretendard JP 700), 단색 민트(그라데이션 · 빛 테두리 없음). 캔버스는 쓰는 글자를 미리 불러와야 함.
-            const nameFontFamily = '"Pretendard", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Pretendard", sans-serif';
+            const nameFontFamily = '"Pretendard", NotoTC, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Pretendard", sans-serif';
             try { await document.fonts?.load(`700 64px ${nameFontFamily}`, `${customerName}${period}`); } catch { /* 시스템 글꼴로 계속 진행 */ }
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';

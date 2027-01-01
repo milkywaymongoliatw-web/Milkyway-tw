@@ -80,7 +80,7 @@ export default function HorseTrekMobileTemplate({ v, editing, instances }: Desig
     const S = makeS(v, list);
 
     return (
-        <div className="htm-design" style={{ width: 430, margin: '0 auto', background: '#fff', color: '#2b2b2b', overflow: 'hidden', fontFamily: '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif', WebkitFontSmoothing: 'antialiased' }}>
+        <div className="htm-design" style={{ width: 430, margin: '0 auto', background: '#fff', color: '#2b2b2b', overflow: 'hidden', fontFamily: 'NotoTC, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif', WebkitFontSmoothing: 'antialiased' }}>
             <style>{`
                 .htm-design .htm-scroll::-webkit-scrollbar { display: none; }
                 @keyframes htmBgCycle {

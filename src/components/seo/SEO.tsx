@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { SEO_CONSTANTS } from '../../constants/seo';
+import { BRAND, PAGE_SEO } from '../../lib/pageSeo';
 
 /** 첫 HTML 을 받은 주소 — 서버 JSON-LD(data-ssr-ld)는 이 주소의 것이다. */
 const SSR_LD_PATH = typeof window === 'undefined' ? '' : (window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/$/, ''));
@@ -30,16 +31,18 @@ export const SEO: React.FC<SEOProps> = ({
     structuredData,
     type = 'website',
 }) => {
-    const metaTitle = title
-        ? `${title} | Milkyway Mongolia`
+    const { pathname } = useLocation();
+    // 고정 화면의 제목 · 설명은 서버 첫 HTML 과 같은 표(lib/pageSeo)에서
+    const page = PAGE_SEO[pathname === '/' ? '/' : pathname.replace(/\/$/, '')];
+    const metaTitle = page ? page.title + BRAND : title
+        ? `${title}${BRAND}`
         : SEO_CONSTANTS.TITLE;
 
-    const metaDescription = description || SEO_CONSTANTS.DESCRIPTION;
+    const metaDescription = page?.description || description || SEO_CONSTANTS.DESCRIPTION;
     const metaKeywords = keywords || SEO_CONSTANTS.KEYWORDS;
     const metaImage = image ? (image.startsWith('http') ? image : `${SEO_CONSTANTS.SITE_URL}${image}`) : `${SEO_CONSTANTS.SITE_URL}${SEO_CONSTANTS.OG_IMAGE}`;
     // Without an explicit canonical the page points at itself (query string dropped). It used to fall
     // back to the home URL, which told search engines that e.g. the terms page duplicates the home page.
-    const { pathname } = useLocation();
     const selfPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
     const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}${canonical ?? url ?? selfPath}`;
     const metaUrl = url ? `${SEO_CONSTANTS.SITE_URL}${url}` : canonicalUrl;

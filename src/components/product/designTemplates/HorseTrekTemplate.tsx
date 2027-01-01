@@ -78,7 +78,7 @@ export default function HorseTrekTemplate({ v, editing, instances }: DesignTempl
     const S = makeS(v, list);
 
     return (
-        <div className="ht-design" style={{ width: 860, margin: '0 auto', background: '#fff', color: '#2b2b2b', overflow: 'hidden', fontFamily: '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif', WebkitFontSmoothing: 'antialiased' }}>
+        <div className="ht-design" style={{ width: 860, margin: '0 auto', background: '#fff', color: '#2b2b2b', overflow: 'hidden', fontFamily: 'NotoTC, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif', WebkitFontSmoothing: 'antialiased' }}>
             <style>{`
                 .ht-design .ht-scroll::-webkit-scrollbar { display: none; }
                 @keyframes htBgCycle {

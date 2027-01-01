@@ -1165,7 +1165,7 @@ export const AdminMagazineManage: React.FC = () => {
                                     type="text"
                                     value={locationModalForm.name}
                                     onChange={(e) => setLocationModalForm(prev => ({ ...prev, name: e.target.value }))}
-                                    placeholder="예: チンギスハーン博物館"
+                                    placeholder="예: 成吉思汗博物館"
                                 />
                             </div>
                             <div className="field">

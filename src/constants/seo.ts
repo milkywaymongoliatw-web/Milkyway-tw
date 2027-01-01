@@ -1,6 +1,6 @@
 export const SEO_CONSTANTS = {
-    TITLE: "蒙古旅遊・蒙古行程專業當地旅行社 | Milkyway Mongolia",
-    DESCRIPTION: "蒙古旅行、蒙古行程、蒙古觀光，就找蒙古專門的當地旅行社Milkyway Mongolia。夏季蒙古、蒙古騎馬之旅、戈壁沙漠行程等，為您提供多元又迷人的蒙古旅行商品。",
+    TITLE: "蒙古旅遊行程推薦｜蒙古當地旅行社私人包團 | Milkyway Mongolia",
+    DESCRIPTION: "蒙古旅遊找當地旅行社直接安排。戈壁沙漠、庫蘇古爾湖、特勒吉、蒙古騎馬與蒙古包住宿，4天到8天行程皆為專屬包團，專屬導遊與專車隨行，含餐食、住宿與機場接送。",
     KEYWORDS: [
         "蒙古旅行",
         "蒙古行程",

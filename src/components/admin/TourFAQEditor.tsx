@@ -103,7 +103,7 @@ export const TourFAQEditor: React.FC = () => {
                     <div>
                         <div className="font-bold mb-1">상품 페이지 하단 FAQ — 한 번 작성하면 모든 상품에 적용</div>
                         <ul className="space-y-1 text-xs leading-relaxed">
-                            <li>• 여기에 등록한 FAQ 가 <strong>모든 상품 상세 페이지</strong>의 「ご注意・よくある質問」섹션에 자동으로 표시됩니다.</li>
+                            <li>• 여기에 등록한 FAQ 가 <strong>모든 상품 상세 페이지</strong>의 「注意事項・常見問題」섹션에 자동으로 표시됩니다.</li>
                             <li>• 특정 상품에만 다른 FAQ 를 보여주려면 해당 상품 편집 페이지에서 별도로 입력 (그 상품에서는 우선 적용).</li>
                             <li>• 「FAQ 목록」/「카테고리 관리」 탭은 <strong>고객센터 페이지(/faq)</strong> 콘텐츠를 다룹니다. 서로 다릅니다.</li>
                         </ul>

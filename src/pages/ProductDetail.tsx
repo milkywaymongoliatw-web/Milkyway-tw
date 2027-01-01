@@ -1,6 +1,8 @@
 import { tourFare } from '../lib/tourFare';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { SEO_CONSTANTS } from '../constants/seo';
+import { productSeoDescription, productSeoTitle } from '../lib/pageSeo';
 import { productIdFromSlug, productPath, removedTourTo } from '../lib/tourPath';
 import { api } from '../lib/api';
 import { SEO } from '../components/seo/SEO';
@@ -195,13 +197,7 @@ export const ProductDetail: React.FC = () => {
         .map(img => img.startsWith('http') ? img : `${window.location.origin}${img}`);
 
     // Enhanced Product description for meta
-    const productMetaDescription = [
-        product.name,
-        product.duration ? `（${product.duration}）` : '',
-        product.category ? `【${product.category}】` : '',
-        product.description || product.highlights?.[0]?.description || '',
-        product.price ? `NT$${product.price.toLocaleString()}起` : ''
-    ].filter(Boolean).join(' ').substring(0, 160);
+    const productMetaDescription = productSeoDescription(product, SEO_CONSTANTS.DESCRIPTION);
 
     // ── Aggregate rating + sample reviews from approved user reviews ──
     const approvedReviews = productReviews.filter((r: any) => r.is_approved === 1 || r.is_approved === true);
@@ -299,7 +295,7 @@ export const ProductDetail: React.FC = () => {
 
     const seo = (
         <SEO
-            title={product.name}
+            title={productSeoTitle(product)}
             description={productMetaDescription}
             image={product.mainImages?.find(img => !img.startsWith('data:'))}
             keywords={`${product.category}, ${product.tags.join(', ')}, 蒙古行程, 蒙古旅遊`}

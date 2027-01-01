@@ -1,3 +1,4 @@
-# 공개 전 — 검색에 나오지 않게. 도메인을 공개할 때 robots.txt 와 함께 푼다.
-/*
-  X-Robots-Tag: noindex, nofollow
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=604800

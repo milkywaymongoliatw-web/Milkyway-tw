@@ -20,5 +20,5 @@
   /* Milkyway 2026-12-03 (owner decision): text and glyphs on the mint fill are dark green, not white.
      White on #36D1A7 is about 1.9:1; #032B25 is about 8:1. Same rule as the admin console. */
   --seed-semantic-color-on-primary: var(--seed-scale-color-carrot-950);
-  --seed-font-family: Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;
+  --seed-font-family: Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif;
 }

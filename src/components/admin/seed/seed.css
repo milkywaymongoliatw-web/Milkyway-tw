@@ -7,7 +7,7 @@
   background: #fff; color: var(--seed-scale-color-gray-900); word-break: keep-all; line-height: normal; letter-spacing: normal; font-size: 14px;
 }
 .admin-app-wrapper .seed .num, .admin-app-wrapper .seed input.num, .admin-app-wrapper .seed button.num {
-  font-family: Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif !important; font-variant-numeric: tabular-nums;
+  font-family: Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif !important; font-variant-numeric: tabular-nums;
 }
 .admin-app-wrapper .seed b { font-weight: 700; }
 .admin-app-wrapper .seed a { text-decoration: none; }

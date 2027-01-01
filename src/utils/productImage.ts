@@ -1,6 +1,6 @@
 const ORIGIN = 'https://milkywaymongolia-tw.com';
-/** 도메인을 연결하고 Cloudflare 이미지 변환을 켠 뒤 true 로 바꾼다. pages.dev 주소에서는 변환이 되지 않는다. */
-const TRANSFORM = false;
+/** Cloudflare 이미지 변환(2027-01-02 켬, 무료 월 5,000장). 한도를 넘거나 실패하면 onerror=redirect 로 원본이 나온다. */
+const TRANSFORM = true;
 const COVERS = '/img/covers/'; // 상품 대표 사진(2026-12-24, public/img) — 올린 사진처럼 보이는 크기로 줄여 받는다
 const WIDTHS = [320, 480, 640, 960, 1280, 1720];
 
@@ -31,7 +31,7 @@ export function productImageUrl(src: string, width = 1280): string {
     if (!TRANSFORM) return path;
     const bounded = WIDTHS.find(w => w >= width) ?? WIDTHS[WIDTHS.length - 1];
     // scale-down preserves the entire image, including long artwork with text.
-    return `${ORIGIN}/cdn-cgi/image/width=${bounded},quality=85,format=auto,fit=scale-down${path}`;
+    return `${ORIGIN}/cdn-cgi/image/width=${bounded},quality=85,format=auto,fit=scale-down,onerror=redirect${path}`;
 }
 
 const SMALL = 160; // 동그라미 아이콘처럼 아주 작게 보이는 사진용
@@ -39,12 +39,12 @@ const SMALL = 160; // 동그라미 아이콘처럼 아주 작게 보이는 사�
 export function productImageSet(src: string, small = false): string | undefined {
     if (!TRANSFORM) return undefined;
     const path = uploadedImagePath(src);
-    const tiny = path && small ? `${ORIGIN}/cdn-cgi/image/width=${SMALL},quality=85,format=auto,fit=scale-down${path} ${SMALL}w, ` : '';
+    const tiny = path && small ? `${ORIGIN}/cdn-cgi/image/width=${SMALL},quality=85,format=auto,fit=scale-down,onerror=redirect${path} ${SMALL}w, ` : '';
     return path ? tiny + WIDTHS.map(w => `${productImageUrl(src, w)} ${w}w`).join(', ') : undefined;
 }
 
 /** 사이트에 함께 올린 사진(/img/…, 폭 1200)의 srcset. 원본보다 큰 폭은 넣지 않는다. */
 export function siteImageSet(src: string, small = false): string | undefined {
     if (!TRANSFORM || !/^\/img\/[\w./-]+\.(webp|jpe?g|png)$/i.test(src)) return undefined;
-    return (small ? [SMALL, ...WIDTHS] : WIDTHS).filter(w => w <= 960).map(w => `${ORIGIN}/cdn-cgi/image/width=${w},quality=85,format=auto,fit=scale-down${src} ${w}w`).join(', ');
+    return (small ? [SMALL, ...WIDTHS] : WIDTHS).filter(w => w <= 960).map(w => `${ORIGIN}/cdn-cgi/image/width=${w},quality=85,format=auto,fit=scale-down,onerror=redirect${src} ${w}w`).join(', ');
 }

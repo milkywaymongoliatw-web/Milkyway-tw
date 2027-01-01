@@ -182,7 +182,7 @@ export function GuideApplyForm({ compact = false }: { compact?: boolean }) {
                 inputMode="tel"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                placeholder="090-0000-0000"
+                placeholder="0912-345-678"
                 autoComplete="tel"
                 required
             />

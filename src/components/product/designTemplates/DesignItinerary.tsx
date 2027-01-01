@@ -117,7 +117,7 @@ export function DesignItinerary({ product, variant = 'desktop' }: { product: Tou
 
     return (
         <ScaledDesign canvasWidth={S.canvas}>
-            <div className="dit-design" style={{ width: S.canvas, margin: '0 auto', background: '#fff', color: INK, overflow: 'hidden', fontFamily: '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif', WebkitFontSmoothing: 'antialiased' }}>
+            <div className="dit-design" style={{ width: S.canvas, margin: '0 auto', background: '#fff', color: INK, overflow: 'hidden', fontFamily: 'NotoTC, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif', WebkitFontSmoothing: 'antialiased' }}>
                 <style>{`
                     .dit-design { word-break: normal; overflow-wrap: break-word; line-break: strict; }
                     .dit-design * { text-wrap: pretty; }

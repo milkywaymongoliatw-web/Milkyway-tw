@@ -23,7 +23,7 @@ export interface KoItinerary {
 const W = 900;          // 그림 폭 (CSS px) — 2배로 그려 선명하게
 const PAD = 40;
 // Seed 글꼴: Pretendard JP(일본어 · 영문) → 한글은 같은 디자인의 Pretendard
-const FONT = '"Pretendard", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+const FONT = '"Pretendard", NotoTC, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
 // 캔버스라 CSS 변수를 못 씀 — 값은 Seed 단계 그대로(gray900 · gray700 · gray500 · gray200 · mint700 · mint50 · yellow800 · yellow100 · mint800 · white · gray50)
 const C = { ink: '#212124', sub: '#4D5159', faint: '#ADB1BA', line: '#EAEBEE', mint: '#067661', mintBg: '#ECFDF7', amber: '#8C5300', amberBg: '#FFEFC2', dark: '#075E4E', card: '#FFFFFF', bg: '#F7F8FA' };
 

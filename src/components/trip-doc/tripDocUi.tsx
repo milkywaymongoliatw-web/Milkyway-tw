@@ -57,7 +57,7 @@ export const Band: React.FC<{ dark?: boolean; reduce: boolean }> = ({ dark, redu
     const words = ['MONGOLIA', 'MILKY WAY', 'PRIVATE TOUR', 'MONGOLIA', 'MILKY WAY', 'PRIVATE TOUR'];
     const run = (k: number) => (
         <span key={k} style={{ display: 'flex', alignItems: 'center', gap: 16, paddingRight: 16, flexShrink: 0 }}>
-            {words.map((w, i) => <React.Fragment key={i}><span>{w}</span><span style={{ fontFamily: "Montserrat,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif", fontSize: '0.9em' }}>✳</span></React.Fragment>)}
+            {words.map((w, i) => <React.Fragment key={i}><span>{w}</span><span style={{ fontFamily: "Montserrat,NotoTC,'Noto Sans TC','PingFang TC','Microsoft JhengHei',Pretendard,sans-serif", fontSize: '0.9em' }}>✳</span></React.Fragment>)}
         </span>
     );
     return (
