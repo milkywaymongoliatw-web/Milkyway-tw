@@ -39,8 +39,8 @@ export const AdminLogin: React.FC = () => {
                         </div>
                     </div>
                     <div style={{ flex: 1 }} />
-                    <h1 className="login-h">예약부터 가이드 배정까지,<br />일본 여행 운영을 한 곳에서.</h1>
-                    <p className="login-p">사용자 페이지는 일본어로, 관리자 콘솔은 한국어 기준으로 예약·견적·상품·콘텐츠를 관리합니다.</p>
+                    <h1 className="login-h">예약부터 가이드 배정까지,<br />대만 여행 운영을 한 곳에서.</h1>
+                    <p className="login-p">사용자 페이지는 중국어 번체로, 관리자 콘솔은 한국어 기준으로 예약·견적·상품·콘텐츠를 관리합니다.</p>
                     <div className="login-stats">
                         <div><b>예약</b><span>견적부터 확정까지</span></div>
                         <div><b>상품</b><span>카탈로그 운영</span></div>
@@ -66,7 +66,7 @@ export const AdminLogin: React.FC = () => {
                     <div className="field">
                         <label>이메일</label>
                         <input className="inp" type="text" inputMode="email" value={email}
-                            onChange={(e) => setEmail(e.target.value)} placeholder="admin@milkyway.jp"
+                            onChange={(e) => setEmail(e.target.value)} placeholder="이메일 입력"
                             autoComplete="email" required />
                     </div>
                     <div className="field">

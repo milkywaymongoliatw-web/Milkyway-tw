@@ -127,7 +127,7 @@ export function CustomSceneCanvas({ scene, day, variant, onOpen }: { scene: Cust
             <style>{CSS}</style>
             <section style={{ padding: `${s.top}px 0 0` }}>
                 <h2 style={{ margin: 0, textAlign: 'center', fontSize: s.h2, fontWeight: 700, letterSpacing: '-0.045em', color: SEED.color.gray900 }}>
-                    {v.day || day.day}天{title && <span style={{ marginLeft: s.h2gap, color: SEED.color.primary }}>{title}</span>}
+                    第{v.day || day.day}天{title && <span style={{ marginLeft: s.h2gap, color: SEED.color.primary }}>{title}</span>}
                 </h2>
                 {scene.subtitle && <div style={{ margin: s.subM, textAlign: 'center', fontSize: s.sub, fontWeight: 700, color: SEED.color.gray900, whiteSpace: 'pre-line' }}>{scene.subtitle}</div>}
                 {scene.intro && <div style={{ margin: s.descM, textAlign: 'center', fontSize: s.desc, lineHeight: 1.75, color: SEED.color.gray600, whiteSpace: 'pre-line' }}>{scene.intro}</div>}
