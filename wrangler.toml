@@ -4,12 +4,12 @@ name = "milkyway-tw"
 compatibility_date = "2024-09-23"
 pages_build_output_dir = "./dist"
 
-# 새 Cloudflare 계정에 D1 · R2 를 만든 뒤 아래 주석을 풀고 번호를 넣는다.
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "milkyway-tw-db"
-# database_id = ""
+[[d1_databases]]
+binding = "DB"
+database_name = "milkyway-tw-db"
+database_id = "c6ff13d9-b972-48f8-b12e-d6a6c56499bf"
 
+# R2 활성화 후 대만 계정에 아래 버킷을 만들고 연결한다.
 # [[r2_buckets]]
 # binding = "BUCKET"
 # bucket_name = "milkyway-tw-assets"

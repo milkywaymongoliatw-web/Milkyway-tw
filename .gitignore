@@ -30,6 +30,12 @@ dist-ssr
 .env
 .env*.local
 
+# Local Cloudflare bindings, secrets, and D1/R2 state
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+
 # Vercel
 .vercel
 
