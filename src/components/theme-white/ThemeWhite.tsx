@@ -156,7 +156,7 @@ function Hero({ t, art, pc, lake }: Part) {
                         const move = u(line.shift[pc ? 0 : 1]);
                         return (
                             <svg key={line.box} aria-hidden="true" viewBox={`0 0 1000 ${line.box}`} style={{ display: 'block', overflow: 'visible', width: u(w), height: u(h), ...(i ? { marginTop: move } : { marginLeft: move }) }}>
-                                <path d={line.d} fill="#fff" fillRule="evenodd" />
+                                <path d={line.d} fill="#fff" />
                             </svg>
                         );
                     })}
