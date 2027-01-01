@@ -122,10 +122,10 @@ export const horseTrekFields: DesignTemplateField[] = [
     { key: 'mw_caption', label: '캡션', type: 'text', section: '11 은하수', default: '還有閃耀夜空的銀河' },
 
     // ── 12 공항 도착 ──────────────────────────────────────────
-    { key: 'arr_from', label: '출발지', type: 'text', section: '12 공항 도착', default: '日本的機場' },
+    { key: 'arr_from', label: '출발지', type: 'text', section: '12 공항 도착', default: '出發地機場' },
     { key: 'arr_to', label: '도착지', type: 'text', section: '12 공항 도착', default: '成吉思汗國際機場' },
     { key: 'arr_img', label: '공항 사진', type: 'image', section: '12 공항 도착' },
-    { key: 'arr_lead', label: '리드 문구', type: 'textarea', section: '12 공항 도착', default: '從日本飛行約5小時，\n抵達成吉思汗國際機場。' },
+    { key: 'arr_lead', label: '리드 문구', type: 'textarea', section: '12 공항 도착', default: '搭乘國際航班，\n抵達成吉思汗國際機場。' },
     { key: 'arr_body', label: '픽업 안내 본문', type: 'textarea', section: '12 공항 도착', default: '我們可至成吉思汗國際機場接機。若您入住自行預訂的烏蘭巴托市區飯店，導遊也可前往飯店迎接，會合後直接展開行程。  預約或諮詢時，請告知航班抵達時間，或飯店名稱與地址。我們會配合您的行程，通知接送地點與時間。' },
     { key: 'arr_band1', label: '민트 배너 1줄', type: 'text', section: '12 공항 도착', default: '每團提供來回1次免費機場接送♪' },
     { key: 'arr_band2', label: '민트 배너 2줄', type: 'text', section: '12 공항 도착', default: '請團員統一抵達時間，一起使用免費接送！' },

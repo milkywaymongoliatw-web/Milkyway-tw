@@ -105,7 +105,7 @@ const STATIC_PAGE_META: Record<string, { title: string; description: string }> =
     },
     '/about': {
         title: '公司介紹 – 蒙古當地的旅行社 | Milkyway Mongolia',
-        description: '蒙古當地的旅行社「Milkyway Mongolia（銀河）」。由畢業於韓國飯店管理系、定居蒙古的代表與副代表共同創立的家族經營旅行社。以貼近日本旅客需求的行程與實惠的價格，為您規劃獨一無二的蒙古之旅。'
+        description: '蒙古當地的旅行社「Milkyway Mongolia（銀河）」。由畢業於韓國飯店管理系、定居蒙古的代表與副代表共同創立的家族經營旅行社。以貼近旅客需求的行程與實惠的價格，為您規劃獨一無二的蒙古之旅。'
     }
 };
 

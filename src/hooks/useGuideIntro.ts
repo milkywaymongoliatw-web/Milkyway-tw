@@ -9,8 +9,8 @@ export interface GuideIntro {
 
 export const DEFAULT_GUIDE_INTRO: GuideIntro = {
     title: '專屬導遊陪同',
-    body: '所有導遊皆取得日本語能力試驗N1。深諳蒙古的自然與文化，站在旅客的角度細心為您介紹。',
-    chips: ['已取得 N1', '10年以上經驗', '當地導遊'],
+    body: '深諳蒙古的自然與文化，站在旅客的角度細心為您介紹。',
+    chips: ['10年以上經驗', '當地導遊'],
 };
 
 /**

@@ -19,12 +19,12 @@ export const COMPANY_INFO = {
     stampImage: '/stamp.png',             // place the stamp image at public/stamp.png
 };
 
-// 在モンゴル日本国大使館 — 確定日程表の海外安全情報で使用
+// 대만 외교부 영사사무국 안내 기준 대표처 — 確定日程表の海外安全情報で使用
 export const EMBASSY_INFO = {
-    nameJa: '日本駐蒙古大使館',
-    addressJa: 'Olympic Street 19A, Sukhbaatar District, Ulaanbaatar 14241, Mongolia',
-    phone: '+976-1132-1207',              // 代表電話
-    emergencyPhone: '+976-9911-4119',     // 緊急（24時間）
+    nameJa: '駐蒙古代表處（駐烏蘭巴托台北貿易經濟代表處）',
+    addressJa: '3F, Taiwan Center, Tourist Street No.38, Chingeltei District, Ulaanbaatar, Mongolia',
+    phone: '+976-11-328705',              // 代表電話
+    emergencyPhone: '+976-9909-1213',     // 緊急（24時間）
 };
 
 // 現地緊急通報先 — モンゴル国内

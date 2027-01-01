@@ -307,11 +307,11 @@ export const TripDocSections: React.FC<Props> = ({ doc, images, pad, wide, legal
                             <span style={{ flex: 'none', width: 32, height: 32, borderRadius: 10, background: C.mintBg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Svg d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" size={18} sw={2} /></span>
                             <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
                                 <span style={kicker}>STRONGLY RECOMMENDED</span>
-                                <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.35 }}>投保日本的海外旅行保險</span>
+                                <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.35 }}>投保海外旅行保險</span>
                             </span>
                         </span>
                     ), (
-                        <span style={{ fontSize: 12, lineHeight: 1.75, color: C.sub }}>蒙古當地的旅遊保險在事故發生時手續緩慢、理賠金額也低，實際上往往難以適用。為了在萬一時也能獲得迅速確實的保障，<strong style={{ color: C.ink }}>強烈建議您從日本出發前，務必投保日本保險公司的海外旅行保險</strong>。</span>
+                        <span style={{ fontSize: 12, lineHeight: 1.75, color: C.sub }}>蒙古當地的旅遊保險在事故發生時手續緩慢、理賠金額也低，實際上往往難以適用。為了在萬一時也能獲得迅速確實的保障，<strong style={{ color: C.ink }}>強烈建議您出發前，務必在台灣投保海外旅行保險</strong>。</span>
                     )],
                     ['act', (
                         <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span style={kicker}>ACTIVITY</span><span style={{ fontSize: 15, fontWeight: 700 }}>體驗可自由選擇</span></span>

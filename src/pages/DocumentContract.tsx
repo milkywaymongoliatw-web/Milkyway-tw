@@ -491,7 +491,7 @@ export const DocumentContract: React.FC = () => {
                                 <p style={{ margin: 0, fontSize: 12, lineHeight: 1.7, color: C.sub }}>用於安排機場接送。請盡量詳細填寫去回程的航班日期、時間與航班編號。</p>
                             </div>
                             <div style={grid(300)}>
-                                {([['ARRIVAL', '抵達航班（抵達蒙古）', arrival, setArrival, '例：OM502（成田→烏蘭巴托）'], ['DEPARTURE', '出發航班（離開蒙古）', departure, setDeparture, '例：OM501（烏蘭巴托→成田）']] as const).map(([en, ja, f, set, ph]) => (
+                                {([['ARRIVAL', '抵達航班（抵達蒙古）', arrival, setArrival, '例：OM502（出發地→烏蘭巴托）'], ['DEPARTURE', '出發航班（離開蒙古）', departure, setDeparture, '例：OM501（烏蘭巴托→出發地）']] as const).map(([en, ja, f, set, ph]) => (
                                     <div key={en} style={card}>
                                         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                             <span style={{ fontFamily: EN, fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: C.mintDeep }}>{en}</span>
