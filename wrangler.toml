@@ -9,10 +9,10 @@ binding = "DB"
 database_name = "milkyway-tw-db"
 database_id = "c6ff13d9-b972-48f8-b12e-d6a6c56499bf"
 
-# R2 활성화 후 대만 계정에 아래 버킷을 만들고 연결한다.
-# [[r2_buckets]]
-# binding = "BUCKET"
-# bucket_name = "milkyway-tw-assets"
+# 대만 사진 창고
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "milkyway-tw-assets"
 
 [vars]
 ENVIRONMENT = "production"
