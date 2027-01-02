@@ -26,6 +26,9 @@ async function getAccessToken(apiBase: string, clientId: string, secret: string)
     return data.access_token;
 }
 
+/** 청구서를 받는 고객의 언어 — PayPal v2 billing_info.language 형식(BCP 47) */
+const INVOICE_LANGUAGE = 'zh-TW';
+
 function buildInvoiceBody(opts: {
     businessEmail: string;
     customerEmail?: string;
@@ -38,7 +41,6 @@ function buildInvoiceBody(opts: {
         detail: {
             invoice_number: invoiceNumber,
             currency_code: 'TWD',
-            locale: 'zh_TW',
             note: `預約編號: ${opts.reservationNumber}\n尾款請於當地以新台幣現金支付。`,
             payment_term: { term_type: 'NET_10' },
             memo: opts.productName,
@@ -51,6 +53,9 @@ function buildInvoiceBody(opts: {
             billing_info: {
                 ...(opts.customerEmail ? { email_address: opts.customerEmail } : {}),
                 name: { given_name: opts.customerName },
+                // PayPal 이 보내는 청구서 메일의 언어. 비워 두면 판매자 계정 언어(한국어)로 나간다.
+                // PayPal 계정이 있는 고객에게는 그 고객이 계정에서 고른 언어가 쓰인다.
+                language: INVOICE_LANGUAGE,
             },
         }],
         items: [{
