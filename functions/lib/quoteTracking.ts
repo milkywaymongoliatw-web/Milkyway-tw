@@ -48,7 +48,7 @@ export interface QuoteTracking {
     lastViewedAt: string | null;
     viewCount: number;
     merged: MergedQuoteSnapshot[];
-    /** 견적번호 MN### (functions/lib/recordNumbers.ts) — 칸이 없으면 null */
+    /** 견적번호 TW### (functions/lib/recordNumbers.ts) — 칸이 없으면 null */
     quoteNumber: string | null;
 }
 

@@ -221,7 +221,7 @@ app.post('/', async (c) => {
             createdAt: (isAdmin && body.created_at) || new Date().toISOString(),
         }).run();
 
-        // 견적번호(MN###) — 표가 없으면 번호 없이 저장된다
+        // 견적번호(TW###) — 표가 없으면 번호 없이 저장된다
         const quoteNumber = await ensureQuoteNumber(c.env.DB, id);
 
         return c.json({ id, quoteNumber, success: true });

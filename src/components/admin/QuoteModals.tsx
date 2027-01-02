@@ -24,7 +24,7 @@ import { quoteNoOf } from './recordNo';
 
 export interface QuoteRequest {
     id: string;
-    /** 견적번호 MN### (서버 quote_tracking) */
+    /** 견적번호 TW### (서버 quote_tracking) */
     quoteNumber?: string | null;
     type: 'personal' | 'business';
     name: string;

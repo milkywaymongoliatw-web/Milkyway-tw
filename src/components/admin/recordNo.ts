@@ -1,6 +1,6 @@
 /**
  * 관리자 화면의 견적번호 · 예약번호 표시 (서버: functions/lib/recordNumbers.ts).
- * 번호(MN###)가 있으면 그대로, 없으면(마이그레이션 전 · 예전 견적) ID 앞 8자리 #26DABE4A.
+ * 번호(TW###)가 있으면 그대로, 없으면(마이그레이션 전 · 예전 견적) ID 앞 8자리 #26DABE4A.
  */
 type WithNumber = { id: string | number; quoteNumber?: string | null; quote_number?: string | null };
 

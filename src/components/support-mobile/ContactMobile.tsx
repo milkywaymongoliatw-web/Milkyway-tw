@@ -166,7 +166,7 @@ export function ContactPanel() {
                         indicator="選填"
                         value={no}
                         onChange={(e) => setNo(e.target.value)}
-                        placeholder="MN023"
+                        placeholder="TW023"
                         maxLength={INQUIRY_NO_MAX}
                         showCounter={false}
                         autoComplete="off"

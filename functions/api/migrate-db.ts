@@ -638,7 +638,7 @@ app.get('/', requireAdmin, async (c) => {
         migrationResults.push(`Skipped quote_tracking table: ${e instanceof Error ? e.message : String(e)}`);
     }
 
-    // 견적번호 칸 + 번호 없는 예전 예약 · 견적에 MN 번호 붙이기 (functions/lib/recordNumbers.ts)
+    // 견적번호 칸 + 번호 없는 예전 예약 · 견적에 TW 번호 붙이기 (functions/lib/recordNumbers.ts)
     try {
         await c.env.DB.prepare('ALTER TABLE quote_tracking ADD COLUMN quote_number TEXT').run();
         migrationResults.push('Added quote_tracking.quote_number');

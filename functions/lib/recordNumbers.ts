@@ -1,15 +1,28 @@
 /**
- * 예약번호 · 견적번호 (MN001, MN002 …) — 견적과 예약이 같은 번호 줄을 쓴다.
+ * 예약번호 · 견적번호 (TW001, TW002 …) — 견적과 예약이 같은 번호 줄을 쓴다.
  *
- * - 새 예약은 예전처럼 reservations.reservation_number 에 MN### 를 받는다(PayPal 청구서 번호도 이 값).
+ * - 새 예약은 예전처럼 reservations.reservation_number 에 TW### 를 받는다(PayPal 청구서 번호도 이 값).
  * - 새 견적은 quote_tracking.quote_number 에 다음 번호를 받는다(quotes 표에 칸을 더하지 않는 이유는 quoteTracking.ts 참고).
  * - 견적을 예약으로 바꾸면, 그 번호를 쓰는 예약이 없을 때 견적 번호를 그대로 예약번호로 쓴다
  *   — 고객과 문의부터 출발까지 같은 번호로 이야기할 수 있게.
  * - quote_tracking 표 · 칸이 없으면(마이그레이션 전) 견적 번호만 빠지고 나머지는 그대로 동작한다.
  */
 
-export const NUMBER_PREFIX = 'MN';
+/**
+ * 대만 사이트의 번호 머리글자. 일본 사이트는 MN 을 쓴다 — 두 사이트가 같은 PayPal 계정을 쓰므로
+ * 머리글자가 같으면 한쪽의 입금이 다른 쪽 예약에 붙을 수 있다. 일본과 같은 값으로 바꾸지 말 것.
+ */
+export const NUMBER_PREFIX = 'TW';
 export const formatRecordNumber = (n: number) => `${NUMBER_PREFIX}${String(n).padStart(3, '0')}`;
+
+/**
+ * PayPal 청구서 번호 → 이 사이트의 예약번호. 중복 회피용 뒷자리(-XXXXXX)는 떼어 낸다.
+ * 대만 번호(TW###)가 아니면 null — 같은 계정의 일본 청구서(MN###)와 손으로 만든 청구서는 무시한다.
+ */
+export function reservationNumberFromInvoice(invoiceNumber: string): string | null {
+    const m = invoiceNumber.trim().toUpperCase().match(new RegExp(`^(${NUMBER_PREFIX}\\d+)(?:-[A-Z0-9]{6})?$`));
+    return m ? m[1] : null;
+}
 
 const isMissing = (e: unknown) => /no such table|no such column|has no column named/i.test(e instanceof Error ? e.message : String(e));
 
@@ -23,11 +36,11 @@ const maxOf = async (db: D1Database, sqlText: string): Promise<number> => {
     }
 };
 
-/** 지금까지 쓴 가장 큰 번호 (예약 · 견적 모두). MN 으로 시작하는 값만 센다. */
+/** 지금까지 쓴 가장 큰 번호 (예약 · 견적 모두). 머리글자(TW)로 시작하는 값만 센다. */
 export async function maxRecordNumber(db: D1Database): Promise<number> {
     const [r, q] = await Promise.all([
-        maxOf(db, `SELECT MAX(CAST(SUBSTR(reservation_number, 3) AS INTEGER)) AS max_num FROM reservations WHERE reservation_number LIKE 'MN%'`),
-        maxOf(db, `SELECT MAX(CAST(SUBSTR(quote_number, 3) AS INTEGER)) AS max_num FROM quote_tracking WHERE quote_number LIKE 'MN%'`),
+        maxOf(db, `SELECT MAX(CAST(SUBSTR(reservation_number, ${NUMBER_PREFIX.length + 1}) AS INTEGER)) AS max_num FROM reservations WHERE reservation_number LIKE '${NUMBER_PREFIX}%'`),
+        maxOf(db, `SELECT MAX(CAST(SUBSTR(quote_number, ${NUMBER_PREFIX.length + 1}) AS INTEGER)) AS max_num FROM quote_tracking WHERE quote_number LIKE '${NUMBER_PREFIX}%'`),
     ]);
     return Math.max(r, q);
 }

@@ -34,7 +34,7 @@ app.get('/', requireAdmin, async (c) => {
             businessEmail: c.env.PAYPAL_BUSINESS_EMAIL,
             customerEmail,
             customerName: '測試 顧客',
-            reservationNumber: `MN-TEST-${Date.now()}`,
+            reservationNumber: `TW-TEST-${Date.now()}`,
             productName: '測試行程',
             depositAmount: 1000,
             environment: c.env.PAYPAL_ENVIRONMENT,

@@ -308,7 +308,7 @@ const Screen: React.FC<{ data: Guide; token: string; reload: () => Promise<Guide
 
     const v = {
         t, x, lang, strip, sent, notice: data.sample ? '範例頁面 · Жишээ — хадгалагдахгүй' : data.preview ? '관리자 미리보기 — 저장되지 않아요' : '',
-        guideName: tour.guideName, span: `${md(start)} – ${md(end)}`, leadName: lead, tourName: tour.productName, swapLang: () => { const n = lang === 'mn' ? 'ja' : 'mn'; setLang(n); store.set('mw-guide-lang', n); }, otherLang: lang === 'mn' ? '日文' : 'Монгол',
+        guideName: tour.guideName, span: `${md(start)} – ${md(end)}`, leadName: lead, tourName: tour.productName, swapLang: () => { const n = lang === 'mn' ? 'ja' : 'mn'; setLang(n); store.set('mw-guide-lang', n); }, otherLang: lang === 'mn' ? '中文' : 'Монгол',
         isStart: screen === 'start', isApp: screen === 'app', isDay: tab === 0, isPay: tab === 1, isAsk: tab === 2 && !all, isAll: tab === 2 && all, isInfo: tab === 3,
         checks: checks.map(([name, lines], i) => ({ key: i, name, lines, open: chk === i, state: seen[i] ? t.read : t.open, mark: seen[i] ? '✓' : String(i + 1), bg: seen[i] ? '#36D1A7' : '#f2f3f6', ink: seen[i] ? '#032B25' : INK, toggle: () => { setChk(chk === i ? null : i); setSeen((p) => ({ ...p, [i]: true })); } })),
         start: () => { if (rem) return; setScreen('app'); setTab(0); if (!local) store.set(startKey, '1'); }, startOff: !!rem, startText: rem ? t.remain(rem) : t.begin, startBg: rem ? '#eaebee' : '#36D1A7', startInk: rem ? '#4d5159' : '#032B25',
@@ -356,7 +356,7 @@ const Screen: React.FC<{ data: Guide; token: string; reload: () => Promise<Guide
         subText: sent ? t.sent : full ? t.send : count === 0 ? t.firstPay : t.sendLeft(count), subBg: full && !sent ? '#36D1A7' : '#eaebee', subInk: full && !sent ? '#032B25' : '#4d5159',
         wish: tour.customerNote || x.none, memo: tour.fieldNote || x.none, stays,
         rules: RULES.map(([name, lines], i) => ({ key: i, name, lines, n: lines.length, open: rule === i, turn: rule === i ? 'rotate(180deg)' : 'none', toggle: () => setRule(rule === i ? -1 : i) })),
-        tabs: ['M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', 'M6.500 4L12 11l5.500-7M12 11v9M8 13.500h8M8 17h8', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01'].map((d, i) => ({ key: i, d, dot: i === 1 && notGot, name: t.tabs[i], cur: tab === i ? 'page' : 'false', ink: tab === i ? INK : '#6d717a', go: () => { setTab(i); setLast(null); setAll(false); setRcId(null); } })),
+        tabs: ['M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', 'M3 6h18v12H3zM12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM6.500 12h.01M17.500 12h.01', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01'].map((d, i) => ({ key: i, d, dot: i === 1 && notGot, name: t.tabs[i], cur: tab === i ? 'page' : 'false', ink: tab === i ? INK : '#6d717a', go: () => { setTab(i); setLast(null); setAll(false); setRcId(null); } })),
         openAll: () => { setAll(true); setLast(null); setRcId(null); }, closeAll: () => setAll(false),
         hasQ: !rcRow && !!q && !sent, noQ: !rcRow && (!q || sent), hasRc: !!rcRow, rc: rcRow ? { name: nameOf(rcRow), amount: tug(rcRow.actual || 0), shoot: () => shoot(rcRow.id), none: () => { st.setActual(rcRow.id, rcRow.actual, true); setRcId(null); setLast(null); } } : {},
         camGot: (e: React.ChangeEvent<HTMLInputElement>) => { const file = e.target.files?.[0]; e.target.value = ''; if (file && camId.current) { void addPhoto(file, camId.current); setRcId(null); setLast(null); } },

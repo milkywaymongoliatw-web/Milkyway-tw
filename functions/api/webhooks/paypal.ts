@@ -3,6 +3,7 @@ import { drizzle } from 'drizzle-orm/d1';
 import { reservations } from '../../../src/db/schema/reservations';
 import { eq } from 'drizzle-orm';
 import { sendEmail, CUSTOMER_REPLY_TO } from '../../lib/mailer';
+import { reservationNumberFromInvoice } from '../../lib/recordNumbers';
 import { createNotification } from '../notifications/index';
 import { tplPaymentConfirmed } from '../notifications/email';
 import { depositMailSent } from '../../../src/lib/customerMail';
@@ -127,8 +128,13 @@ app.post('/', async (c) => {
         return c.json({ error: 'Invalid JSON' }, 400);
     }
 
-    // Verify webhook signature if PAYPAL_WEBHOOK_ID is configured
-    if (c.env.PAYPAL_WEBHOOK_ID) {
+    // Every event must carry a valid PayPal signature. Without the webhook id
+    // nothing can be verified, so nothing is accepted (PayPal retries later).
+    if (!c.env.PAYPAL_WEBHOOK_ID) {
+        console.error('[PayPal Webhook] PAYPAL_WEBHOOK_ID is not set; event refused');
+        return c.json({ error: 'Webhook is not configured' }, 503);
+    }
+    {
         const headers: Record<string, string> = {
             'paypal-auth-algo': c.req.header('paypal-auth-algo') || '',
             'paypal-cert-url': c.req.header('paypal-cert-url') || '',
@@ -171,25 +177,21 @@ app.post('/', async (c) => {
             return c.json({ received: true, note: 'no invoice_number' });
         }
 
+        // The PayPal account is shared with the Japanese site (MN###). Only
+        // Taiwan numbers (TW###, optionally with the duplicate-recovery suffix)
+        // belong to this site; anything else is acknowledged and ignored.
+        const reservationNumber = reservationNumberFromInvoice(invoiceNumber);
+        if (!reservationNumber) {
+            console.log(`[PayPal Webhook] Ignored ${eventType}: not a booking number of this site`);
+            return c.json({ received: true, note: 'not a booking of this site' });
+        }
+
         const db = drizzle(c.env.DB);
-        let reservation = await db
+        const reservation = await db
             .select()
             .from(reservations)
-            .where(eq(reservations.reservationNumber, invoiceNumber))
+            .where(eq(reservations.reservationNumber, reservationNumber))
             .get();
-
-        // Duplicate invoice recovery appends a short suffix to the PayPal
-        // invoice number. Resolve that payment back to the original booking.
-        if (!reservation) {
-            const suffixedNumber = invoiceNumber.match(/^(MN\d+)-[A-Z0-9]{6}$/i);
-            if (suffixedNumber) {
-                reservation = await db
-                    .select()
-                    .from(reservations)
-                    .where(eq(reservations.reservationNumber, suffixedNumber[1]))
-                    .get();
-            }
-        }
 
         if (reservation) {
             let history: any[] = [];

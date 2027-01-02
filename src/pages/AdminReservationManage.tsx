@@ -45,7 +45,7 @@ interface Reservation {
     /** 고객이 예약 때 남긴 여권 영문 이름 · 요청 (notes 컬럼). */
     notes?: string | null;
     reservationNumber?: string;
-    /** 견적 행의 견적번호 MN### (견적을 예약으로 바꾸면 이 번호가 예약번호가 된다) */
+    /** 견적 행의 견적번호 TW### (견적을 예약으로 바꾸면 이 번호가 예약번호가 된다) */
     quoteNumber?: string | null;
     /** product=상품 예약, custom=맞춤견적에서 전환된 예약, quote=아직 견적 단계(견적 테이블 행) */
     type: 'product' | 'quote' | 'custom';

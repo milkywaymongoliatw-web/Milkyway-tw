@@ -479,7 +479,7 @@ async function reservationRecipient(db: any, userId: string, reservationDbId: un
         data: {
             customerName: row.customer_name,
             productName: row.product_name,
-            reservationId: row.reservation_number || `MN-${String(row.id).slice(0, 8).toUpperCase()}`,
+            reservationId: row.reservation_number || `TW-${String(row.id).slice(0, 8).toUpperCase()}`,
             reservationDbId: row.id,
             depositAmount: Number(row.deposit_amount) || 0,
             localAmount: Number(row.balance_amount) || 0,

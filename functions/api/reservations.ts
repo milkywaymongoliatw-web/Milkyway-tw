@@ -10,7 +10,7 @@ import { readPayPalInvoiceAmount } from '../lib/paypal';
 import { isAdminRequest, requireAdmin } from '../lib/adminAuth';
 import { stripOpsFromContract } from '../lib/tourOps';
 import { getSessionUser } from '../lib/userAuth';
-import { reservationNumberFor } from '../lib/recordNumbers';
+import { NUMBER_PREFIX, reservationNumberFor } from '../lib/recordNumbers';
 import { filterHistoryForViewer } from '../../src/utils/reservationHistory';
 import { syncGuideLinkOnAssign } from '../lib/guideLinks';
 import { ensureSettlementDraft } from '../lib/settlementDraft';
@@ -384,13 +384,13 @@ app.post('/', async (c) => {
     }
     const rawDocumentContent = body.document_content || body.documentContent;
 
-    // 번호 — 견적에서 온 예약은 견적 번호(MN###)를 그대로, 아니면 예약 · 견적을 통틀어 다음 번호 (functions/lib/recordNumbers.ts)
+    // 번호 — 견적에서 온 예약은 견적 번호(TW###)를 그대로, 아니면 예약 · 견적을 통틀어 다음 번호 (functions/lib/recordNumbers.ts)
     let reservationNumber = '';
     try {
         reservationNumber = await reservationNumberFor(c.env.DB, quoteId || undefined);
     } catch (numberError) {
         console.warn('[Reservation Number] max lookup failed; using timestamp fallback', numberError);
-        reservationNumber = `MN${Date.now().toString().slice(-4)}`;
+        reservationNumber = `${NUMBER_PREFIX}${Date.now().toString().slice(-4)}`;
     }
 
     try {

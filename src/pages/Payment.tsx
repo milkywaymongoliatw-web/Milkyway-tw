@@ -230,7 +230,7 @@ export const Payment: React.FC = () => {
             const reservationId = data.id;
             const reservationNumber = data.reservationNumber
                 ? String(data.reservationNumber)
-                : `MN-${data.id.slice(0, 8).toUpperCase()}`;
+                : `TW-${data.id.slice(0, 8).toUpperCase()}`;
 
             // The reservation is already persisted at this point. Notification
             // failures must not turn a successful booking into a customer-facing error.
