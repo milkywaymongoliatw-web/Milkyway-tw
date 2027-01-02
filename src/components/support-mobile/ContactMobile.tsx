@@ -147,7 +147,7 @@ export function ContactPanel() {
                                 setEmailInput(e.target.value);
                                 setEmailError(false);
                             }}
-                            placeholder="example@mail.jp"
+                            placeholder="example@mail.com"
                             maxLength={254}
                             showCounter={false}
                             autoComplete="email"
