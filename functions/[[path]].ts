@@ -222,7 +222,15 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                     mainEntity: faqs.slice(0, 20).map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
                 }));
             }
-            if (!isPrivatePath(normalizedPath)) preRenderHtml = staticBody(pageSeo, results || [], faqs);
+            // 여행 정보 화면: 공개된 매거진 글 링크를 첫 HTML 에(구글이 글을 따라가게). 글이 없거나 읽기에 실패해도 나머지는 그대로.
+            let articles: Array<{ path: string; title: string }> = [];
+            if (normalizedPath === '/travel-guide' || normalizedPath.startsWith('/travel-guide/')) {
+                try {
+                    const { results: mags } = await context.env.DB.prepare('SELECT id, slug, title, is_published, publish_at FROM magazines ORDER BY sort_order DESC, created_at DESC').all<Record<string, unknown>>();
+                    articles = (mags || []).filter((m) => isLiveMagazine(m as never)).map((m) => ({ path: magazinePath({ id: String(m.id), slug: (m.slug as string | null) ?? null }), title: String(m.title ?? '') }));
+                } catch (e) { console.error('[page] articles', e); }
+            }
+            if (!isPrivatePath(normalizedPath)) preRenderHtml = staticBody(pageSeo, results || [], faqs, articles);
         } catch (e) { console.error('[page] first html', e); }
         if (normalizedPath !== '/' && !isPrivatePath(normalizedPath)) extraJsonLd.push(JSON.stringify({
             '@context': 'https://schema.org', '@type': 'BreadcrumbList',

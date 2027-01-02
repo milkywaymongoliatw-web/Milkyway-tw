@@ -341,11 +341,12 @@ export function reviewsPageBody(rows: ReviewRow[]): string {
 }
 
 /** 상품 목록 · FAQ · 안내 화면: 화면 제목 · 소개 · 판매 중인 상품 링크(+FAQ 글) */
-export function staticBody(page: { h1: string; description: string }, tours: ProductRow[], faqs: Array<{ question: string; answer: string }> = []): string {
+export function staticBody(page: { h1: string; description: string }, tours: ProductRow[], faqs: Array<{ question: string; answer: string }> = [], articles: Array<{ path: string; title: string }> = []): string {
     const items = tours.map((p) => `<li><a href="${productPath(p.id)}">${esc(productSeoTitle(p))}</a>${yenFrom(tourFare(p)) ? `（${yenFrom(tourFare(p))}）` : ''}</li>`);
     return [
         `<h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p>`,
         faqs.length ? `<dl>${faqs.map((f) => `<dt>${text(f.question)}</dt><dd>${text(f.answer)}</dd>`).join('')}</dl>` : '',
+        articles.length ? `<h2>蒙古旅遊文章</h2><ul>${articles.map((a) => `<li><a href="${esc(a.path)}">${esc(a.title)}</a></li>`).join('')}</ul>` : '',
         items.length ? `<h2>蒙古行程與費用</h2><ul>${items.join('')}</ul>` : '',
         NAV,
     ].join('\n');
