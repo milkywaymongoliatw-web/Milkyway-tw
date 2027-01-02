@@ -1,5 +1,4 @@
 import { SEED } from '../../design-system';
-import { CATEGORY_THEMES } from '../../lib/categoryThemes';
 
 export const LINE_URL = 'https://line.me/ti/p/2mQyucsGcT';
 /** 대만용 인스타그램 */
@@ -16,16 +15,24 @@ export const MAIN_NAV: { label: string; path: string; match: (p: string) => bool
 ];
 
 /** 目的地別ツアー (강토, 2026-12-22) — 「ツアー一覧」 바로 뒤. PC 는 펼침 메뉴, 휴대폰은 시트 · 전체 메뉴 목록이 같이 쓴다. */
-export const DESTINATION_NAV = {
+export const DESTINATION_NAV: {
+    label: string;
+    items: { label: string; path: string }[];
+    all: { label: string; path: string };
+    match: (p: string) => boolean;
+} = {
     label: '依目的地找行程',
     items: [
         { label: '戈壁沙漠', path: '/theme/gobi' },
         { label: '中央蒙古', path: '/theme/central-mongolia' },
         { label: '騎馬之旅', path: '/theme/horse-riding' },
         { label: '庫蘇古爾湖', path: '/theme/khuvsgul' },
+        // 강토, 2027-01-02: 기존 이름·순서는 그대로 두고 뒤에 추가
+        { label: '星空・銀河', path: '/theme/milky-way' },
+        { label: '特勒吉', path: '/theme/terelj' },
     ],
     all: { label: '查看所有行程', path: '/products' },
-    match: (p: string) => Object.values(CATEGORY_THEMES).some((t) => p === `/theme/${t}`),
+    match: (p: string) => DESTINATION_NAV.items.some((d) => p === d.path),
 };
 
 export const PROMO_NAV = { label: '精選專題', path: '/promotions', match: (p: string) => p.startsWith('/promotions') };
@@ -82,12 +89,14 @@ export const SI = {
     mail: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 6.5l8.5 6 8.5-6',
 } as const;
 
-/** 푸터 「テーマで探す」 — PC(DesktopFooter) · 휴대폰(MobileShell) 공용. 이름과 순서는 오너가 정함(2026-12-22). 모두 테마 페이지(lib/tourThemes.ts)로. */
+/** 푸터 「テーマで探す」 — PC(DesktopFooter) · 휴대폰(MobileShell) 공용. 이름과 순서는 오너가 정함(2026-12-22). 모두 테마 페이지(lib/tourThemes.ts)로. 星空・特勒吉는 2027-01-02 뒤에 추가. */
 export const FOOTER_THEMES: { label: string; path: string }[] = [
     { label: '中央蒙古', path: '/theme/central-mongolia' },
     { label: '騎馬之旅', path: '/theme/horse-riding' },
     { label: '庫蘇古爾湖', path: '/theme/khuvsgul' },
     { label: '戈壁沙漠', path: '/theme/gobi' },
+    { label: '星空・銀河', path: '/theme/milky-way' },
+    { label: '特勒吉', path: '/theme/terelj' },
 ];
 
 /** Keyframes and hover rules the inline styles cannot express. Rendered once by each shell. */
