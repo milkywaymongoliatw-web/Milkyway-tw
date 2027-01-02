@@ -264,7 +264,8 @@ export const ProductDetail: React.FC = () => {
     // Create JSON-LD Product Schema (enhanced) — dual-typed for travel rich results.
     const productStructuredData: any = {
         "@context": "https://schema.org/",
-        "@type": ["Product", "TouristTrip"],
+        // 금액도 리뷰도 없는 상품을 Product 로 내면 구글이 「offers · review · aggregateRating 필요」 오류로 본다 — 여행 일정으로만 낸다
+        "@type": product.price > 0 || aggregateRating ? ["Product", "TouristTrip"] : "TouristTrip",
         "name": product.name,
         "image": validImages.length > 0 ? validImages : undefined,
         "description": (product.included && product.included.length > 0)

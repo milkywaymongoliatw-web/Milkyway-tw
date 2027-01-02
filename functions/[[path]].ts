@@ -305,7 +305,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
                 const productLd: Record<string, unknown> = {
                     '@context': 'https://schema.org/',
-                    '@type': ['Product', 'TouristTrip'],
+                    // 금액도 리뷰도 없는 상품은 Product 로 내지 않는다(구글 「offers · review · aggregateRating 필요」 오류) — ProductDetail 과 같은 규칙
+                    '@type': Number(product.price) > 0 || reviews.length ? ['Product', 'TouristTrip'] : 'TouristTrip',
                     name: product.name,
                     image: absoluteImages.length > 0 ? absoluteImages : undefined,
                     description: product.description || SEO_CONSTANTS.DESCRIPTION,
