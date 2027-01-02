@@ -39,7 +39,7 @@ export const ABOUT_COPY = {
     heroEyebrow: 'ABOUT US',
     heroLines: ['蒙古當地的旅行社', '「Milkyway Mongolia」'],
     scrollHint: 'SCROLL',
-    kicker: '蒙古當地的旅行社',
+    kicker: '蒙古銀河｜蒙古當地的旅行社',
     philosophyGhost: 'PHILOSOPHY',
     philosophyTitle: '#旅遊理念是？',
     philosophyBody: [

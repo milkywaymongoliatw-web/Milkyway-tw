@@ -122,7 +122,7 @@ function baseLayout(preheader: string, content: string) {
 function footer() {
     return `
         <div class="footer">
-            Milkyway Mongolia / Mongolia Milky Way Travel<br>
+            Milkyway Mongolia 蒙古銀河<br>
             <a href="${SITE_URL}">milkywaymongolia-tw.com</a> · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · <a href="https://www.instagram.com/milkyway.mongolia_tw/">Instagram</a>
         </div>
     `;
@@ -182,7 +182,7 @@ export function tplPaymentConfirmed(data: any) {
     <ol class="steps">
       <li>將進行住宿、車輛、導遊等當地安排。</li>
       <li>將依序提供確定行程表與國外旅遊契約書。</li>
-      <li>尾款的付款方式與期限，將於出發前另行通知。</li>
+      <li>尾款請於抵達蒙古後，以新台幣現金支付給導遊。</li>
     </ol>
   </div>
   ${cta('查看預訂狀況', `${SITE_URL}/mypage/reservations${data.reservationDbId ? `/${data.reservationDbId}` : ''}`)}

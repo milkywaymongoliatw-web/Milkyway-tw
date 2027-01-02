@@ -113,7 +113,7 @@ export function ReservationMobile({
                     </SectionM>
                 )}
 
-                <SectionM n={++n} title="付款金額" sub={hasDeposit ? '現在只需支付訂金，尾款請於當地支付' : undefined} last>
+                <SectionM n={++n} title="付款金額" sub={hasDeposit ? '現在只需支付訂金，尾款於當地以新台幣現金支付' : undefined} last>
                     <PayTotals
                         compact
                         total={priceBreakdown.total}

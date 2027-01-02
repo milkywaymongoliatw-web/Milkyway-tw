@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { C, IC } from './tripDocContent';
 import { SectionHead, BigLine, Svg } from './tripDocUi';
 import { inter } from './tripDocStyle';
-import { COMPANY_INFO, EMBASSY_INFO, LOCAL_EMERGENCY, resolveEmergencyPhone } from '../../constants/company';
+import { BRAND_WITH_ZH, COMPANY_INFO, EMBASSY_INFO, LOCAL_EMERGENCY, resolveEmergencyPhone } from '../../constants/company';
 import {
     ACTIVITY_NOTICE, SAFETY_INTRO, MEDICAL_NOTES, CONFIRM_PURPOSE, HEALTH_RISKS, MEDICAL_CONSULT, SENIOR_NOTES,
     PRECONTRACT, ADDITIONAL_COST_TAGS, ADDITIONAL_COST_EXAMPLE, COOPERATION, CANCELLATION_CLAUSE, AGREEMENT_TEXT,
@@ -87,7 +87,7 @@ export const TripDocLegal: React.FC<{ emergencyPhone?: string; note?: string }> 
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 18px', borderRadius: 24, background: C.paper }}>
                     <span style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>公司資訊</span>
-                    {[['公司名稱', COMPANY_INFO.nameLegal], ['負責人', COMPANY_INFO.ceo], ['商業登記', COMPANY_INFO.registrationNumber], ['觀光事業登記', COMPANY_INFO.tourRegistrationNumber], ['地址', COMPANY_INFO.addressJa]].map(([k, v]) => (
+                    {[['品牌名稱', BRAND_WITH_ZH], ['公司名稱', COMPANY_INFO.nameLegal], ['負責人', COMPANY_INFO.ceo], ['商業登記', COMPANY_INFO.registrationNumber], ['觀光事業登記', COMPANY_INFO.tourRegistrationNumber], ['地址', COMPANY_INFO.addressJa]].map(([k, v]) => (
                         <span key={k} style={{ display: 'grid', gridTemplateColumns: '84px minmax(0,1fr)', gap: 10, fontSize: 12.5, lineHeight: 1.5 }}><span style={{ color: C.sub }}>{k}</span><span style={{ fontWeight: 600 }}>{v}</span></span>
                     ))}
                 </div>

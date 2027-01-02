@@ -25,7 +25,7 @@ export const Home: React.FC = () => {
                     "@type": "TravelAgency",
                     "@id": "https://milkywaymongolia-tw.com/#organization",
                     "name": "Milkyway Mongolia",
-                    "alternateName": "Milkyway Mongolia",
+                    "alternateName": ["蒙古銀河", "Mongolia Milky Way"],
                     "image": "https://milkywaymongolia-tw.com/og-image.jpg",
                     "url": "https://milkywaymongolia-tw.com",
                     "email": "milkywaymongoliatw@gmail.com",
@@ -44,7 +44,8 @@ export const Home: React.FC = () => {
                     "@type": "WebSite",
                     "@id": "https://milkywaymongolia-tw.com/#website",
                     "url": "https://milkywaymongolia-tw.com",
-                    "name": "Milkyway Mongolia | 蒙古旅遊專家",
+                    "name": "Milkyway Mongolia",
+                    "alternateName": "蒙古銀河",
                     "publisher": { "@id": "https://milkywaymongolia-tw.com/#organization" },
                     "inLanguage": "zh-Hant-TW",
                     "potentialAction": {

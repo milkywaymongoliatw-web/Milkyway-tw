@@ -1,62 +1,14 @@
 import { Hono } from 'hono';
 import { sendEmail, baseLayout, CUSTOMER_REPLY_TO } from '../../lib/mailer';
+import { addDays, cronAllowed, escapeHtml, MAIL_FOOTER, sendOnce, taipeiDay, testBookingChecker, type DailyMailEnv } from '../../lib/dailyMail';
 
-interface Env {
-    DB: D1Database;
-    RESEND_API_KEY: string;
-    CRON_SECRET: string;
-}
-
-interface ReservationRow {
-    id: string;
-    reservation_number: string | null;
-    product_name: string | null;
-    customer_name: string | null;
-    customer_email: string | null;
-    end_date: string | null;
-    history: string | null;
-}
-
-interface HistoryEntry {
-    type?: string;
-    date?: string;
-    [key: string]: unknown;
-}
-
-const app = new Hono<{ Bindings: Env }>();
+const app = new Hono<{ Bindings: DailyMailEnv }>();
 const SITE_URL = 'https://milkywaymongolia-tw.com';
-const PROCESSING_TIMEOUT_MS = 60 * 60 * 1000;
+/** 끝난 지 이보다 오래된 여행에는 늦게 보내지 않는다 */
+const MAX_AGE_DAYS = 30;
 
-function escapeHtml(value: string) {
-    return value
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#039;');
-}
-
-function parseHistory(value: string | null): HistoryEntry[] {
-    if (!value) return [];
-    try {
-        const parsed = JSON.parse(value);
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-}
-
-function todayInJapan() {
-    return new Intl.DateTimeFormat('sv-SE', {
-        timeZone: 'Asia/Taipei',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-    }).format(new Date());
-}
-
-function formatJapaneseDate(value: string | null) {
-    const matched = value?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+function formatDate(value: string) {
+    const matched = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!matched) return value || '-';
     return `${Number(matched[1])}年${Number(matched[2])}月${Number(matched[3])}日`;
 }
@@ -92,111 +44,52 @@ function reviewRequestTemplate(data: {
     <a class="btn" href="${reviewUrl}">撰寫旅遊評價</a>
   </div>
   <p style="font-size:13px;color:#6b8f88;">發表評價需使用Google帳號登入。開啟連結後，系統會自動選取您這次的預訂。</p>
-</div>
-<div class="footer">
-  <a href="${SITE_URL}">milkywaymongolia-tw.com</a> |
-  <a href="mailto:milkywaymongoliatw@gmail.com">milkywaymongoliatw@gmail.com</a> |
-  <a href="https://www.instagram.com/milkyway.mongolia_tw/">Instagram</a>
-</div>`);
+</div>${MAIL_FOOTER}`);
 }
 
-// POST /api/cron/review-request
-// Run once a day from an external scheduler with Authorization: Bearer <CRON_SECRET>.
-// Any eligible past reservation is picked up, so a missed run is automatically backfilled.
+// POST /api/cron/review-request — 여행이 끝난 다음 날(대만 날짜) 한 번
+// 하루를 거른 경우에도 다음 실행 때 이어서 보낸다.
 app.post('/', async (c) => {
-    const auth = c.req.header('Authorization');
-    if (!c.env.CRON_SECRET || auth !== `Bearer ${c.env.CRON_SECRET}`) {
-        return c.json({ error: 'Unauthorized' }, 401);
-    }
+    if (!(await cronAllowed(c.env, c.req.header('Authorization')))) return c.json({ error: 'Unauthorized' }, 401);
 
-    const today = todayInJapan();
-    const result = await c.env.DB.prepare(`
-        SELECT id, reservation_number, product_name, customer_name, customer_email, end_date, history
+    const today = taipeiDay(new Date().toISOString());
+    const oldest = addDays(today, -MAX_AGE_DAYS);
+    const isTest = await testBookingChecker(c.env);
+    const { results } = await c.env.DB.prepare(`
+        SELECT id, reservation_number, product_name, customer_name, customer_email, end_date
         FROM reservations
-        WHERE customer_email IS NOT NULL
-          AND TRIM(customer_email) <> ''
-          AND end_date IS NOT NULL
-          AND SUBSTR(end_date, 1, 10) < ?
-          AND status IN ('confirmed', 'paid', 'completed')
+        WHERE status IN ('confirmed', 'paid', 'completed')
+          AND TRIM(COALESCE(customer_email, '')) <> '' AND end_date IS NOT NULL
         ORDER BY end_date ASC
-    `).bind(today).all<ReservationRow>();
+    `).all<Record<string, any>>();
 
-    const rows = result.results || [];
     let sent = 0;
     let skipped = 0;
     const errors: string[] = [];
-
-    for (const reservation of rows) {
-        const originalHistory = reservation.history || '[]';
-        const history = parseHistory(reservation.history);
-        if (history.some((entry) => entry.type === 'review_request_sent' || entry.type === 'review_submitted')) {
-            skipped++;
-            continue;
-        }
-
-        const now = new Date();
-        const activeClaim = history.find((entry) => entry.type === 'review_request_processing');
-        if (activeClaim?.date && now.getTime() - new Date(activeClaim.date).getTime() < PROCESSING_TIMEOUT_MS) {
-            skipped++;
-            continue;
-        }
-
-        const claimedHistory = history
-            .filter((entry) => entry.type !== 'review_request_processing')
-            .concat({ type: 'review_request_processing', date: now.toISOString() });
-        const claimedHistoryJson = JSON.stringify(claimedHistory);
-
-        // Compare-and-set prevents two overlapping cron runs from sending the same email.
-        const claim = await c.env.DB.prepare(`
-            UPDATE reservations
-            SET history = ?
-            WHERE id = ? AND COALESCE(history, '[]') = ?
-        `).bind(claimedHistoryJson, reservation.id, originalHistory).run();
-
-        if (!claim.meta.changes) {
-            skipped++;
-            continue;
-        }
-
-        const reviewUrl = `${SITE_URL}/reviews/write?reservationId=${encodeURIComponent(reservation.id)}`;
+    for (const r of results || []) {
+        const end = taipeiDay(r.end_date);
+        if (!end || end >= today || end < oldest || isTest(r as any)) { skipped++; continue; }
+        const reviewUrl = `${SITE_URL}/reviews/write?reservationId=${encodeURIComponent(r.id)}`;
         try {
-            await sendEmail(
+            const result = await sendOnce(c.env.DB, r.id, 'review_request', ['review_submitted'], () => sendEmail(
                 c.env.RESEND_API_KEY,
-                reservation.customer_email!,
-                `【這趟旅程還滿意嗎？】${reservation.product_name || '蒙古行程'} | Milkyway Mongolia`,
+                String(r.customer_email).trim(),
+                `【這趟旅程還滿意嗎？】${r.product_name || '蒙古行程'} | Milkyway Mongolia`,
                 reviewRequestTemplate({
-                    customerName: reservation.customer_name || '旅客',
-                    reservationNumber: reservation.reservation_number || reservation.id.slice(0, 8).toUpperCase(),
-                    productName: reservation.product_name || '蒙古行程',
-                    endDate: formatJapaneseDate(reservation.end_date),
+                    customerName: r.customer_name || '旅客',
+                    reservationNumber: r.reservation_number || String(r.id).slice(0, 8).toUpperCase(),
+                    productName: r.product_name || '蒙古行程',
+                    endDate: formatDate(end),
                     reviewUrl,
                 }),
                 { replyTo: CUSTOMER_REPLY_TO },
-            );
-
-            const completedHistory = claimedHistory
-                .filter((entry) => entry.type !== 'review_request_processing')
-                .concat({ type: 'review_request_sent', date: new Date().toISOString(), reviewUrl });
-
-            await c.env.DB.prepare(`
-                UPDATE reservations
-                SET history = ?
-                WHERE id = ? AND history = ?
-            `).bind(JSON.stringify(completedHistory), reservation.id, claimedHistoryJson).run();
-            sent++;
-        } catch (error: unknown) {
-            // Release the claim so a later daily run can retry a temporary delivery failure.
-            await c.env.DB.prepare(`
-                UPDATE reservations
-                SET history = ?
-                WHERE id = ? AND history = ?
-            `).bind(originalHistory, reservation.id, claimedHistoryJson).run();
-            const message = error instanceof Error ? error.message : 'Unknown email error';
-            errors.push(`${reservation.id}: ${message}`);
+            ), { reviewUrl });
+            if (result === 'sent') sent++; else skipped++;
+        } catch (e) {
+            errors.push(`${r.reservation_number || r.id}: ${e instanceof Error ? e.message : e}`.slice(0, 200));
         }
     }
-
-    return c.json({ success: true, date: today, considered: rows.length, sent, skipped, errors });
+    return c.json({ success: errors.length === 0, date: today, sent, skipped, errors });
 });
 
 export default app;

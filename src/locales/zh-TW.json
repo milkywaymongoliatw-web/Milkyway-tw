@@ -518,7 +518,7 @@
     "deposit_notices": {
       "title": "匯款注意事項",
       "auto_cancel": "若於期限內無法確認您的付款，可能會取消您的預訂。",
-      "local_payment": "尾款請於旅行當天直接交給導遊。"
+      "local_payment": "尾款請於旅行當天以新台幣現金直接付給導遊。"
     },
     "agree_terms": "我已確認訂單內容並同意付款。",
     "processing": "處理中...",

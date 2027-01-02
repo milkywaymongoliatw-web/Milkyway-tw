@@ -101,6 +101,9 @@ export const adminHistoryText = (e: HistoryEntry): { title: string; detail: stri
         case 'contract_submitted': return { title: '고객이 계약서를 작성했어요', detail: '' };
         case 'reminder_sent': return { title: '예약금 안내 메일 발송', detail: '' };
         case 'review_request_processing': return { title: '후기 요청 메일 발송 중', detail: '' };
+        case 'review_request_failed': return { title: '후기 요청 메일 실패', detail: '다음 날 다시 보냅니다.' };
+        case 'reminder_processing': return { title: '예약금 안내 메일 발송 중', detail: '' };
+        case 'reminder_failed': return { title: '예약금 안내 메일 실패', detail: '다음 날 다시 보냅니다.' };
         case 'review_request_sent': return { title: '후기 요청 메일 발송', detail: '' };
         case 'review_submitted': return { title: '고객이 후기를 남겼어요', detail: '' };
         default: return { title: String(e.description || '기록'), detail: String(e.detail || '') };

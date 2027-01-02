@@ -277,7 +277,7 @@ export function MobileShell({ children, home = false, title, onBack, barActions,
                                 <span style={{ fontFamily: MW_FONT_EN, fontWeight: 700, fontSize: 15, letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
                                     Milkyway<span style={{ color: SEED.color.mint500 }}> Mongolia</span>
                                 </span>
-                                <span style={{ fontSize: 10, color: SEED.color.gray600, whiteSpace: 'nowrap' }}>蒙古旅行・蒙古行程專家</span>
+                                <span style={{ fontSize: 10, color: SEED.color.gray600, whiteSpace: 'nowrap' }}>蒙古銀河・蒙古行程專家</span>
                             </span>
                         </a>
                         <div style={{ display: 'flex' }}>
@@ -545,6 +545,7 @@ export function MobileShell({ children, home = false, title, onBack, barActions,
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '4px 0 8px', fontSize: 11, lineHeight: 1.7, color: SEED.color.gray600 }}>
                                     <div>
                                         <p style={infoHead}><MongoliaFlag height={10} />蒙古總公司</p>
+                                        <p style={{ margin: 0 }}>Milkyway Mongolia 蒙古銀河</p>
                                         <p style={{ margin: 0 }}>Mongolia Milky Way（SUUN ZAM）· 代表人 Davaasuren Bilguun</p>
                                         <p style={{ margin: 0 }}>營業登記編號 9011640064 · 觀光業登記編號 6124313</p>
                                         <p style={{ margin: 0 }}>電話 +976 9594 5838 · +976 8010 7766</p>

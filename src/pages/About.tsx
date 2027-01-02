@@ -17,7 +17,7 @@ export const About: React.FC = () => {
             mainEntity: {
                 '@type': 'TravelAgency',
                 name: 'Milkyway Mongolia',
-                alternateName: 'Milkyway Mongolia',
+                alternateName: ['蒙古銀河', 'Mongolia Milky Way'],
                 url: 'https://milkywaymongolia-tw.com',
                 logo: 'https://milkywaymongolia-tw.com/favicon.png',
                 founder: [
@@ -51,7 +51,7 @@ export const About: React.FC = () => {
         <>
             <SEO
                 title="公司介紹｜蒙古當地旅行社"
-                description="蒙古當地旅行社「Milkyway Mongolia」，是由在韓國取得飯店經營學系學位、定居蒙古的代表與副代表共同創立的家族經營蒙古旅行社。以在地人獨有的視角，搭配貼近旅客感受的行程，用實惠的價格帶給您獨一無二的旅程。"
+                description="蒙古當地旅行社「Milkyway Mongolia 蒙古銀河」，是由在韓國取得飯店經營學系學位、定居蒙古的代表與副代表共同創立的家族經營蒙古旅行社。以在地人獨有的視角，搭配貼近旅客感受的行程，用實惠的價格帶給您獨一無二的旅程。"
                 canonical="/about"
                 structuredData={structuredData}
             />

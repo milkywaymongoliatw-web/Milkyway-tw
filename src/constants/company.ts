@@ -4,6 +4,7 @@
 export const COMPANY_INFO = {
     nameJa: 'Milkyway Mongolia',
     nameEn: 'Milkyway Mongolia',
+    nameZh: '蒙古銀河',                   // 中文名稱 — 영문 이름 옆에 함께 적는다
     nameLegal: 'Mongolia Milky Way（SUUN ZAM）',  // 商号（登録名）
     phoneKR: '+976-9594-5838',
     phoneMGL: '976-9594-5838',
@@ -18,6 +19,9 @@ export const COMPANY_INFO = {
     website: 'milkywaymongolia-tw.com',
     stampImage: '/stamp.png',             // place the stamp image at public/stamp.png
 };
+
+/** 영문 이름과 중국어 이름을 함께 적을 때 */
+export const BRAND_WITH_ZH = `${COMPANY_INFO.nameEn} ${COMPANY_INFO.nameZh}`;
 
 // 대만 외교부 영사사무국 안내 기준 대표처 — 確定日程表の海外安全情報で使用
 export const EMBASSY_INFO = {

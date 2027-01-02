@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { COMPANY_INFO } from '../../constants/company';
+import { BRAND_WITH_ZH, COMPANY_INFO } from '../../constants/company';
 import { SEED } from '../../design-system';
 import { Ico } from '../mobile/mobileUi';
 import { ContactPanel } from '../support-mobile/ContactMobile';
@@ -9,6 +9,7 @@ const SHEET = 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5';
 
 // Only facts that are registered in constants/company.ts (the same ones the footer shows).
 const FACTS: Array<[string, string]> = [
+    ['品牌名稱', BRAND_WITH_ZH],
     ['公司名稱', COMPANY_INFO.nameLegal],
     ['地址（蒙古總公司）', COMPANY_INFO.addressJa],
     ['電話', `${COMPANY_INFO.phoneKR} / ${COMPANY_INFO.phoneSecondary}`],

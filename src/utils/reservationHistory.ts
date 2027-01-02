@@ -8,7 +8,8 @@ export const INTERNAL_HISTORY_TYPES: readonly string[] = [
     // 관리자가 입금 확인 · 취소를 누른 기록 (누가 · 언제)
     'admin_payment',
     // 고객 메일 실패 · 발송 중 표시는 관리자만 본다
-    'customer_mail_failed', 'payment_confirmation_email_failed', 'review_request_processing',
+    'customer_mail_failed', 'payment_confirmation_email_failed', 'review_request_processing', 'review_request_failed',
+    'reminder_processing', 'reminder_failed',
 ];
 
 /** お客様に見せてはいけない内部メモかどうか。 */

@@ -227,7 +227,7 @@ export function DesktopHeader() {
                             <span style={{ fontFamily: MW_FONT_EN, fontWeight: 700, fontSize: 19, lineHeight: 1.2, letterSpacing: '-0.01em', color: SEED.color.gray900 }}>
                                 Milkyway<span style={{ color: SEED.color.mint500 }}> Mongolia</span>
                             </span>
-                            <span style={{ fontSize: 12, color: SEED.color.gray600 }}>蒙古旅行・蒙古行程專家</span>
+                            <span style={{ fontSize: 12, color: SEED.color.gray600 }}>蒙古銀河・蒙古行程專家</span>
                         </span>
                     </a>
 

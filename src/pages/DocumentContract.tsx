@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { SEO } from '../components/seo/SEO';
 import { stayTypeJa } from '../lib/stayTypeJa';
-import { COMPANY_INFO, CONTRACT_NOTICES, DEPOSIT_PAYMENT_METHOD, PRIVACY_NOTICES, OTHER_NOTICES, CONTRACT_CANCELLATION_ROWS, resolveCancellationRows, resolveDepositMethod } from '../constants/company';
+import { BRAND_WITH_ZH, COMPANY_INFO, CONTRACT_NOTICES, DEPOSIT_PAYMENT_METHOD, PRIVACY_NOTICES, OTHER_NOTICES, CONTRACT_CANCELLATION_ROWS, resolveCancellationRows, resolveDepositMethod } from '../constants/company';
 
 /**
  * ご旅行契約書（고객용）— Claude Design 「Japan version Contract」 시안.
@@ -396,7 +396,7 @@ export const DocumentContract: React.FC = () => {
         ['導遊', guide?.name ? `${guide.name}${guide.phone ? `（${guide.phone}）` : ''}` : '由專屬導遊隨行'],
     ];
     const companyRows: Array<[string, React.ReactNode]> = [
-        ['公司名稱', COMPANY_INFO.nameJa],
+        ['公司名稱', BRAND_WITH_ZH],
         ['電話號碼', COMPANY_INFO.phoneKR],
         ['負責人', COMPANY_INFO.representative || COMPANY_INFO.ceo],
         ['登記號碼', COMPANY_INFO.registrationNumber],
@@ -429,7 +429,7 @@ export const DocumentContract: React.FC = () => {
                         <header style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                    <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '-0.02em', color: C.ink }}>{COMPANY_INFO.nameJa}</span>
+                                    <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '-0.02em', color: C.ink }}>{BRAND_WITH_ZH}</span>
                                     <Kicker>MILKYWAY MONGOLIA</Kicker>
                                 </div>
                                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end', marginLeft: 'auto' }}>

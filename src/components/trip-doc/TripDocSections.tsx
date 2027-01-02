@@ -521,7 +521,7 @@ export const TripDocSections: React.FC<Props> = ({ doc, images, pad, wide, legal
                         </a>
                     ))}
                 </div>
-                <span style={{ padding: '8px 0 24px', fontSize: 10, color: C.mute, textAlign: 'center' }}>Milkyway Mongolia 當地旅行社 {isQuote ? '客製化報價單' : '確定行程表'}</span>
+                <span style={{ padding: '8px 0 24px', fontSize: 10, color: C.mute, textAlign: 'center' }}>Milkyway Mongolia 蒙古銀河 {isQuote ? '客製化報價單' : '確定行程表'}</span>
             </section>
         </>
     );

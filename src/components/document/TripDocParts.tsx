@@ -1,4 +1,4 @@
-import { COMPANY_INFO, resolveContactEmail, resolveEmergencyPhone } from '../../constants/company';
+import { BRAND_WITH_ZH, COMPANY_INFO, resolveContactEmail, resolveEmergencyPhone } from '../../constants/company';
 import React from 'react';
 import mongoliaHero from '../../assets/login_bg_3.jpg';
 
@@ -41,7 +41,7 @@ export const DocTopBar: React.FC<{ docLabel: string; number: string; date: strin
         <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-[26px]" style={{ color: DOC_BLUE }}>nights_stay</span>
             <div>
-                <p className="text-[15px] font-black leading-none" style={{ color: DOC_NAVY }}>Milkyway Mongolia</p>
+                <p className="text-[15px] font-black leading-none" style={{ color: DOC_NAVY }}>{BRAND_WITH_ZH}</p>
                 <p className="text-[9px] font-bold tracking-[0.22em] text-slate-400">MONGOLIA MILKYWAY</p>
             </div>
         </div>
@@ -109,8 +109,8 @@ export const PaymentSummary: React.FC<{ total: number; deposit: number; methodNo
     const rows: Array<[React.ReactNode, React.ReactNode]> = [
         ['團費總額', <b key="t" style={{ color: DOC_BLUE }}>{yen(total)}</b>],
         [<span key="dl">訂金 <small className="font-semibold text-slate-400">（預訂確認時付款）</small></span>, <b key="d" style={{ color: DOC_BLUE }}>{yen(deposit)}</b>],
-        [<span key="bl">當地支付的尾款 <small className="font-semibold text-slate-400">（抵達後於當地付款）</small></span>, <b key="b" style={{ color: DOC_BLUE }}>{yen(balance)}</b>],
-        ['付款方式', <span key="m" className="text-right text-[12px] font-bold text-slate-600">{methodNote || 'PayPal（尾款於當地支付）'}</span>],
+        [<span key="bl">當地支付的尾款 <small className="font-semibold text-slate-400">（抵達後以新台幣現金付給導遊）</small></span>, <b key="b" style={{ color: DOC_BLUE }}>{yen(balance)}</b>],
+        ['付款方式', <span key="m" className="text-right text-[12px] font-bold text-slate-600">{methodNote || 'PayPal（尾款於當地以新台幣現金支付）'}</span>],
     ];
     return (
         <DocCard>
@@ -167,7 +167,7 @@ export const BookingSteps: React.FC = () => {
     const steps = [
         { icon: 'edit_calendar', t: '申請預訂' },
         { icon: 'credit_card', t: '支付訂金', s: '（預訂確認）' },
-        { icon: 'account_balance_wallet', t: '當地支付尾款', s: '（抵達後）' },
+        { icon: 'account_balance_wallet', t: '當地支付尾款', s: '（新台幣現金）' },
     ];
     return (
         <DocCard>
@@ -185,7 +185,7 @@ export const BookingSteps: React.FC = () => {
                 ))}
             </div>
             <p className="mt-4 text-[11.5px] font-bold leading-relaxed text-slate-500">
-                確認收到訂金後，您的預訂即告成立。尾款請於抵達蒙古後在當地支付。
+                確認收到訂金後，您的預訂即告成立。尾款請於抵達蒙古後，以新台幣現金付給導遊。
             </p>
         </DocCard>
     );
@@ -542,7 +542,7 @@ export const DocFooter: React.FC = () => (
                     <span className="material-symbols-outlined text-[24px]">nights_stay</span>
                 </span>
                 <div>
-                    <p className="text-[15px] font-black" style={{ color: DOC_NAVY }}>Milkyway Mongolia</p>
+                    <p className="text-[15px] font-black" style={{ color: DOC_NAVY }}>{BRAND_WITH_ZH}</p>
                     <p className="text-[10px] font-bold tracking-[0.18em] text-slate-400">MONGOLIA MILKYWAY ｜ PRIVATE TOUR SPECIALIST</p>
                 </div>
             </div>

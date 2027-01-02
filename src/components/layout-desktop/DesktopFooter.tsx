@@ -124,7 +124,7 @@ export function DesktopFooter() {
                                     <MongoliaFlag height={9} />蒙古總公司
                                 </p>
                                 <p style={{ margin: 0 }}>
-                                    公司名稱 Mongolia Milky Way（SUUN ZAM）{SEP}代表人 Davaasuren Bilguun{SEP}營業登記編號 9011640064{SEP}觀光業登記編號 6124313
+                                    品牌名稱 Milkyway Mongolia 蒙古銀河{SEP}公司名稱 Mongolia Milky Way（SUUN ZAM）{SEP}代表人 Davaasuren Bilguun{SEP}營業登記編號 9011640064{SEP}觀光業登記編號 6124313
                                 </p>
                                 <p style={{ margin: 0 }}>
                                     地址 烏蘭巴托市巴彥郭勒區第13分區 DACO中心3樓306號{SEP}電話 +976 9594 5838 · +976 8010 7766
