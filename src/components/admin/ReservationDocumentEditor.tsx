@@ -12,6 +12,7 @@ import { TouristSpotPickerModal } from './TouristSpotPickerModal';
 import type { TouristSpot } from '../../types/touristSpot';
 import type { Hotel } from '../../types/hotel';
 import { TripDocument, type TripFocus } from '../trip-doc/TripDocument';
+import { getScene, loadCustomScenes } from '../product/designTemplates/scenes';
 import { MAP_DESTINATIONS } from '../product/designTemplates/mapDestinations';
 import { SPOT_REGION_OPTIONS } from '../../types/touristSpot';
 import { buildTripDoc, yen, DEFAULT_INCLUDED, DEFAULT_EXCLUDED } from '../trip-doc/tripDocModel';
@@ -97,6 +98,8 @@ const blocksToDays = (blocks: DetailContentBlock[] = []): TemplateDay[] => {
             const info = parseBlock<DayInfoContent>(block.content as DayInfoContent | string);
             cur = {
                 day: out.length + 1, date: '', title: info.title || '', region: '', summary: info.description || '', move: '',
+                // 상품 페이지가 그 일차에 보여 주는 사진 — 다른 사진이 하나도 없을 때만 쓴다
+                sceneImage: getScene(info.sceneId)?.thumb || undefined,
                 activities: [], meals: info.meals || {},
                 accommodation: info.accommodation ? { id: info.accommodationHotelId, name: info.accommodation, location: info.accommodationAddress, images: info.accommodationImages || [], description: info.accommodationDescription } : null,
             };
@@ -329,7 +332,8 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
     useEffect(() => {
         if (!open || products.length > 0) return;
         setLoadingProducts(true);
-        api.products.list().then((data: any) => {
+        // 일차 장면 사진도 같이 받아 둔다(blocksToDays 가 쓴다)
+        Promise.all([api.products.list(), loadCustomScenes()]).then(([data]: [any, unknown]) => {
             if (!Array.isArray(data)) return;
             const parse = (v: any) => { if (typeof v === 'string') { try { return JSON.parse(v); } catch { return []; } } return v || []; };
             const mapped = data.map((p: any) => ({
@@ -382,7 +386,7 @@ export const ReservationDocumentEditor: React.FC<Props> = ({
     };
 
     // ── 일정 편집 ──
-    const patchDay = (i: number, patch: Partial<TemplateDay>) => setDays(d => d.map((x, k) => (k === i ? { ...x, ...patch } : x)));
+    const patchDay = (i: number, patch: Partial<TemplateDay>) => setDays(d => d.map((x, k) => (k === i ? { ...x, ...('title' in patch ? { sceneImage: undefined } : {}), ...patch } : x)));
     const renumber = (list: TemplateDay[]) => list.map((x, k) => ({ ...x, day: k + 1 }));
     const addDay = () => setDays(d => { setOpenDay(d.length); return [...d, { day: d.length + 1, title: '', region: '', summary: '', move: '', activities: [], meals: {}, accommodation: null }]; });
     // 삭제는 두 번 눌러야 — 첫 번째 누르면 「삭제?」로 바뀌고 3초 안에 다시 누르면 지운다

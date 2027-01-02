@@ -113,6 +113,8 @@ export interface TripDay {
     title: string;
     /** 편집기에서 DAY 제목으로 고른 관광지 사진 */
     titleImage: string;
+    /** 상품 일차 장면의 첫 사진 (functions/lib/itineraryDays.ts) — 다른 사진이 하나도 없을 때만 */
+    sceneImage: string;
     region: string;
     move: string;
     /** 그날의 포인트 (편집기 「DAY 포인트」) */
@@ -333,6 +335,7 @@ export function buildTripDoc(input: BuildInput): TripDoc {
             dateLabel,
             title: String(d?.title || '').trim() || String(d?.region || '').trim() || `DAY ${n}`,
             titleImage: typeof d?.titleImage === 'string' ? d.titleImage.trim() : '',
+            sceneImage: typeof d?.sceneImage === 'string' ? d.sceneImage.trim() : '',
             region: String(d?.region || '').trim(),
             move: String(d?.move || '').trim(),
             note: String(d?.note || '').trim(),
@@ -380,8 +383,8 @@ export function buildTripDoc(input: BuildInput): TripDoc {
     const route: RouteStop[] = days.map(d => {
         const actImg = d.activities.find(a => a.images.length && !SKIP_HIGHLIGHT.has(String(a.type)))?.images[0]
             || d.activities.find(a => a.images.length)?.images[0] || '';
-        // DAY 제목으로 고른 관광지 사진 → 일정 항목 사진 → 숙소 사진 → 이름이 맞는 여행지 사진
-        const img = d.titleImage || actImg || d.stayImages[0] || matchSpot(input.designSpots, d.title, d.region, ...d.items);
+        // DAY 제목으로 고른 관광지 사진 → 일정 항목 사진 → 숙소 사진 → 이름이 맞는 여행지 사진 → 일차 장면 사진
+        const img = d.titleImage || actImg || d.stayImages[0] || matchSpot(input.designSpots, d.title, d.region, ...d.items) || d.sceneImage;
         const firstSight = d.activities.find(a => !SKIP_HIGHLIGHT.has(String(a.type)) && a.title)?.title || d.items[0] || '';
         const ll = lookupFirst(d.region, d.title, ...d.activities.map(a => a.title), d.stay);
         return {

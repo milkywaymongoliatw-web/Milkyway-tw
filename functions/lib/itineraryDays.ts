@@ -5,6 +5,10 @@
  * 숙소는 숙소배정(daily_accommodations)이 있으면 그것을 우선.
  */
 
+import CENTRAL_SCENES from '../../src/components/product/designTemplates/boards/central/scenes.json';
+import GOBI_SCENES from '../../src/components/product/designTemplates/boards/gobidest/scenes.json';
+import MILKY3_SCENES from '../../src/components/product/designTemplates/boards/milky3/scenes.json';
+
 const DOC_SETTINGS_MARKER = '\n\n__MILKYWAY_DOCUMENT_SETTINGS__=';
 
 export const parseNestedJson = (value: any, fallback: any = null, maxDepth = 2) => {
@@ -30,6 +34,25 @@ export const decodeTemplateDescription = (raw = '') => {
     }
 };
 
+/** 시안 장면의 대표 사진 */
+const SCENE_PHOTOS = new Map<string, string>([...CENTRAL_SCENES, ...GOBI_SCENES, ...MILKY3_SCENES].map((s) => [s.id, s.thumb]));
+
+/**
+ * 일차 장면의 첫 사진 — 상품 페이지가 그 일차에 보여 주는 사진과 같다. 공항 · 에르데네트처럼 일정 항목에도
+ * 숙소에도 사진이 없는 일차가 확정일정표에서 빈 칸으로 나오지 않게 한다(2027-01-02).
+ */
+const addScenePhotos = async (db: any, days: any[]): Promise<any[]> => {
+    if (days.some((d) => String(d.sceneId || '').startsWith('cs-'))) {
+        try {
+            const row: any = await db.prepare("SELECT value FROM settings WHERE key = 'day_scenes'").first();
+            const list = parseNestedJson(row?.value, []);
+            const own = new Map<string, string>((Array.isArray(list) ? list : []).map((s: any) => [s?.id, s?.photos?.find?.(Boolean) || '']));
+            return days.map((d) => ({ ...d, sceneImage: own.get(d.sceneId) || SCENE_PHOTOS.get(d.sceneId) || '' }));
+        } catch { /* 사진 없이도 일정표는 나온다 */ }
+    }
+    return days.map((d) => ({ ...d, sceneImage: SCENE_PHOTOS.get(d.sceneId) || '' }));
+};
+
 // 상품의 일정 블록(dayInfo/timeline) → 문서 DAY 배열.
 // 사이트에서 상품을 예약한 고객은 관리자가 문서를 편집하지 않아도 상품 일정·사진으로
 // 새 디자인 확정일정표가 바로 나오도록 한다 (편집기 productBlocksToDays 와 같은 규칙).
@@ -44,6 +67,7 @@ const productBlocksToDays = (blocks: any[]): any[] => {
                 day: days.length + 1,
                 date: '',
                 title: info.title || '',
+                sceneId: info.sceneId || '',
                 region: '',
                 summary: info.description || '',
                 activities: [],
@@ -72,7 +96,7 @@ const loadProductDays = async (db: any, productId?: string | null, productName?:
             ? await db.prepare('SELECT name, itinerary_blocks FROM products WHERE id = ? LIMIT 1').bind(productId).first()
             : productName ? await db.prepare('SELECT name, itinerary_blocks FROM products WHERE name = ? LIMIT 1').bind(productName).first() : null;
         if (!prod?.itinerary_blocks) return null;
-        const days = productBlocksToDays(parseNestedJson(prod.itinerary_blocks, []));
+        const days = await addScenePhotos(db, productBlocksToDays(parseNestedJson(prod.itinerary_blocks, [])));
         return days.length ? { name: prod.name, days } : null;
     } catch {
         return null;
@@ -150,6 +174,7 @@ export const buildItineraryDays = async (db: any, reservation: any): Promise<{ d
             title: tday.title || '',
             // 편집기에서 DAY 제목으로 고른 관광지 사진 — 고객 화면 일정 카드 · 경로 사진에 쓴다
             titleImage: typeof tday.titleImage === 'string' ? tday.titleImage : '',
+            sceneImage: typeof tday.sceneImage === 'string' ? tday.sceneImage : '',
             region: tday.region || '',
             // 편집기 「이동 시간」 — 고객 화면 DAY 머리에 「(移動 約4時間)」으로 보인다
             move: tday.move || '',

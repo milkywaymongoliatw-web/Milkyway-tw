@@ -19,6 +19,8 @@ export interface TemplateDay {
     title: string;
     /** DAY 제목을 관광지 마스터에서 골랐을 때 그 사진 — 견적서 일정 카드(루트 필름) 사진 */
     titleImage?: string;
+    /** 상품 일차 장면의 첫 사진 — 다른 사진이 하나도 없을 때만. 제목을 고치면 지운다 */
+    sceneImage?: string;
     /** DAY 제목의 한국어 뜻 (AI 초안) — 관리자 화면 전용 */
     titleKo?: string;
     region?: string;
