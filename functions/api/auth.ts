@@ -198,7 +198,8 @@ app.get('/login/google/callback', async (c) => {
     const storedCodeVerifier = getCookie(c, "google_code_verifier");
 
     if (!code || !state || !storedState || !storedCodeVerifier || state !== storedState) {
-        return c.json({ error: "Invalid state" }, 400);
+        // 고객이 구글 화면에서 취소했거나 시간이 지난 경우: 영문 오류 대신 로그인 화면으로 돌려보낸다.
+        return c.redirect('/login');
     }
 
     const origin = new URL(c.req.url).origin;
