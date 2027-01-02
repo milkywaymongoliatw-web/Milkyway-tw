@@ -42,14 +42,12 @@ async function getAccessToken(apiBase: string, clientId: string, secret: string)
 
 async function verifyWebhookSignature(
     apiBase: string,
-    clientId: string,
-    secret: string,
+    token: string,
     webhookId: string,
     headers: Record<string, string>,
     body: any,
 ): Promise<boolean> {
     try {
-        const token = await getAccessToken(apiBase, clientId, secret);
         const res = await fetch(`${apiBase}/v1/notifications/verify-webhook-signature`, {
             method: 'POST',
             headers: {
@@ -143,10 +141,20 @@ app.post('/', async (c) => {
             'paypal-transmission-time': c.req.header('paypal-transmission-time') || '',
         };
 
+        // Our own PayPal sign-in failing (keys wrong, PayPal down) is not a bad
+        // signature: answer 503 so PayPal sends the event again later.
+        const apiBase = getPayPalApi(c.env.PAYPAL_ENVIRONMENT);
+        let token = '';
+        try {
+            token = await getAccessToken(apiBase, c.env.PAYPAL_CLIENT_ID, c.env.PAYPAL_SECRET_KEY);
+        } catch (e) {
+            console.error('[PayPal Webhook] PayPal sign-in failed', e);
+        }
+        if (!token) return c.json({ error: 'PayPal sign-in failed' }, 503);
+
         const valid = await verifyWebhookSignature(
-            getPayPalApi(c.env.PAYPAL_ENVIRONMENT),
-            c.env.PAYPAL_CLIENT_ID,
-            c.env.PAYPAL_SECRET_KEY,
+            apiBase,
+            token,
             c.env.PAYPAL_WEBHOOK_ID,
             headers,
             event,

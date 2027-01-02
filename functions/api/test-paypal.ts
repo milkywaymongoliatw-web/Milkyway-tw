@@ -25,7 +25,6 @@ app.get('/', requireAdmin, async (c) => {
 
     // Show partial credentials for debugging
     const clientIdPreview = c.env.PAYPAL_CLIENT_ID.slice(0, 6) + '...' + c.env.PAYPAL_CLIENT_ID.slice(-4);
-    const secretPreview = c.env.PAYPAL_SECRET_KEY.slice(0, 4) + '...' + c.env.PAYPAL_SECRET_KEY.slice(-4);
 
     try {
         const result = await sendPayPalInvoice({
@@ -45,10 +44,9 @@ app.get('/', requireAdmin, async (c) => {
             invoiceNumber: result.invoiceNumber,
             environment: c.env.PAYPAL_ENVIRONMENT || 'live',
             clientIdPreview,
-            secretPreview,
         });
     } catch (e: any) {
-        return c.json({ success: false, error: e.message, clientIdPreview, secretPreview }, 500);
+        return c.json({ success: false, error: e.message, clientIdPreview }, 500);
     }
 });
 
