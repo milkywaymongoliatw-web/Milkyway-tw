@@ -13,7 +13,7 @@ export const COMPANY_INFO = {
     registrationNumber: '9011640064',     // 事業者登録番号
     tourRegistrationNumber: '6124313',    // 観光事業登録番号
     registrationNote: 'Сүүнзам трэйд',
-    addressJa: '烏蘭巴托市 巴彥珠爾赫區 DACO中心 3樓 306室',
+    addressJa: '烏蘭巴托市 巴彥郭勒區 第13分區 DACO中心 3樓 306室',
     email: 'milkywaymongoliatw@gmail.com',
     website: 'milkywaymongolia-tw.com',
     stampImage: '/stamp.png',             // place the stamp image at public/stamp.png

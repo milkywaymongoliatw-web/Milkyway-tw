@@ -548,7 +548,7 @@ export function MobileShell({ children, home = false, title, onBack, barActions,
                                         <p style={{ margin: 0 }}>Mongolia Milky Way（SUUN ZAM）· 代表人 Davaasuren Bilguun</p>
                                         <p style={{ margin: 0 }}>營業登記編號 9011640064 · 觀光業登記編號 6124313</p>
                                         <p style={{ margin: 0 }}>電話 +976 9594 5838 · +976 8010 7766</p>
-                                        <p style={{ margin: 0 }}>烏蘭巴托市巴彥珠爾赫區第13分區 DACO中心3樓306號</p>
+                                        <p style={{ margin: 0 }}>烏蘭巴托市巴彥郭勒區第13分區 DACO中心3樓306號</p>
                                     </div>
                                     <div>
                                         <p style={infoHead}><KoreaFlag height={10} />韓國代理商</p>

@@ -17,7 +17,7 @@ export const About: React.FC = () => {
             mainEntity: {
                 '@type': 'TravelAgency',
                 name: 'Milkyway Mongolia',
-                alternateName: ['Milkyway Mongolia', 'Milkyway Mongolia'],
+                alternateName: 'Milkyway Mongolia',
                 url: 'https://milkywaymongolia-tw.com',
                 logo: 'https://milkywaymongolia-tw.com/favicon.png',
                 founder: [
@@ -31,7 +31,7 @@ export const About: React.FC = () => {
                 areaServed: { '@type': 'Country', name: '蒙古' },
                 address: {
                     '@type': 'PostalAddress',
-                    streetAddress: '巴彥珠爾赫區 13棟 DACO中心 3樓 306室',
+                    streetAddress: '巴彥郭勒區 第13分區 DACO中心 3樓 306室',
                     addressLocality: '烏蘭巴托',
                     addressCountry: 'MN',
                 },
