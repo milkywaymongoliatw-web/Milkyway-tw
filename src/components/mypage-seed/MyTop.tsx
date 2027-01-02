@@ -107,8 +107,8 @@ function NextTrip({ m, pc }: { m: MyModel; pc: boolean }) {
                     <span style={{ fontSize: 15, fontWeight: 700, color: SEED.color.gray900 }}>{m.bookings.length ? '目前沒有預定的旅程' : '目前還沒有預約的旅程'}</span>
                     <span style={{ fontSize: 12, color: SEED.color.gray600 }}>看看蒙古行程，規劃您的下一趟旅程吧。</span>
                     <div style={{ width: '100%', maxWidth: pc ? 420 : undefined, display: 'flex', gap: 8, marginTop: 14 }}>
-                        <MyButton full onClick={() => go('/products')}>查看行程</MyButton>
-                        <MyButton full variant="tertiary" onClick={() => go('/custom-estimate')}>索取報價</MyButton>
+                        <MyButton style={{ flex: '1 1 0', minWidth: 0 }} onClick={() => go('/products')}>查看行程</MyButton>
+                        <MyButton style={{ flex: '1 1 0', minWidth: 0 }} variant="tertiary" onClick={() => go('/custom-estimate')}>索取報價</MyButton>
                     </div>
                 </div>
             );
