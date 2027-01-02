@@ -19,7 +19,7 @@ export interface CategorySeo {
 export const CATEGORY_SEO: Record<string, CategorySeo> = {
     'horse-riding-tour': {
         title: '蒙古騎馬行程5天4夜｜草原騎馬・牧民蒙古包・新手可參加',
-        description: '策馬奔馳蒙古大草原的騎馬之旅・騎馬行程。入住牧民的蒙古包，夜晚仰望滿天星空。專屬導遊隨行，第一次騎馬也安心。含餐食・住宿・接送，烏蘭巴托往返的5天4夜。',
+        description: '策馬奔馳蒙古國大草原的騎馬行程。入住牧民的蒙古包，夜晚仰望滿天星空。專屬導遊隨行，第一次騎馬也安心。含餐食・住宿・接送，烏蘭巴托往返的5天4夜。',
         heading: '蒙古騎馬之旅的玩法',
         lead: '騎上馬背，走進綿延至地平線的草原。蒙古騎馬之旅，是最貼近牧民生活的旅行方式。身為當地旅行社，我們準備了第一次騎馬也能盡興的行程。',
         points: [
