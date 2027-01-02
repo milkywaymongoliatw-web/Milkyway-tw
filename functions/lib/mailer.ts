@@ -1,7 +1,7 @@
 const FROM = 'Milkyway Mongolia <noreply@milkywaymongolia-tw.com>';
 
-/** 고객이 메일에 답장하면 가는 주소 — Cloudflare Email Routing 이 운영자 Gmail 로 전달한다 */
-export const CUSTOMER_REPLY_TO = 'info@mongolryokou.com';
+/** 고객이 메일에 답장하면 가는 주소 — 대만용 Gmail */
+export const CUSTOMER_REPLY_TO = 'milkywaymongoliatw@gmail.com';
 
 export async function sendEmail(
     apiKey: string,

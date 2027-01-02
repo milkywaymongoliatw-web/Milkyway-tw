@@ -138,7 +138,7 @@ export function DesktopFooter() {
                                     公司名稱 Hello Bolor{SEP}代表人 Davaasuren Bolor{SEP}營業登記編號 730-54-00614{SEP}通訊販賣業申報編號 第2022-首爾中浪-1776號
                                 </p>
                                 <p style={{ margin: 0 }}>
-                                    電子郵件 bolor1@hanmail.net{SEP}聯絡我們{' '}
+                                    電子郵件 milkywaymongoliatw@gmail.com{SEP}聯絡我們{' '}
                                     <a href={LINE_URL} target="_blank" rel="noopener noreferrer" style={{ color: SEED.color.gray700, fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>LINE官方帳號</a>
                                 </p>
                             </div>

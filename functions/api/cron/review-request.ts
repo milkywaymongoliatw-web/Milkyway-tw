@@ -95,7 +95,7 @@ function reviewRequestTemplate(data: {
 </div>
 <div class="footer">
   <a href="${SITE_URL}">milkywaymongolia-tw.com</a> |
-  <a href="mailto:info@mongolryokou.com">info@mongolryokou.com</a>
+  <a href="mailto:milkywaymongoliatw@gmail.com">milkywaymongoliatw@gmail.com</a>
 </div>`);
 }
 

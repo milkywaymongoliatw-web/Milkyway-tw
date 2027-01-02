@@ -15,7 +15,7 @@ const app = new Hono<{ Bindings: Env }>();
 
 const FROM = 'Milkyway Mongolia <noreply@milkywaymongolia-tw.com>';
 const SITE_URL = 'https://milkywaymongolia-tw.com';
-const CONTACT_EMAIL = 'info@mongolryokou.com';
+const CONTACT_EMAIL = 'milkywaymongoliatw@gmail.com';
 
 async function sendEmail(apiKey: string, to: string | string[], subject: string, html: string) {
     const res = await fetch('https://api.resend.com/emails', {

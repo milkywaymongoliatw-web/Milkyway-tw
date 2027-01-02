@@ -1,4 +1,4 @@
-import { COMPANY_INFO, resolveEmergencyPhone } from '../../constants/company';
+import { COMPANY_INFO, resolveContactEmail, resolveEmergencyPhone } from '../../constants/company';
 import React from 'react';
 import mongoliaHero from '../../assets/login_bg_3.jpg';
 
@@ -508,7 +508,7 @@ export const GuideTips: React.FC<{
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {[
                         { icon: 'support_agent', t: '本公司（當地）', v: resolveEmergencyPhone(emergencyPhone) || COMPANY_INFO.phoneSecondary, s: '24小時服務' },
-                        { icon: 'mail', t: '電子郵件', v: emergencyEmail || 'info@mongolryokou.com', s: '隨時受理' },
+                        { icon: 'mail', t: '電子郵件', v: resolveContactEmail(emergencyEmail), s: '隨時受理' },
                         { icon: 'emergency', t: '救護車', v: '103', s: '（當地）' },
                         { icon: 'local_police', t: '警察', v: '102', s: '（當地）' },
                     ].map((c, i) => (

@@ -3,7 +3,7 @@ import { AdminLayout } from '../components/admin/AdminLayout';
 import { ReservationDocumentEditor, type ReservationDocContent } from '../components/admin/ReservationDocumentEditor';
 import { Icon } from '../components/admin/console/Icon';
 import { api } from '../lib/api';
-import { COMPANY_INFO, CONTRACT_CANCELLATION_ROWS, DEPOSIT_PAYMENT_METHOD, resolveCancellationRows, resolveDepositMethod, resolveEmergencyPhone } from '../constants/company';
+import { COMPANY_INFO, CONTRACT_CANCELLATION_ROWS, DEPOSIT_PAYMENT_METHOD, resolveCancellationRows, resolveDepositMethod, resolveContactEmail, resolveEmergencyPhone } from '../constants/company';
 import { uploadImage } from '../utils/upload';
 import type { TouristSpot } from '../types/touristSpot';
 import type { Hotel } from '../types/hotel';
@@ -129,7 +129,7 @@ export const defaultDocumentSettings = (): DocumentSettings => ({
         guidePhone: '',
         accommodationInfo: '',
         emergencyPhone: COMPANY_INFO.phoneSecondary,
-        emergencyEmail: 'info@mongolryokou.com',
+        emergencyEmail: 'milkywaymongoliatw@gmail.com',
         closingMessage: '請盡情享受蒙古的大自然與文化。',
         qrLabel: '貴賓專屬頁面',
     },
@@ -148,6 +148,7 @@ export const mergeDocumentSettings = (value: any): DocumentSettings => {
     const savedGuide = { ...(value.guide || {}) };
     if (savedGuide.paymentInfo === LEGACY_GUIDE_PAYMENT_INFO) savedGuide.paymentInfo = base.guide.paymentInfo;
     if (savedGuide.emergencyPhone) savedGuide.emergencyPhone = resolveEmergencyPhone(savedGuide.emergencyPhone);
+    if (savedGuide.emergencyEmail) savedGuide.emergencyEmail = resolveContactEmail(savedGuide.emergencyEmail);
     return {
         overview: { ...base.overview, ...(value.overview || {}), included: Array.isArray(value.overview?.included) ? value.overview.included : base.overview.included },
         contract: {

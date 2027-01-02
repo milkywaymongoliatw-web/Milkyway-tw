@@ -14,7 +14,7 @@ export const COMPANY_INFO = {
     tourRegistrationNumber: '6124313',    // 観光事業登録番号
     registrationNote: 'Сүүнзам трэйд',
     addressJa: '烏蘭巴托市 巴彥珠爾赫區 DACO中心 3樓 306室',
-    email: 'info@mongolryokou.com',
+    email: 'milkywaymongoliatw@gmail.com',
     website: 'milkywaymongolia-tw.com',
     stampImage: '/stamp.png',             // place the stamp image at public/stamp.png
 };
@@ -42,6 +42,12 @@ const SAMPLE_EMERGENCY_PHONE = '+976-80-1234-5678';
 export const resolveEmergencyPhone = (saved: unknown): string => {
     const value = typeof saved === 'string' ? saved.trim() : '';
     return value === SAMPLE_EMERGENCY_PHONE ? COMPANY_INFO.phoneSecondary : value;
+};
+
+/** 저장된 템플릿에 남은 일본 사이트 메일 주소는 대만 연락 메일로 바꿔 보여 준다(저장된 문서는 고치지 않음). */
+export const resolveContactEmail = (saved: unknown): string => {
+    const value = typeof saved === 'string' ? saved.trim() : '';
+    return !value || /@mongolryokou\.com$/i.test(value) ? COMPANY_INFO.email : value;
 };
 
 /** 予約金は宿泊施設の前払金に充てるため、キャンセル時も返金しない（オーナー方針）。 */

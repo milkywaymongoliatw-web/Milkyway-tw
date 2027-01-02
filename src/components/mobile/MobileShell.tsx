@@ -554,7 +554,7 @@ export function MobileShell({ children, home = false, title, onBack, barActions,
                                         <p style={{ margin: 0 }}>Hello Bolor · 代表人 Davaasuren Bolor</p>
                                         <p style={{ margin: 0 }}>營業登記編號 730-54-00614</p>
                                         <p style={{ margin: 0 }}>通訊販賣業申報 第2022-首爾中浪-1776號</p>
-                                        <p style={{ margin: 0 }}>電子郵件 bolor1@hanmail.net</p>
+                                        <p style={{ margin: 0 }}>電子郵件 milkywaymongoliatw@gmail.com</p>
                                     </div>
                                 </div>
                             )}

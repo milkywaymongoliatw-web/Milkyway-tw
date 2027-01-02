@@ -148,7 +148,7 @@ const PrivacyJa = () => (
                 <ul className="mw-legal__plain">
                     <li>- 姓名：Chu Sujeong</li>
                     <li>- 職稱：旅遊規劃師</li>
-                    <li>- 聯絡方式：<a href="mailto:bolor1@hanmail.net">bolor1@hanmail.net</a></li>
+                    <li>- 聯絡方式：<a href="mailto:milkywaymongoliatw@gmail.com">milkywaymongoliatw@gmail.com</a></li>
                 </ul>
                 <p className="mw-legal__note">※ 將為您轉接至個人資料保護負責部門。</p>
             </div>
@@ -336,7 +336,7 @@ const PrivacyKo = () => (
                 <ul className="mw-legal__plain">
                     <li>- 성명: 주수정</li>
                     <li>- 직책: 여행 플래너</li>
-                    <li>- 연락처: <a href="mailto:bolor1@hanmail.net">bolor1@hanmail.net</a></li>
+                    <li>- 연락처: <a href="mailto:milkywaymongoliatw@gmail.com">milkywaymongoliatw@gmail.com</a></li>
                 </ul>
                 <p className="mw-legal__note">※ 개인정보 보호 담당부서로 연결됩니다.</p>
             </div>

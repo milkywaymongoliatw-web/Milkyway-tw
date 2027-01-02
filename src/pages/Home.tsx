@@ -28,7 +28,7 @@ export const Home: React.FC = () => {
                     "alternateName": "Milkyway Mongolia",
                     "image": "https://milkywaymongolia-tw.com/og-image.jpg",
                     "url": "https://milkywaymongolia-tw.com",
-                    "email": "info@mongolryokou.com",
+                    "email": "milkywaymongoliatw@gmail.com",
                     "address": {
                         "@type": "PostalAddress",
                         "addressCountry": "MN",
