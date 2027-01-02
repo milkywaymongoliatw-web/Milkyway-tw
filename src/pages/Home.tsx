@@ -37,7 +37,7 @@ export const Home: React.FC = () => {
                     "description": t('home.seo_description'),
                     "priceRange": "$$",
                     "areaServed": "TW",
-                                        "sameAs": []
+                    "sameAs": ["https://www.instagram.com/milkyway.mongolia_tw/"]
                 },
                 {
                     "@context": "https://schema.org",

@@ -29,7 +29,7 @@ export const COMPANY = {
     mnRegName: 'SUUNZAM',
     krRegNo: '730-54-00614',
     krRegName: 'HELLO BOLOR',
-    instagram: 'milkyway.mongolia_jp',
+    instagram: 'milkyway.mongolia_tw',
     site: 'milkywaymongolia-tw.com',
 };
 

@@ -2,6 +2,8 @@ import { SEED } from '../../design-system';
 import { CATEGORY_THEMES } from '../../lib/categoryThemes';
 
 export const LINE_URL = 'https://line.me/ti/p/2mQyucsGcT';
+/** 대만용 인스타그램 */
+export const INSTAGRAM_URL = 'https://www.instagram.com/milkyway.mongolia_tw/';
 export const PHONE_HQ = '+976 9594 5838';
 
 /** Main navigation shared by the PC nav row, the mobile nav row and the drawer. */

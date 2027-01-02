@@ -123,7 +123,7 @@ function footer() {
     return `
         <div class="footer">
             Milkyway Mongolia / Mongolia Milky Way Travel<br>
-            <a href="${SITE_URL}">milkywaymongolia-tw.com</a> · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
+            <a href="${SITE_URL}">milkywaymongolia-tw.com</a> · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · <a href="https://www.instagram.com/milkyway.mongolia_tw/">Instagram</a>
         </div>
     `;
 }

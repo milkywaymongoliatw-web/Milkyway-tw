@@ -27,6 +27,7 @@ export const About: React.FC = () => {
                 employee: [
                     { '@type': 'Person', name: 'Bolor', jobTitle: '旅遊設計師' },
                 ],
+                sameAs: ['https://www.instagram.com/milkyway.mongolia_tw/'],
                 areaServed: { '@type': 'Country', name: '蒙古' },
                 address: {
                     '@type': 'PostalAddress',

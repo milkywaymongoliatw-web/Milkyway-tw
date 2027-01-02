@@ -10,7 +10,7 @@ import { useNotification } from '../../contexts/NotificationContext';
 import { MW_FONT_EN, isUsableImage } from '../desktop-primitives/mwTokens';
 import { useMe } from '../mypage-desktop/useMyPageData';
 import { ConnectSection } from '../common-shell/ConnectSection';
-import { FOOTER_THEMES, LINE_URL, MAIN_NAV, PROMO_NAV, REC_KEYWORDS, SHELL_CSS, SI } from '../common-shell/seed';
+import { FOOTER_THEMES, INSTAGRAM_URL, LINE_URL, MAIN_NAV, PROMO_NAV, REC_KEYWORDS, SHELL_CSS, SI } from '../common-shell/seed';
 import { KoreaFlag, MongoliaFlag, SIcon } from '../common-shell/ShellIcons';
 import { AppInstallBanner } from './AppInstallBanner';
 import { MobileShellContext } from './mobileShellContext';
@@ -76,6 +76,7 @@ const FOOT_LINKS: { label: string; path?: string; href?: string }[] = [
     { label: '旅客評價', path: '/reviews' },
     { label: '常見問題', path: '/faq' },
     { label: '透過LINE聯絡', href: LINE_URL },
+    { label: 'Instagram', href: INSTAGRAM_URL },
     { label: '查詢預約紀錄', path: '/mypage/reservations' },
 ];
 

@@ -40,7 +40,8 @@ function tplPaymentReminder(data: { customerName: string; reservationNumber: str
 </div>
 <div class="footer">
   <a href="https://milkywaymongolia-tw.com">milkywaymongolia-tw.com</a> |
-  <a href="mailto:milkywaymongoliatw@gmail.com">milkywaymongoliatw@gmail.com</a>
+  <a href="mailto:milkywaymongoliatw@gmail.com">milkywaymongoliatw@gmail.com</a> |
+  <a href="https://www.instagram.com/milkyway.mongolia_tw/">Instagram</a>
 </div>`);
 }
 

@@ -2,17 +2,17 @@ import { useNavigate } from 'react-router-dom';
 import steppeImg from '../../assets/common/contact-steppe.jpg';
 import desertImg from '../../assets/common/contact-desert.jpg';
 import partnersImg from '../../assets/common/partners.png';
-import { LINE_URL, SI } from './seed';
+import { INSTAGRAM_URL, LINE_URL, SI } from './seed';
 import { SIcon } from './ShellIcons';
 import { SEED } from '../../design-system';
 
 /**
  * Official accounts. An entry without an address is not shown, so fill in `href`
- * (Instagram / Facebook / YouTube) once the Japanese accounts exist.
+ * (Facebook / YouTube) once the Taiwanese accounts exist.
  */
 const SNS_ALL: { label: string; icon: string; href: string }[] = [
     { label: 'LINE官方帳號', icon: SI.line, href: LINE_URL },
-    { label: 'Instagram', icon: SI.instagram, href: '' },
+    { label: 'Instagram', icon: SI.instagram, href: INSTAGRAM_URL },
     { label: 'Facebook', icon: SI.share, href: '' },
     { label: '部落格', icon: SI.pen, href: '/travel-guide' },
     { label: 'YouTube', icon: SI.youtube, href: '' },
